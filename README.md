@@ -17,8 +17,8 @@ buttons. All accounts and bookings are fictional and stored only in your browser
   24/7, slot length, booking window) are configurable, and other tenants' bookings show only as "Booked".
 - **Admin dashboard:** manage bookings, users and roles, suite prices and availability, rooms, and all website text
   without touching code. Marking a suite available prompts an email to its waitlist.
-- **Role-based access:** Visitor → Tenant → Admin, plus a developer role (kept out of the repo) that can preview the
-  site as any role.
+- **Accounts & roles:** sign in with email or Google (with password reset). Visitor → Tenant → Admin, plus a developer
+  role that can preview the site as any role. New sign-ups start as standard accounts until an admin upgrades them.
 
 <p>
   <img src="docs/screenshots/booking.jpg" width="49%" alt="Booking timeline" />
