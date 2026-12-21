@@ -27,7 +27,7 @@ export default function ReminderModal({ suite, onClose }) {
         capacity: `${suite.capacity} workstations`,
         message: form.message || '(no message)',
       });
-      addEnquiry({ kind: 'reminder', name: form.name, email: form.email, phone: '', suite: suite.number, message: form.message });
+      await addEnquiry({ kind: 'reminder', name: form.name, email: form.email, phone: '', suite: suite.number, message: form.message });
       toast(`You're on the list. We'll email you when suite ${suite.number} becomes available.`);
       onClose();
     } catch (err) {

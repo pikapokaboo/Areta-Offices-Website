@@ -1,0 +1,135 @@
+rules_version = '2';
+
+// Firestore security rules for the Areta website.
+// Paste into Firebase console → Firestore Database → Rules, then Publish
+// (or deploy with `firebase deploy --only firestore:rules`).
+//
+// Roles live in users/{uid}.role: user < tenant < admin < dev.
+// Nobody can give themselves a role; "dev" can only be set in the Firebase console.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ────────────────────────────────────────────────────────
+    function signedIn() {
+      return request.auth != null;
+    }
+    function profilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+    function role() {
+      return signedIn() && exists(profilePath()) ? get(profilePath()).data.role : 'visitor';
+    }
+    function isTenant() {
+      return role() in ['tenant', 'admin', 'dev'];
+    }
+    function isAdmin() {
+      return role() in ['admin', 'dev'];
+    }
+    function isDev() {
+      return role() == 'dev';
+    }
+    function changedOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+    function lockPath(roomId, ms) {
+      return /databases/$(database)/documents/locks/$(roomId + '_' + string(ms));
+    }
+    function maxBookingMinutes() {
+      return get(/databases/$(database)/documents/settings/booking).data.maxDurationMinutes;
+    }
+
+    // ── Public site content: anyone reads, admins edit ─────────────────
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /suites/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /rooms/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── User profiles ──────────────────────────────────────────────────
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Your own profile, created on first sign-in. Always starts as a standard account.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'company', 'suite', 'role', 'createdAt'])
+        && request.resource.data.role == 'user'
+        && request.resource.data.suite == ''
+        && request.resource.data.email == request.auth.token.email.lower();
+
+      allow update: if signedIn() && (
+        // Anyone: their own name and company.
+        (request.auth.uid == uid && changedOnly(['name', 'company']))
+        // Admins: other people's details and role (user/tenant/admin), but not their
+        // own role and never a dev account.
+        || (isAdmin()
+            && resource.data.role != 'dev'
+            && request.resource.data.role in ['user', 'tenant', 'admin']
+            && (request.auth.uid != uid || request.resource.data.role == resource.data.role)
+            && changedOnly(['name', 'company', 'suite', 'role']))
+        // The developer can edit any profile.
+        || isDev()
+      );
+
+      allow delete: if isDev();
+    }
+
+    // ── Meeting room bookings ──────────────────────────────────────────
+    // Tenants can see all bookings so the timeline can show which slots are taken.
+    match /bookings/{id} {
+      allow read: if isTenant();
+
+      allow create: if isTenant()
+        && request.resource.data.keys().hasOnly(['roomId', 'userId', 'createdBy', 'title', 'start', 'end', 'createdAt'])
+        && request.resource.data.createdBy == request.auth.uid
+        // Tenants book for themselves; admins can book on someone's behalf.
+        && (request.resource.data.userId == request.auth.uid || isAdmin())
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && request.resource.data.start is timestamp
+        && request.resource.data.end is timestamp
+        && request.resource.data.end > request.resource.data.start
+        && request.resource.data.end > request.time
+        && request.resource.data.end.toMillis() - request.resource.data.start.toMillis() <= maxBookingMinutes() * 60000
+        // The booking must claim its first and last 15-minute lock in the same write
+        // (see /locks below). If either was already taken, the whole write fails.
+        && existsAfter(lockPath(request.resource.data.roomId, request.resource.data.start.toMillis()))
+        && existsAfter(lockPath(request.resource.data.roomId, request.resource.data.end.toMillis() - 900000));
+
+      allow update: if false;
+      allow delete: if isAdmin() || (isTenant() && resource.data.userId == request.auth.uid);
+    }
+
+    // One document per room per 15-minute block, written together with the booking.
+    // Create-only: writing a lock that already exists counts as an update, which is
+    // denied, so two bookings can never overlap, even if made at the same instant.
+    match /locks/{id} {
+      allow read: if false;
+      allow create: if isTenant()
+        && request.resource.data.createdBy == request.auth.uid
+        && getAfter(/databases/$(database)/documents/bookings/$(request.resource.data.bookingId)).data.createdBy == request.auth.uid;
+      allow update: if false;
+      allow delete: if isAdmin()
+        || resource.data.createdBy == request.auth.uid
+        || resource.data.userId == request.auth.uid;
+    }
+
+    // ── Enquiries: anyone can send one, only admins can see them ───────
+    match /enquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'name', 'email', 'phone', 'company', 'suite', 'preferredDate', 'message', 'status', 'createdAt'])
+        && request.resource.data.kind in ['tour', 'reminder']
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.name is string && request.resource.data.name.size() <= 200
+        && request.resource.data.email is string && request.resource.data.email.size() <= 320
+        && request.resource.data.message is string && request.resource.data.message.size() <= 5000;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

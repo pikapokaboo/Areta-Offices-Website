@@ -6,7 +6,8 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const users = useStore((s) => s.users);
-  const [sessionId, setSessionId] = useState(auth.getSessionUserId);
+  const sessionId = useStore((s) => s.sessionId);
+  const authReady = useStore((s) => s.authReady);
   // Dev-only: preview the site as another role without signing out.
   const [previewRole, setPreviewRole] = useState(null);
 
@@ -18,27 +19,26 @@ export function AuthProvider({ children }) {
     return { ...realUser, role: previewRole };
   }, [realUser, previewRole]);
 
-  const signIn = useCallback(async (email, password) => {
-    const u = await auth.signIn(email, password);
-    setSessionId(u.id);
-    return u;
-  }, []);
-
-  const register = useCallback(async (data) => {
-    const u = await auth.register(data);
-    setSessionId(u.id);
-    return u;
-  }, []);
-
-  const signOut = useCallback(() => {
-    auth.signOut();
+  const signOut = useCallback(async () => {
     setPreviewRole(null);
-    setSessionId(null);
+    await auth.signOut();
   }, []);
 
   const value = useMemo(
-    () => ({ user, realUser, isDev: realUser?.role === 'dev', previewRole, setPreviewRole, signIn, register, signOut }),
-    [user, realUser, previewRole, signIn, register, signOut],
+    () => ({
+      user,
+      realUser,
+      authReady,
+      isDev: realUser?.role === 'dev',
+      previewRole,
+      setPreviewRole,
+      signIn: auth.signIn,
+      register: auth.register,
+      signInWithGoogle: auth.signInWithGoogle,
+      resetPassword: auth.resetPassword,
+      signOut,
+    }),
+    [user, realUser, authReady, previewRole, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

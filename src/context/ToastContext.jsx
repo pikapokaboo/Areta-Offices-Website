@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { CircleCheck, CircleAlert, X } from 'lucide-react';
+import { onStoreError } from '../services/store';
 
 const ToastContext = createContext(() => {});
 
@@ -16,6 +17,9 @@ export function ToastProvider({ children }) {
     },
     [dismiss],
   );
+
+  // Failed saves anywhere in the app show up as an error toast.
+  useEffect(() => onStoreError((err) => toast(err.message, 'error')), [toast]);
 
   return (
     <ToastContext.Provider value={toast}>

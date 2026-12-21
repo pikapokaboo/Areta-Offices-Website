@@ -46,7 +46,7 @@ function RulesForm() {
   const toggleDay = (d) =>
     setForm((f) => ({ ...f, openDays: f.openDays.includes(d) ? f.openDays.filter((x) => x !== d) : [...f.openDays, d].sort() }));
 
-  const save = (e) => {
+  const save = async (e) => {
     e.preventDefault();
     if (form.maxDurationMinutes % form.slotMinutes !== 0) {
       toast('Maximum booking length must be a multiple of the slot length.', 'error');
@@ -56,7 +56,7 @@ function RulesForm() {
       toast('Closing time must be after opening time.', 'error');
       return;
     }
-    updateBookingSettings(form);
+    if (!(await updateBookingSettings(form))) return;
     toast('Booking rules saved. Existing bookings are not affected.');
   };
 
@@ -144,25 +144,24 @@ function RoomEditor({ room, bookingCount }) {
   const set = (k, parse = (v) => v) => (e) => setForm((f) => ({ ...f, [k]: parse(e.target.value) }));
   const dirty = form.name !== room.name || form.kind !== room.kind || form.capacity !== room.capacity || form.image !== room.image || form.features !== room.features.join(', ');
 
-  const save = (e) => {
+  const save = async (e) => {
     e.preventDefault();
-    updateRoom(room.id, {
+    const ok = await updateRoom(room.id, {
       name: form.name.trim(),
       kind: form.kind,
       capacity: form.capacity,
       image: form.image,
       features: form.features.split(',').map((f) => f.trim()).filter(Boolean),
     });
-    toast(`${form.name} saved.`);
+    if (ok) toast(`${form.name} saved.`);
   };
 
-  const remove = () => {
+  const remove = async () => {
     const msg = bookingCount
       ? `Delete ${room.name}? Its ${bookingCount} upcoming booking(s) will be cancelled.`
       : `Delete ${room.name}?`;
     if (confirm(msg)) {
-      removeRoom(room.id);
-      toast(`${room.name} deleted.`);
+      if (await removeRoom(room.id)) toast(`${room.name} deleted.`);
     }
   };
 

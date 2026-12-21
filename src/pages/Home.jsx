@@ -47,31 +47,33 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="container">
-          <div className="hero__stats">
-            <div>
-              <DoorOpen size={22} />
-              <strong>{suites.length}</strong>
-              <span>private office suites</span>
-            </div>
-            <div>
-              <TrainFront size={22} />
-              <strong>3 min</strong>
-              <span>walk to Telok Ayer MRT</span>
-            </div>
-            <div>
-              <Clock size={22} />
-              <strong>24/7</strong>
-              <span>secure access</span>
-            </div>
-            <div>
-              <CalendarCheck size={22} />
-              <strong>Free</strong>
-              <span>meeting rooms for tenants</span>
-            </div>
+      </section>
+
+      <div className="container hero-stats-wrap">
+        <div className="hero__stats">
+          <div>
+            <DoorOpen size={22} />
+            <strong>{suites.length}</strong>
+            <span>private office suites</span>
+          </div>
+          <div>
+            <TrainFront size={22} />
+            <strong>3 min</strong>
+            <span>walk to Telok Ayer MRT</span>
+          </div>
+          <div>
+            <Clock size={22} />
+            <strong>24/7</strong>
+            <span>secure access</span>
+          </div>
+          <div>
+            <CalendarCheck size={22} />
+            <strong>Free</strong>
+            <span>meeting rooms for tenants</span>
           </div>
         </div>
-      </section>
+      </div>
+
 
       {/* ── Intro ── */}
       <section className="section">
@@ -80,7 +82,7 @@ export default function Home() {
             <span className="eyebrow">About Areta</span>
             <h2>We believe a space is what you make of it.</h2>
             <p className="lead">{content.intro}</p>
-            <p>
+            <p className="lead">
               A cross between a traditional bare office and a fully serviced one: renovated, pre-furnished, pre-fitted and
               pre-cabled suites you can move into with minimal setup, paying only for the space you need.
             </p>
@@ -88,7 +90,7 @@ export default function Home() {
               More about us <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="split__media">
+          <div className="split__media split__media--inset">
             <img src={IMG + 'suite-large-window.jpg'} alt="A fitted window office suite" loading="lazy" />
             <img className="split__media-inset" src={IMG + 'workstation-window.jpg'} alt="A workstation by the window" loading="lazy" />
           </div>

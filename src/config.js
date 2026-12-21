@@ -36,5 +36,9 @@ export const firebaseConfig = {
 
 export const firebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 
-/** 'demo' = everything runs on fake data stored in the browser (localStorage). */
-export const DATA_MODE = 'demo';
+/**
+ * 'demo'     = fake data stored in this browser (localStorage). Used by the public portfolio demo.
+ * 'firebase' = real accounts and data in Firestore. Set VITE_DATA_MODE=firebase in .env.local.
+ */
+export const DATA_MODE = env.VITE_DATA_MODE === 'firebase' && firebaseConfigured ? 'firebase' : 'demo';
+export const IS_FIREBASE = DATA_MODE === 'firebase';

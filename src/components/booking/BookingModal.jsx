@@ -19,18 +19,21 @@ export default function BookingModal({ room, start, userId, isAdmin = false, onC
   const [title, setTitle] = useState('');
   const [forUser, setForUser] = useState(isAdmin ? '' : userId);
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
   const tenants = useMemo(() => users.filter((u) => u.role !== 'user').sort((a, b) => a.name.localeCompare(b.name)), [users]);
 
   const end = addMinutes(start, duration);
 
-  const confirm = (e) => {
+  const confirm = async (e) => {
     e.preventDefault();
+    setBusy(true);
     try {
-      createBooking({ roomId: room.id, userId: forUser, start, end, title }, { asAdmin: isAdmin });
+      await createBooking({ roomId: room.id, userId: forUser, start, end, title }, { asAdmin: isAdmin });
       toast(`${room.name} booked for ${formatTime(start)} – ${formatTime(end)}.`);
       onClose();
     } catch (err) {
       setError(err.message);
+      setBusy(false);
     }
   };
 
@@ -91,7 +94,9 @@ export default function BookingModal({ room, start, userId, isAdmin = false, onC
           </label>
 
           {error && <p className="form__error">{error}</p>}
-          <button className="btn btn--primary btn--block btn--lg">Confirm booking</button>
+          <button className="btn btn--primary btn--block btn--lg" disabled={busy}>
+            {busy ? 'Booking…' : 'Confirm booking'}
+          </button>
           <p className="small muted center">Free for tenants · booked instantly</p>
         </form>
       )}

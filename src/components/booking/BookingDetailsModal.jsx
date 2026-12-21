@@ -12,9 +12,9 @@ export default function BookingDetailsModal({ booking, onClose, canCancel = true
   const owner = users.find((u) => u.id === booking.userId);
   const upcoming = new Date(booking.end) > new Date();
 
-  const cancel = () => {
+  const cancel = async () => {
     if (!confirm('Cancel this booking?')) return;
-    cancelBooking(booking.id);
+    if (!(await cancelBooking(booking.id))) return;
     toast('Booking cancelled.');
     onClose();
   };

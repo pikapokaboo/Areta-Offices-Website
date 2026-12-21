@@ -40,7 +40,7 @@ export default function BookTour() {
         preferred_date: form.preferredDate || 'Flexible',
         message: form.message,
       });
-      addEnquiry({ kind: 'tour', ...form });
+      await addEnquiry({ kind: 'tour', ...form });
       setDone(true);
     } catch (err) {
       toast(err.message, 'error');

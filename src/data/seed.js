@@ -389,6 +389,23 @@ export function generateDemoEnquiries(now = new Date()) {
   ];
 }
 
+/** Real site content only, no fictional people. Firebase mode starts from this. */
+export function createPublicState() {
+  return {
+    content: structuredClone(content),
+    suites: structuredClone(suites),
+    suitesUpdatedAt: null,
+    rooms: structuredClone(rooms),
+    bookingSettings: structuredClone(bookingSettings),
+    users: [],
+    bookings: [],
+    enquiries: [],
+    sessionId: null,
+    authReady: false,
+    seeded: null,
+  };
+}
+
 export function createSeedState(now = new Date()) {
   return {
     version: SEED_VERSION,

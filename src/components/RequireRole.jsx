@@ -8,10 +8,12 @@ import { hasRole, ROLE_LABELS } from '../lib/roles';
  * `real` checks the actual signed-in account, ignoring the dev's "preview as" role.
  */
 export default function RequireRole({ role, real = false, children }) {
-  const { user, realUser } = useAuth();
+  const { user, realUser, authReady } = useAuth();
   const location = useLocation();
   const subject = real ? realUser : user;
 
+  // Firebase takes a moment to restore a session on page load.
+  if (!authReady) return <div className="page-loading" aria-label="Loading" />;
   if (!realUser) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   if (!subject && !real) return <Navigate to="/" replace />; // dev previewing as visitor
 

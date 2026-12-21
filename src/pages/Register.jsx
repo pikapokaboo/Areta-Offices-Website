@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { Info } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { IS_FIREBASE } from '../config';
+import GoogleButton from '../components/ui/GoogleButton';
 
 export default function Register() {
-  const { realUser, register } = useAuth();
-  const navigate = useNavigate();
+  const { realUser, register, signInWithGoogle } = useAuth();
   const [form, setForm] = useState({ name: '', email: '', company: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -13,13 +14,12 @@ export default function Register() {
 
   if (realUser) return <Navigate to="/dashboard" replace />;
 
-  const submit = async (e) => {
-    e.preventDefault();
+  // The redirect above happens once the new account has loaded.
+  const attempt = async (fn) => {
     setError('');
     setBusy(true);
     try {
-      await register(form);
-      navigate('/dashboard', { replace: true });
+      await fn();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -27,11 +27,24 @@ export default function Register() {
     }
   };
 
+  const submit = (e) => {
+    e.preventDefault();
+    attempt(() => register(form));
+  };
+
   return (
     <section className="auth">
       <div className="auth__card card">
         <h1 className="h2">Create an account</h1>
         <p className="muted">Renting a suite with us? Sign up, and the management office will link your account to your suite.</p>
+        {IS_FIREBASE && (
+          <>
+            <GoogleButton label="Sign up with Google" disabled={busy} onClick={() => attempt(signInWithGoogle)} />
+            <div className="auth__divider">
+              <span>or</span>
+            </div>
+          </>
+        )}
         <form className="form" onSubmit={submit}>
           <label className="field">
             <span>Full name *</span>

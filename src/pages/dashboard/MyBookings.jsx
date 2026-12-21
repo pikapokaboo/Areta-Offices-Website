@@ -26,9 +26,9 @@ export default function MyBookings() {
 
   const list = tab === 'upcoming' ? upcoming : past;
 
-  const cancel = (b) => {
+  const cancel = async (b) => {
     if (!confirm(`Cancel your ${roomName(b.roomId)} booking on ${format(new Date(b.start), 'd MMM')}?`)) return;
-    cancelBooking(b.id);
+    if (!(await cancelBooking(b.id))) return;
     toast('Booking cancelled.');
   };
 

@@ -30,8 +30,8 @@ export default function Users() {
 
   const counts = useMemo(() => Object.fromEntries(ASSIGNABLE.map((r) => [r, users.filter((u) => u.role === r).length])), [users]);
 
-  const changeRole = (u, role) => {
-    updateUser(u.id, { role });
+  const changeRole = async (u, role) => {
+    if (!(await updateUser(u.id, { role }))) return;
     toast(`${u.name} is now ${role === 'admin' ? 'an' : 'a'} ${ROLE_LABELS[role].toLowerCase()} account.`);
   };
 
@@ -136,9 +136,9 @@ function EditUser({ user, suites, onClose }) {
   const [form, setForm] = useState({ name: user.name, company: user.company ?? '', suite: user.suite ?? '' });
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const save = (e) => {
+  const save = async (e) => {
     e.preventDefault();
-    updateUser(user.id, form);
+    if (!(await updateUser(user.id, form))) return;
     toast('User updated.');
     onClose();
   };

@@ -35,15 +35,20 @@ buttons. All accounts and bookings are fictional and stored only in your browser
 
 ## Built with
 
-React 19 · React Router · Vite · plain modern CSS · date-fns · lucide-react · EmailJS · Firebase (in progress) ·
+React 19 · React Router · Vite · plain modern CSS · Firebase Auth (email + Google) · Firestore · EmailJS ·
 GitHub Actions → GitHub Pages
 
-All data access goes through a single store module, so the demo's `localStorage` backend can be swapped for Firestore
-without touching the UI. Booking rules are pure functions, kept separate from the components.
+- **Two swappable backends** behind one store module: Firebase for the real site, and a `localStorage` demo backend with
+  fictional data for this public showcase. The UI doesn't know which one it's talking to.
+- **Double-booking is impossible, even with simultaneous clicks:** each booking claims create-only "lock" documents for
+  its 15-minute blocks in the same atomic write, and [Firestore security rules](firestore.rules) reject any write that
+  touches an existing lock.
+- **Roles are enforced server-side** in the security rules: nobody can promote themselves, and admins can't create
+  developer accounts.
 
 ## Roadmap
 
-- [ ] Firebase Auth + Firestore, with security rules enforcing roles and booking conflicts
+- [x] Firebase Auth + Firestore, with security rules enforcing roles and booking conflicts
 - [ ] Booking confirmation & reminder emails
 - [ ] Installable app (PWA, then possibly Capacitor)
 

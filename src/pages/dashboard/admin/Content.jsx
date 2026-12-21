@@ -149,9 +149,9 @@ function Section({ title, hint, value, onSave, children }) {
   const [draft, setDraft] = useState(value);
   const dirty = JSON.stringify(draft) !== JSON.stringify(value);
 
-  const save = (e) => {
+  const save = async (e) => {
     e.preventDefault();
-    onSave(draft);
+    if (!(await onSave(draft))) return;
     toast(`${title} saved.`);
   };
 
