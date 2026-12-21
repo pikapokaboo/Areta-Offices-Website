@@ -672,7 +672,7 @@
   display: flex;
   gap: 1.25rem;
   width: max-content;
-  animation: marquee 45s linear infinite;
+  animation: marquee 60s linear infinite;
 }
 .marquee:hover .marquee__track {
   animation-play-state: paused;
@@ -1251,6 +1251,14 @@
 .prose a {
   color: var(--pink);
   font-weight: 700;
+}
+.legal h2 {
+  font-size: 1.35rem;
+  margin: 2.25rem 0 0.75rem;
+}
+.legal p {
+  line-height: 1.75;
+  margin: 0 0 1rem;
 }
 
 /* ─────────────────────────── Responsive ─────────────────────────── */

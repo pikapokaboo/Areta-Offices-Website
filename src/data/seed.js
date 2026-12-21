@@ -7,7 +7,7 @@
 
 import { IMG } from '../lib/assets';
 
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 
 // sha256("demo1234"). Demo accounts only, never used for real users.
 const DEMO_PASSWORD_HASH = '0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d';
@@ -44,21 +44,28 @@ export const content = {
     {
       id: 't1',
       quote:
-        "Setting up a new office in a distant territory can be a huge challenge. Areta made it a trouble-free experience. Their approach is flexible and their facilities are ideal in that the office suites are private, separate and offer an independence to the company client. Coupled with the useful shared facilities they are ideal for start-ups and beyond.",
-      name: 'Andy Hudson',
-      role: 'Chairman',
-      company: 'Visual Energy Pte Ltd',
+        'Clean and cozy fitted office. They provided many amenities as well. Definitely no regrets shifting our operations here.',
+      name: 'Cj Ong',
+      role: 'Head Manager',
+      company: 'AUN Global Marketing Pte Ltd',
     },
     {
       id: 't2',
       quote:
-        'Areta Fitted Offices suits our start-up needs very well. Presentable, professional and with a great location. The Areta team is always proactive, professional and helpful to our needs. Very affordable and well maintained.',
-      name: 'Cheng LM',
-      role: 'CFO',
-      company: 'Gmedes Pte Ltd',
+        'Been using Areta premises as Global HQ for Fabtronics for several years now. Perfect location, great ambience and impeccable housekeeping make this a conducive and productive place for our expanding global semiconductor business!',
+      name: 'Abbas K.',
+      role: 'Managing Director',
+      company: 'Fabtronics Pte Ltd',
     },
     {
       id: 't3',
+      quote: 'Great customer service. Responsive, prompt and efficient. Willing to listen to suggestions and go the extra mile.',
+      name: 'Jimmy Tay',
+      role: 'EVP, Strategy & Corporate Development',
+      company: 'Cisbay Global Pte Ltd',
+    },
+    {
+      id: 't4',
       quote:
         "Areta provides a comfortable office environment with no-frills access to amenities as part of their attractive package, while conveniently situated in the heart of the CBD. Having been a tenant for 4 years, we will continue to value Areta's office support and good service.",
       name: 'Mervyn Kwan',
@@ -66,39 +73,73 @@ export const content = {
       company: 'EQS Digital IR Pte Ltd',
     },
     {
-      id: 't4',
-      quote: 'Great customer service. Responsive, prompt and efficient. Willing to listen to suggestions and go the extra mile.',
-      name: 'Jimmy Tay',
-      role: 'EVP Strategy & Corporate Development',
-      company: 'Cisbay Global Pte Ltd',
+      id: 't5',
+      quote:
+        "Areta's offices are clean, of good size and tenants here are professional. Julie and Cheryl are most helpful and forthcoming in assisting us to settle in.",
+      name: 'Tan Joo Lian',
+      role: 'Managing Consultant',
+      company: 'Upper Spring Consulting Pte Ltd',
+    },
+    {
+      id: 't6',
+      quote:
+        'Toilet very clean, internet upgraded as requested. Office manager is responsive to reported issues and was proactive in moving things off the floor when a water pipe burst.',
+      name: 'Benjamin Koh',
+      role: 'Chief Investment Officer',
+      company: 'Lighthouse Advisors Pte Ltd',
+    },
+    {
+      id: 't7',
+      quote:
+        "Areta office is the most recommended shared office in Singapore, not only because it's located in the centre of the CBD, but it also has beautiful offices with free meeting rooms, a lounge, showrooms and clean bathrooms. Most of the other companies on the same floor are SMBs, and the people here are very nice. It feels like we have many colleagues on the same floor.",
+      name: 'Atsuro Banno',
+      role: 'Founder & CEO',
+      company: 'Haku Pte Ltd',
+    },
+    {
+      id: 't8',
+      quote:
+        'Areta Fitted Offices suits our start-up needs very well. Presentable, professional and with a great location. The Areta team is always proactive, professional and helpful to our needs. Very affordable and well maintained.',
+      name: 'Cheng LM',
+      role: 'CFO',
+      company: 'Gmedes Pte Ltd',
     },
   ],
 };
 
 export const clients = [
-  { name: '3C Wireless', logo: IMG + 'clients/3c-wireless.jpg' },
-  { name: 'Upper Spring', logo: IMG + 'clients/upper-spring.jpg' },
-  { name: 'CSH', logo: IMG + 'clients/csh.jpg' },
-  { name: 'Cisbay', logo: IMG + 'clients/cisbay.jpg' },
-  { name: 'Haku', logo: IMG + 'clients/haku.jpg' },
-  { name: 'EQS Group', logo: IMG + 'clients/eqs.jpg' },
-  { name: 'AUN Global Marketing', logo: IMG + 'clients/aun-global.jpg' },
-  { name: 'Lighthouse Advisors', logo: IMG + 'clients/lighthouse-advisors.jpg' },
-  { name: 'Traction Digital', logo: IMG + 'clients/traction-digital.jpg' },
+  { name: 'Fabtronics', logo: IMG + 'clients/fabtronics.jpg', url: 'https://www.fabtronics.com.sg/' },
+  { name: 'CSH', logo: IMG + 'clients/csh.jpg', url: 'http://www.cshservices.com/' },
+  { name: 'Longfin', logo: IMG + 'clients/longfin.jpg', url: 'http://longfincorp.com' },
+  { name: 'AUN Global Marketing', logo: IMG + 'clients/aun-global.jpg', url: 'https://www.aun-singapore.com.sg' },
+  { name: '3C Wireless', logo: IMG + 'clients/3c-wireless.jpg', url: 'http://3c-wireless.com/en/index.html' },
+  { name: 'EQS Group', logo: IMG + 'clients/eqs.jpg', url: 'https://asia.eqs.com/' },
+  { name: 'Haku', logo: IMG + 'clients/haku.jpg', url: 'http://haku.sg/' },
+  { name: 'Cisbay', logo: IMG + 'clients/cisbay.jpg', url: 'http://cisbay.com/' },
+  { name: 'Traction Digital', logo: IMG + 'clients/traction-digital.jpg', url: 'https://tractiondigital.com/' },
+  { name: 'Lighthouse Advisors', logo: IMG + 'clients/lighthouse-advisors.jpg', url: 'http://www.lighthouse-advisors.com/' },
+  { name: 'Gmedes', logo: IMG + 'clients/gmedes.jpg', url: 'http://www.gmedes.com/' },
+  { name: 'Copernicus Consulting', logo: IMG + 'clients/copernicus.jpg', url: 'http://www.copernicusworld.com/' },
+  { name: 'Upper Spring Consulting', logo: IMG + 'clients/upper-spring.jpg', url: 'https://www.upper-spring.com' },
 ];
 
 export const gallery = [
+  { src: IMG + 'octagon-palms.jpg', caption: 'The Octagon' },
   { src: IMG + 'main-building.jpg', caption: 'Main Building' },
   { src: IMG + 'lobby.jpg', caption: 'Lobby Waiting Area' },
   { src: IMG + 'suite-large-window.jpg', caption: 'Medium/Large Fitted Office Suite' },
-  { src: IMG + 'meeting-rooms.jpg', caption: 'Meeting Rooms' },
+  { src: IMG + 'meeting-room-large.jpg', caption: 'Meeting Room' },
+  { src: IMG + 'meeting-room-small.jpg', caption: 'Meeting Room' },
+  { src: IMG + 'room-glass.jpg', caption: 'Glass Meeting Room' },
   { src: IMG + 'common-area.jpg', caption: 'Common Area' },
-  { src: IMG + 'corridor.jpg', caption: 'Corridor' },
+  { src: IMG + 'corridor-suites.jpg', caption: 'Corridor' },
   { src: IMG + 'shared-work-area.jpg', caption: 'Shared Work Area' },
   { src: IMG + 'workstation-window.jpg', caption: 'Window Workstation' },
+  { src: IMG + 'print-area.jpg', caption: 'Printing Area' },
   { src: IMG + 'main-entrance.jpg', caption: 'Main Entrance' },
+  { src: IMG + 'pantry-bar.jpg', caption: 'Pantry' },
   { src: IMG + 'pantry.jpg', caption: 'Pantry' },
-  { src: IMG + 'meeting-room-2.jpg', caption: 'Meeting Pod' },
+  { src: IMG + 'octagon-street.jpg', caption: 'The Octagon, street view' },
   { src: IMG + 'restroom.jpg', caption: 'Restroom' },
 ];
 
@@ -115,8 +156,8 @@ export const workstationTypes = [
       'Private office suites in a large managed workspace: cost-effective, efficient, and without compromising the privacy your work requires.',
     description: [
       'Private office suites in a large managed workspace environment offer your company a cost-effective and efficient solution for your workspace needs without compromising the privacy your work requires.',
-      "Located in Singapore's prestigious Central Business District, these ready-fitted 1-3 workstation suites suit new start-ups, small businesses, or temporary offices with a small team.",
-      'As your business grows, you can upgrade to a bigger suite within Areta Fitted Offices, or take up a few more suites in your preferred configuration, without the hassle.',
+      "Located in Singapore's prestigious Central Business District, these ready-fitted 1-3 workstation small private office suites are suitable for new start-ups, small businesses or even as temporary offices with a small number of employees.",
+      'Here at Areta Fitted Offices, you can focus on building up your business without being bogged down by trivial, yet indispensable, matters like renovation, furniture, utilities and cleaning. As your business grows, you have the flexibility to upgrade to a bigger office suite within Areta Fitted Offices that accommodates more workstations, or take up a few more suites and set your preferred configuration without too much hassle.',
     ],
   },
   {
@@ -129,9 +170,9 @@ export const workstationTypes = [
     summary:
       'A cross between a traditional bare office and a fully serviced office: ready for immediate use, and you only pay for the space you need.',
     description: [
-      'Functioning as a cross between a traditional bare office and a fully serviced office, Areta Fitted Offices offers spaces that are ready for immediate use, yet flexible enough that you only pay for the space you require.',
-      'These ready-fitted 3-5 workstation suites come with ergonomic furniture and suit new start-ups, small businesses, or temporary offices with 3 to 5 employees.',
-      'Focus on building your business without getting bogged down by renovation, furniture, utilities or cleaning. We handle all of that here.',
+      "Areta's Fitted Offices function as a cross between a traditional bare office and a fully serviced office: office space is ready for immediate use, yet retains the flexibility to let you pay only for the specific space you require.",
+      "Located in Singapore's prestigious Central Business District, these ready-fitted 3-5 workstation small private office suites, equipped with ergonomic furniture, are suitable for new start-ups, small businesses or even as temporary offices with 3 to 5 employees.",
+      'You can focus on building up your business without being bogged down by trivial, yet indispensable, matters like renovation, furniture, utilities and cleaning. As your business grows, you have the flexibility to upgrade to a bigger office suite within Areta Fitted Offices that accommodates more workstations, or take up a few more suites and set your preferred configuration without too much hassle.',
     ],
   },
   {
@@ -144,9 +185,9 @@ export const workstationTypes = [
     summary:
       'Medium-sized private window suites, ready to use with minimal setting up. Ideal for teams of 5 to 6.',
     description: [
-      'These medium-sized 5-6 workstation private office suites are ready to use with minimal setting up or configuration, and suit start-ups, small to medium-sized businesses, or temporary offices with 5 to 6 employees.',
-      "Just a 3-minute walk from Telok Ayer MRT and 5 minutes from Raffles Place and Tanjong Pagar MRT, right in the heart of Singapore's CBD.",
-      'As your business grows, upgrade to a bigger suite or combine suites in your preferred configuration, without the hassle.',
+      "Areta Fitted Offices offers you a cost-effective and efficient solution by providing renovated, pre-furnished and pre-fitted individual offices within a large managed workspace at The Octagon, a 3-minute walk from Telok Ayer MRT station and 5 minutes from Raffles Place and Tanjong Pagar MRT stations, right in the heart of Singapore's CBD.",
+      'These medium-sized 5-6 workstation private office suites are ready for use with minimal setting up or configuration, and are suitable for start-ups, small to medium-sized businesses or even as temporary offices with 5 to 6 employees.',
+      'You can focus on building up your business without being bogged down by trivial, yet indispensable, matters like renovation, furniture, utilities and cleaning. As your business grows, you have the flexibility to upgrade to a bigger office suite within Areta Fitted Offices, or take up a few more suites and set your preferred configuration without too much hassle.',
     ],
   },
   {
@@ -159,9 +200,9 @@ export const workstationTypes = [
     summary:
       'Renovated, pre-furnished and pre-fitted large window suites within a managed workspace at The Octagon.',
     description: [
-      'Areta Fitted Offices offers a cost-effective and efficient solution: renovated, pre-furnished and pre-fitted individual offices within a large managed workspace at The Octagon.',
-      'These medium/large 7-11 workstation private suites are ready to use with minimal setting up, and suit start-ups, medium to large businesses, or temporary offices with 7 to 11 employees.',
-      'Need more room? Take up adjoining suites and combine them into an even bigger office with your preferred configuration.',
+      "Areta Fitted Offices offers you a cost-effective and efficient solution by providing renovated, pre-furnished and pre-fitted individual offices within a large managed workspace at The Octagon, a 3-minute walk from Telok Ayer MRT station and 5 minutes from Raffles Place and Tanjong Pagar MRT stations, right in the heart of Singapore's CBD.",
+      'These medium/large 7-11 workstation private office suites are ready for use with minimal setting up or configuration, and are suitable for start-ups, medium to large businesses or even as temporary offices with 7 to 11 employees.',
+      'You can focus on building up your business without being bogged down by trivial, yet indispensable, matters like renovation, furniture, utilities and cleaning. As your business grows, you have the flexibility to take up a few more office suites and combine them into an even bigger office, with your preferred configuration, without too much hassle.',
     ],
   },
 ];
@@ -216,7 +257,7 @@ export const rooms = [
     name: 'Meeting Room A',
     kind: 'Meeting room',
     capacity: 6,
-    image: IMG + 'meeting-rooms.jpg',
+    image: IMG + 'meeting-room-large.jpg',
     features: ['Glass whiteboard', 'Wi-Fi', 'Round table'],
     active: true,
   },
@@ -225,7 +266,7 @@ export const rooms = [
     name: 'Meeting Room B',
     kind: 'Meeting room',
     capacity: 4,
-    image: IMG + 'meeting-room-2.jpg',
+    image: IMG + 'meeting-room-small.jpg',
     features: ['Glass whiteboard', 'Wi-Fi', 'Privacy blinds'],
     active: true,
   },
@@ -234,7 +275,7 @@ export const rooms = [
     name: 'Meeting Pod',
     kind: 'Meeting pod',
     capacity: 2,
-    image: IMG + 'shared-work-area.jpg',
+    image: IMG + 'room-glass.jpg',
     features: ['Quiet calls', 'Wi-Fi'],
     active: true,
   },

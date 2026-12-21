@@ -14,9 +14,18 @@ export default function ClientLogos() {
       <div className="marquee" aria-label="Client logos">
         <div className="marquee__track">
           {[...clients, ...clients].map((c, i) => (
-            <div className="marquee__item" key={i} aria-hidden={i >= clients.length}>
+            <a
+              className="marquee__item"
+              key={i}
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-hidden={i >= clients.length}
+              tabIndex={i >= clients.length ? -1 : undefined}
+              title={c.name}
+            >
               <img src={c.logo} alt={i < clients.length ? c.name : ''} loading="lazy" />
-            </div>
+            </a>
           ))}
         </div>
       </div>

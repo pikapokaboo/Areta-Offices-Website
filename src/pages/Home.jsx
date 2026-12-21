@@ -151,7 +151,7 @@ export default function Home() {
             )}
           </div>
           <div className="split__media">
-            <img src={IMG + 'meeting-rooms.jpg'} alt="Meeting room at Areta" loading="lazy" />
+            <img src={IMG + 'meeting-room-large.jpg'} alt="Meeting room at Areta" loading="lazy" />
           </div>
         </div>
       </section>

@@ -27,7 +27,7 @@ export default function About() {
       <PageHero
         title="A cross between traditional bare and fully serviced office space."
         subtitle="Ready-to-use private suites at The Octagon, right above Telok Ayer MRT."
-        image={IMG + 'common-area.jpg'}
+        image={IMG + 'octagon-palms.jpg'}
         crumbs={[{ label: 'About us' }]}
       />
 
