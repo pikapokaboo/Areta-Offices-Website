@@ -7,6 +7,9 @@ ageing WordPress theme into a modern **React** web app. The redesign also adds a
 The brief: keep the brand (colours, typefaces, photography) but bring the UI up to date, and replace the "call us to book a
 room" workflow with something tenants can do themselves.
 
+**Live demo:** https://pikapokaboo.github.io/Areta-Offices-Website/ (sign in with the demo Tenant or Admin buttons; all
+accounts and bookings are fictional and stored only in your browser)
+
 ![Homepage](docs/screenshots/home.jpg)
 
 ## Highlights
@@ -99,6 +102,11 @@ Then open http://localhost:5173. On the sign-in page, use the **demo accounts** 
 role.
 
 Optional settings (dev account, EmailJS, Firebase) go in `.env.local`. Copy `.env.example` to start.
+
+### Deploying
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds with `npm run build:pages` (sets the
+`/Areta-Offices-Website/` base path and adds a `404.html` fallback so deep links work) and publishes to GitHub Pages.
 
 ## Privacy
 

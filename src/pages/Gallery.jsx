@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { gallery } from '../data/seed';
 import PageHero from '../components/ui/PageHero';
 import CtaBand from '../components/sections/CtaBand';
+import { IMG } from '../lib/assets';
 
 export default function Gallery() {
   const [index, setIndex] = useState(null);
@@ -26,7 +27,7 @@ export default function Gallery() {
 
   return (
     <>
-      <PageHero title="Gallery" subtitle="Take a look around Areta Fitted Offices." image="/images/lobby.jpg" crumbs={[{ label: 'Gallery' }]} />
+      <PageHero title="Gallery" subtitle="Take a look around Areta Fitted Offices." image={IMG + 'lobby.jpg'} crumbs={[{ label: 'Gallery' }]} />
       <section className="section">
         <div className="container gallery">
           {gallery.map((g, i) => (

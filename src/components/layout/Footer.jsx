@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { Mail, MapPin, Phone, Printer, Star } from 'lucide-react';
+import { IMG } from '../../lib/assets';
 
 // Lucide v1 dropped brand icons, so LinkedIn is inlined.
 const Linkedin = ({ size = 18 }) => (
@@ -17,7 +18,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <img src="/images/logo-white.png" alt="Areta fitted offices" width="160" height="55" />
+          <img src={IMG + 'logo-white.png'} alt="Areta fitted offices" width="160" height="55" />
           <p>Fitted private office suites in the heart of Singapore's CBD, directly above Telok Ayer MRT.</p>
           <div className="footer__social">
             <a href={social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">

@@ -5,7 +5,9 @@
 // Everything under DEMO_* (accounts, bookings, enquiries) is FICTIONAL and exists
 // only so the booking system and dashboards have something to show.
 
-export const SEED_VERSION = 3;
+import { IMG } from '../lib/assets';
+
+export const SEED_VERSION = 4;
 
 // sha256("demo1234"). Demo accounts only, never used for real users.
 const DEMO_PASSWORD_HASH = '0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d';
@@ -74,30 +76,30 @@ export const content = {
 };
 
 export const clients = [
-  { name: '3C Wireless', logo: '/images/clients/3c-wireless.jpg' },
-  { name: 'Upper Spring', logo: '/images/clients/upper-spring.jpg' },
-  { name: 'CSH', logo: '/images/clients/csh.jpg' },
-  { name: 'Cisbay', logo: '/images/clients/cisbay.jpg' },
-  { name: 'Haku', logo: '/images/clients/haku.jpg' },
-  { name: 'EQS Group', logo: '/images/clients/eqs.jpg' },
-  { name: 'AUN Global Marketing', logo: '/images/clients/aun-global.jpg' },
-  { name: 'Lighthouse Advisors', logo: '/images/clients/lighthouse-advisors.jpg' },
-  { name: 'Traction Digital', logo: '/images/clients/traction-digital.jpg' },
+  { name: '3C Wireless', logo: IMG + 'clients/3c-wireless.jpg' },
+  { name: 'Upper Spring', logo: IMG + 'clients/upper-spring.jpg' },
+  { name: 'CSH', logo: IMG + 'clients/csh.jpg' },
+  { name: 'Cisbay', logo: IMG + 'clients/cisbay.jpg' },
+  { name: 'Haku', logo: IMG + 'clients/haku.jpg' },
+  { name: 'EQS Group', logo: IMG + 'clients/eqs.jpg' },
+  { name: 'AUN Global Marketing', logo: IMG + 'clients/aun-global.jpg' },
+  { name: 'Lighthouse Advisors', logo: IMG + 'clients/lighthouse-advisors.jpg' },
+  { name: 'Traction Digital', logo: IMG + 'clients/traction-digital.jpg' },
 ];
 
 export const gallery = [
-  { src: '/images/main-building.jpg', caption: 'Main Building' },
-  { src: '/images/lobby.jpg', caption: 'Lobby Waiting Area' },
-  { src: '/images/suite-large-window.jpg', caption: 'Medium/Large Fitted Office Suite' },
-  { src: '/images/meeting-rooms.jpg', caption: 'Meeting Rooms' },
-  { src: '/images/common-area.jpg', caption: 'Common Area' },
-  { src: '/images/corridor.jpg', caption: 'Corridor' },
-  { src: '/images/shared-work-area.jpg', caption: 'Shared Work Area' },
-  { src: '/images/workstation-window.jpg', caption: 'Window Workstation' },
-  { src: '/images/main-entrance.jpg', caption: 'Main Entrance' },
-  { src: '/images/pantry.jpg', caption: 'Pantry' },
-  { src: '/images/meeting-room-2.jpg', caption: 'Meeting Pod' },
-  { src: '/images/restroom.jpg', caption: 'Restroom' },
+  { src: IMG + 'main-building.jpg', caption: 'Main Building' },
+  { src: IMG + 'lobby.jpg', caption: 'Lobby Waiting Area' },
+  { src: IMG + 'suite-large-window.jpg', caption: 'Medium/Large Fitted Office Suite' },
+  { src: IMG + 'meeting-rooms.jpg', caption: 'Meeting Rooms' },
+  { src: IMG + 'common-area.jpg', caption: 'Common Area' },
+  { src: IMG + 'corridor.jpg', caption: 'Corridor' },
+  { src: IMG + 'shared-work-area.jpg', caption: 'Shared Work Area' },
+  { src: IMG + 'workstation-window.jpg', caption: 'Window Workstation' },
+  { src: IMG + 'main-entrance.jpg', caption: 'Main Entrance' },
+  { src: IMG + 'pantry.jpg', caption: 'Pantry' },
+  { src: IMG + 'meeting-room-2.jpg', caption: 'Meeting Pod' },
+  { src: IMG + 'restroom.jpg', caption: 'Restroom' },
 ];
 
 // Slugs match the old WordPress URLs so existing Google links keep working.
@@ -108,7 +110,7 @@ export const workstationTypes = [
     title: '1-3 Workstations Internal Office Suites',
     shortTitle: '1–3 Workstations',
     tagline: 'Create space that will help you find the inspiration',
-    image: '/images/suite-small-window.jpg',
+    image: IMG + 'suite-small-window.jpg',
     summary:
       'Private office suites in a large managed workspace: cost-effective, efficient, and without compromising the privacy your work requires.',
     description: [
@@ -123,7 +125,7 @@ export const workstationTypes = [
     title: '3-5 Workstations Internal/Window Office Suites',
     shortTitle: '3–5 Workstations',
     tagline: 'Find the inspiration in your created space',
-    image: '/images/suite-1116.jpg',
+    image: IMG + 'suite-1116.jpg',
     summary:
       'A cross between a traditional bare office and a fully serviced office: ready for immediate use, and you only pay for the space you need.',
     description: [
@@ -138,7 +140,7 @@ export const workstationTypes = [
     title: '5-6 Workstations Window Office Suites',
     shortTitle: '5–6 Workstations',
     tagline: 'Furnished office for small to medium-sized businesses',
-    image: '/images/suite-medium.jpg',
+    image: IMG + 'suite-medium.jpg',
     summary:
       'Medium-sized private window suites, ready to use with minimal setting up. Ideal for teams of 5 to 6.',
     description: [
@@ -153,7 +155,7 @@ export const workstationTypes = [
     title: '7-11 Workstations Window Office Suites',
     shortTitle: '7–11 Workstations',
     tagline: 'Fitted office suites for mid to large-sized businesses',
-    image: '/images/suite-large-window.jpg',
+    image: IMG + 'suite-large-window.jpg',
     summary:
       'Renovated, pre-furnished and pre-fitted large window suites within a managed workspace at The Octagon.',
     description: [
@@ -214,7 +216,7 @@ export const rooms = [
     name: 'Meeting Room A',
     kind: 'Meeting room',
     capacity: 6,
-    image: '/images/meeting-rooms.jpg',
+    image: IMG + 'meeting-rooms.jpg',
     features: ['Glass whiteboard', 'Wi-Fi', 'Round table'],
     active: true,
   },
@@ -223,7 +225,7 @@ export const rooms = [
     name: 'Meeting Room B',
     kind: 'Meeting room',
     capacity: 4,
-    image: '/images/meeting-room-2.jpg',
+    image: IMG + 'meeting-room-2.jpg',
     features: ['Glass whiteboard', 'Wi-Fi', 'Privacy blinds'],
     active: true,
   },
@@ -232,7 +234,7 @@ export const rooms = [
     name: 'Meeting Pod',
     kind: 'Meeting pod',
     capacity: 2,
-    image: '/images/shared-work-area.jpg',
+    image: IMG + 'shared-work-area.jpg',
     features: ['Quiet calls', 'Wi-Fi'],
     active: true,
   },

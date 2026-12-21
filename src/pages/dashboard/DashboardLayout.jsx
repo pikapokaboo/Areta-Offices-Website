@@ -17,6 +17,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useStore } from '../../services/store';
 import { hasRole, ROLE_LABELS } from '../../lib/roles';
 import Avatar from '../../components/ui/Avatar';
+import { IMG } from '../../lib/assets';
 
 const NAV = [
   { group: null, items: [{ to: '/dashboard', label: 'Overview', icon: LayoutDashboard, role: 'user', end: true }] },
@@ -59,7 +60,7 @@ export default function DashboardLayout() {
     <div className="dash">
       <aside className="dash__side">
         <Link to="/" className="dash__logo">
-          <img src="/images/logo.png" alt="Areta fitted offices" width="130" height="36" />
+          <img src={IMG + 'logo.png'} alt="Areta fitted offices" width="130" height="36" />
         </Link>
         <nav className="dash-nav" aria-label="Dashboard">
           {groups.map((g, gi) => (

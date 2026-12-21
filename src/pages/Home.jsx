@@ -12,6 +12,7 @@ import WorkstationCard from '../components/sections/WorkstationCard';
 import Testimonials from '../components/sections/Testimonials';
 import ClientLogos from '../components/sections/ClientLogos';
 import CtaBand from '../components/sections/CtaBand';
+import { IMG } from '../lib/assets';
 
 export default function Home() {
   const content = useStore((s) => s.content);
@@ -88,8 +89,8 @@ export default function Home() {
             </Link>
           </div>
           <div className="split__media">
-            <img src="/images/suite-large-window.jpg" alt="A fitted window office suite" loading="lazy" />
-            <img className="split__media-inset" src="/images/workstation-window.jpg" alt="A workstation by the window" loading="lazy" />
+            <img src={IMG + 'suite-large-window.jpg'} alt="A fitted window office suite" loading="lazy" />
+            <img className="split__media-inset" src={IMG + 'workstation-window.jpg'} alt="A workstation by the window" loading="lazy" />
           </div>
         </div>
       </section>
@@ -150,7 +151,7 @@ export default function Home() {
             )}
           </div>
           <div className="split__media">
-            <img src="/images/meeting-rooms.jpg" alt="Meeting room at Areta" loading="lazy" />
+            <img src={IMG + 'meeting-rooms.jpg'} alt="Meeting room at Areta" loading="lazy" />
           </div>
         </div>
       </section>

@@ -5,6 +5,7 @@ import PageHero from '../components/ui/PageHero';
 import SectionHeading from '../components/ui/SectionHeading';
 import Amenities from '../components/sections/Amenities';
 import CtaBand from '../components/sections/CtaBand';
+import { IMG } from '../lib/assets';
 
 const INCLUDED = [
   'Basic rent',
@@ -26,7 +27,7 @@ export default function About() {
       <PageHero
         title="A cross between traditional bare and fully serviced office space."
         subtitle="Ready-to-use private suites at The Octagon, right above Telok Ayer MRT."
-        image="/images/common-area.jpg"
+        image={IMG + 'common-area.jpg'}
         crumbs={[{ label: 'About us' }]}
       />
 

@@ -9,6 +9,7 @@
 import { useSyncExternalStore } from 'react';
 import { createSeedState, generateDemoBookings, SEED_VERSION } from '../data/seed';
 import { validateBooking } from '../lib/booking';
+import { IMG } from '../lib/assets';
 
 const KEY = 'areta-demo-state';
 const listeners = new Set();
@@ -100,7 +101,7 @@ export function addRoom(room) {
   setState((s) => ({
     rooms: [
       ...s.rooms,
-      { id: uid('room'), kind: 'Meeting room', capacity: 4, features: [], image: '/images/meeting-rooms.jpg', active: true, ...room },
+      { id: uid('room'), kind: 'Meeting room', capacity: 4, features: [], image: IMG + 'meeting-rooms.jpg', active: true, ...room },
     ],
   }));
 }

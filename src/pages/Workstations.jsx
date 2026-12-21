@@ -7,6 +7,7 @@ import PageHero from '../components/ui/PageHero';
 import SectionHeading from '../components/ui/SectionHeading';
 import WorkstationCard from '../components/sections/WorkstationCard';
 import CtaBand from '../components/sections/CtaBand';
+import { IMG } from '../lib/assets';
 
 export default function Workstations() {
   const suites = useStore((s) => s.suites);
@@ -17,7 +18,7 @@ export default function Workstations() {
       <PageHero
         title="Workspaces. We made it simple."
         subtitle={`${suites.length} private office suites, from 1 to 11 workstations.`}
-        image="/images/corridor.jpg"
+        image={IMG + 'corridor.jpg'}
         crumbs={[{ label: 'Workstations' }]}
       />
       <section className="section">

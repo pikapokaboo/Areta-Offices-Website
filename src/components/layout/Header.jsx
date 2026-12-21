@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { workstationTypes } from '../../data/seed';
 import UserMenu from './UserMenu';
+import { IMG } from '../../lib/assets';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -27,12 +28,12 @@ export default function Header() {
     <header className={`header ${scrolled ? 'header--scrolled' : ''}`}>
       <div className="container header__inner">
         <Link to="/" className="header__logo" aria-label="Areta Fitted Offices home">
-          <img src="/images/logo.png" alt="Areta fitted offices" width="180" height="49" />
+          <img src={IMG + 'logo.png'} alt="Areta fitted offices" width="180" height="49" />
         </Link>
 
         <nav className={`nav ${open ? 'nav--open' : ''}`} aria-label="Main">
           <div className="nav__drawer-head">
-            <img src="/images/logo.png" alt="" width="120" height="33" />
+            <img src={IMG + 'logo.png'} alt="" width="120" height="33" />
             <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close menu">
               <X size={24} />
             </button>
