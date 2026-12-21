@@ -1,0 +1,68 @@
+import { useState } from 'react';
+import { BellRing } from 'lucide-react';
+import Modal from '../ui/Modal';
+import { addEnquiry, useStore } from '../../services/store';
+import { sendEmail } from '../../services/email';
+import { useToast } from '../../context/ToastContext';
+import { useAuth } from '../../context/AuthContext';
+
+/** "Request a reminder" for an occupied suite: joins the waitlist and emails the office. */
+export default function ReminderModal({ suite, onClose }) {
+  const { user } = useAuth();
+  const officeEmail = useStore((s) => s.content.contact.email);
+  const toast = useToast();
+  const [form, setForm] = useState({ name: user?.name ?? '', email: user?.email ?? '', message: '' });
+  const [busy, setBusy] = useState(false);
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await sendEmail('reminder', {
+        to_email: officeEmail,
+        from_name: form.name,
+        reply_to: form.email,
+        suite: suite.number,
+        capacity: `${suite.capacity} workstations`,
+        message: form.message || '(no message)',
+      });
+      addEnquiry({ kind: 'reminder', name: form.name, email: form.email, phone: '', suite: suite.number, message: form.message });
+      toast(`You're on the list. We'll email you when suite ${suite.number} becomes available.`);
+      onClose();
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Modal title={`Remind me about suite ${suite.number}`} onClose={onClose}>
+      <form onSubmit={submit} className="form">
+        <div className="notice">
+          <BellRing size={18} />
+          <span>
+            Suite {suite.number} ({suite.type}, {suite.capacity} workstations) is currently occupied. Leave your details and
+            we'll email you as soon as it's available.
+          </span>
+        </div>
+        <label className="field">
+          <span>Full name *</span>
+          <input required value={form.name} onChange={set('name')} autoComplete="name" />
+        </label>
+        <label className="field">
+          <span>Email address *</span>
+          <input required type="email" value={form.email} onChange={set('email')} autoComplete="email" />
+        </label>
+        <label className="field">
+          <span>Anything we should know?</span>
+          <textarea rows={3} value={form.message} onChange={set('message')} placeholder="e.g. team size, move-in date" />
+        </label>
+        <button className="btn btn--primary btn--block" disabled={busy}>
+          {busy ? 'Sending…' : 'Notify me'}
+        </button>
+      </form>
+    </Modal>
+  );
+}

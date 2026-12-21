@@ -1,0 +1,220 @@
+import { useState } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
+import { addRoom, removeRoom, updateBookingSettings, updateRoom, useStore } from '../../../services/store';
+import { useToast } from '../../../context/ToastContext';
+import { minutesToLabel } from '../../../lib/booking';
+import { gallery } from '../../../data/seed';
+
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+export default function Rooms() {
+  const rooms = useStore((s) => s.rooms);
+  const bookings = useStore((s) => s.bookings);
+
+  return (
+    <div className="dash-page">
+      <header className="dash-page__head">
+        <div>
+          <h1>Rooms &amp; booking rules</h1>
+          <p className="muted">Add or edit bookable spaces and decide how tenants can book them.</p>
+        </div>
+        <button className="btn btn--primary" onClick={() => addRoom({ name: `New room ${rooms.length + 1}` })}>
+          <Plus size={18} /> Add room
+        </button>
+      </header>
+
+      <RulesForm />
+
+      <h2 className="dash-section-title">Bookable spaces</h2>
+      <div className="room-editor-grid">
+        {rooms.map((r) => (
+          <RoomEditor key={r.id} room={r} bookingCount={bookings.filter((b) => b.roomId === r.id && new Date(b.end) > new Date()).length} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function RulesForm() {
+  const settings = useStore((s) => s.bookingSettings);
+  const toast = useToast();
+  const [form, setForm] = useState(settings);
+  const set = (k, parse = (v) => v) => (e) => setForm((f) => ({ ...f, [k]: parse(e.target.value) }));
+  const allDay = form.openTime === '00:00' && form.closeTime === '24:00';
+  const dirty = JSON.stringify(form) !== JSON.stringify(settings);
+
+  const toggleDay = (d) =>
+    setForm((f) => ({ ...f, openDays: f.openDays.includes(d) ? f.openDays.filter((x) => x !== d) : [...f.openDays, d].sort() }));
+
+  const save = (e) => {
+    e.preventDefault();
+    if (form.maxDurationMinutes % form.slotMinutes !== 0) {
+      toast('Maximum booking length must be a multiple of the slot length.', 'error');
+      return;
+    }
+    if (!allDay && form.closeTime <= form.openTime) {
+      toast('Closing time must be after opening time.', 'error');
+      return;
+    }
+    updateBookingSettings(form);
+    toast('Booking rules saved. Existing bookings are not affected.');
+  };
+
+  return (
+    <form className="card form rules-form" onSubmit={save}>
+      <h3>Booking rules</h3>
+      <div className="form__grid">
+        <label className="field">
+          <span>Time slot length</span>
+          <select value={form.slotMinutes} onChange={set('slotMinutes', Number)}>
+            {[15, 30, 60].map((m) => (
+              <option key={m} value={m}>
+                {minutesToLabel(m)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>Maximum per booking</span>
+          <select value={form.maxDurationMinutes} onChange={set('maxDurationMinutes', Number)}>
+            {[30, 60, 90, 120, 180, 240, 480].map((m) => (
+              <option key={m} value={m}>
+                {minutesToLabel(m)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>Book up to (days ahead)</span>
+          <input type="number" min="1" max="365" value={form.advanceDays} onChange={set('advanceDays', Number)} />
+        </label>
+        <label className="field">
+          <span>Max upcoming bookings per tenant</span>
+          <input type="number" min="0" max="50" value={form.maxUpcomingPerTenant} onChange={set('maxUpcomingPerTenant', Number)} />
+          <small className="muted">0 = unlimited</small>
+        </label>
+      </div>
+
+      <div className="field">
+        <span>Opening hours</span>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={allDay}
+            onChange={(e) => setForm((f) => ({ ...f, openTime: e.target.checked ? '00:00' : '08:00', closeTime: e.target.checked ? '24:00' : '20:00' }))}
+          />
+          Open 24 hours
+        </label>
+        {!allDay && (
+          <div className="form__row">
+            <input type="time" step="1800" value={form.openTime} onChange={set('openTime')} aria-label="Opening time" />
+            <input type="time" step="1800" value={form.closeTime} onChange={set('closeTime')} aria-label="Closing time" />
+          </div>
+        )}
+      </div>
+
+      <div className="field">
+        <span>Open days</span>
+        <div className="day-toggles">
+          {DAYS.map((d, i) => (
+            <button type="button" key={d} className={form.openDays.includes(i) ? 'active' : ''} onClick={() => toggleDay(i)}>
+              {d}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="row-end">
+        {dirty && (
+          <button type="button" className="btn btn--text" onClick={() => setForm(settings)}>
+            Discard
+          </button>
+        )}
+        <button className="btn btn--primary" disabled={!dirty}>
+          Save rules
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function RoomEditor({ room, bookingCount }) {
+  const toast = useToast();
+  const [form, setForm] = useState({ ...room, features: room.features.join(', ') });
+  const set = (k, parse = (v) => v) => (e) => setForm((f) => ({ ...f, [k]: parse(e.target.value) }));
+  const dirty = form.name !== room.name || form.kind !== room.kind || form.capacity !== room.capacity || form.image !== room.image || form.features !== room.features.join(', ');
+
+  const save = (e) => {
+    e.preventDefault();
+    updateRoom(room.id, {
+      name: form.name.trim(),
+      kind: form.kind,
+      capacity: form.capacity,
+      image: form.image,
+      features: form.features.split(',').map((f) => f.trim()).filter(Boolean),
+    });
+    toast(`${form.name} saved.`);
+  };
+
+  const remove = () => {
+    const msg = bookingCount
+      ? `Delete ${room.name}? Its ${bookingCount} upcoming booking(s) will be cancelled.`
+      : `Delete ${room.name}?`;
+    if (confirm(msg)) {
+      removeRoom(room.id);
+      toast(`${room.name} deleted.`);
+    }
+  };
+
+  return (
+    <form className={`card room-editor ${room.active ? '' : 'room-editor--off'}`} onSubmit={save}>
+      <img src={form.image} alt="" />
+      <div className="form">
+        <div className="row-between">
+          <label className="switch">
+            <input type="checkbox" checked={room.active} onChange={(e) => updateRoom(room.id, { active: e.target.checked })} />
+            <span>{room.active ? 'Bookable' : 'Hidden from tenants'}</span>
+          </label>
+          <button type="button" className="icon-btn text-danger" onClick={remove} aria-label={`Delete ${room.name}`}>
+            <Trash2 size={18} />
+          </button>
+        </div>
+        <label className="field">
+          <span>Name</span>
+          <input required value={form.name} onChange={set('name')} />
+        </label>
+        <div className="form__row">
+          <label className="field">
+            <span>Type</span>
+            <select value={form.kind} onChange={set('kind')}>
+              <option>Meeting room</option>
+              <option>Meeting pod</option>
+              <option>Phone booth</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>Capacity</span>
+            <input type="number" min="1" max="50" value={form.capacity} onChange={set('capacity', Number)} />
+          </label>
+        </div>
+        <label className="field">
+          <span>Features (comma separated)</span>
+          <input value={form.features} onChange={set('features')} placeholder="TV screen, Whiteboard" />
+        </label>
+        <label className="field">
+          <span>Photo</span>
+          <select value={form.image} onChange={set('image')}>
+            {gallery.map((g) => (
+              <option key={g.src} value={g.src}>
+                {g.caption}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="btn btn--primary btn--sm" disabled={!dirty}>
+          Save room
+        </button>
+      </div>
+    </form>
+  );
+}

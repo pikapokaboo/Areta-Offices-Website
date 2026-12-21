@@ -1,0 +1,10 @@
+{
+  "name": "Areta Fitted Offices",
+  "short_name": "Areta",
+  "description": "Fitted office suites and meeting room booking at The Octagon, Singapore.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f73859",
+  "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+}

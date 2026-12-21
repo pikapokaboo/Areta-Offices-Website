@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.local
+
+# Environment files: secrets, Firebase config, dev account. NEVER commit these.
+.env
+.env.*
+!.env.example
+
+# Firebase local state
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
