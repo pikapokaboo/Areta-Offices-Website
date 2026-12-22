@@ -250,7 +250,7 @@ function NotifyWaitlist({ suite, waiting, onClose }) {
           to_name: e.name,
           suite: suite.number,
           capacity: `${suite.capacity} workstations`,
-          price: suite.price ? `${formatPrice(suite.price)}/month` : 'please enquire',
+          price: suite.price ? `From ${formatPrice(suite.price)}/month, subject to quotation` : 'Subject to quotation',
           reply_to: contact.email,
           phone: contact.phone,
         });

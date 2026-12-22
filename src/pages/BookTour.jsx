@@ -37,6 +37,7 @@ export default function BookTour() {
         subject: `New tour request from ${form.name}`,
         heading: 'New tour request',
         intro: 'Someone has asked for a tour on the website.',
+        suite_label: 'Preferred suite',
         extra_label: 'Preferred date',
         extra_value: form.preferredDate || 'Flexible',
         note: 'Reply to this email to answer them directly.',

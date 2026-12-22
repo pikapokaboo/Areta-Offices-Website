@@ -27,6 +27,7 @@ export default function ReminderModal({ suite, onClose }) {
         heading: `Reminder request for suite ${suite.number}`,
         intro: 'Someone wants to be told when this suite becomes available.',
         phone: 'Not given',
+        suite_label: 'Suite',
         extra_label: 'Size',
         extra_value: `${suite.capacity} workstations`,
         note: 'They are on the waitlist under Enquiries in the dashboard. When the suite frees up, mark it Available in Suites & pricing and the website will offer to email them.',
