@@ -52,3 +52,18 @@ do: run `npm run package:site` again and repeat step 3 (no need to delete `.htac
 - **Wrong folder:** if the domain is an *addon domain*, its files may not live in `public_html`. In cPanel, open
   **Domains** and check the **Document Root** next to the domain; upload there instead.
 - **To undo everything:** delete the new files and extract the backup from step 2 back into the same folder.
+
+## Sending a second domain to the site
+
+If the hosting account's main domain should forward to the site's domain (here aretaofficespace.com →
+aretaoffices.com), put only this in the main domain's `public_html/.htaccess`, and remove the site files
+(`index.html`, `assets`, `images`) from `public_html` itself. Keep `.well-known` and the site's own folder.
+
+```
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?aretaofficespace\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://aretaoffices.com/$1 [R=301,L]
+```
+
+Only the website forwards: email, webmail and cPanel on that domain keep working.
