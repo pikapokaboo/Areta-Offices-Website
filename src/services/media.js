@@ -8,7 +8,7 @@
 // useImageSrc() turns any of these into something an <img> can show.
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { backend, useStore } from './store';
+import { backend, trackSave, useStore } from './store';
 import { getState } from './state';
 import { IMAGE_SLOTS } from '../data/seed';
 
@@ -111,11 +111,16 @@ export async function compressImage(file, { maxSide = 1600, maxBytes = 700_000 }
 
 // ── Upload & clean-up ────────────────────────────────────────────────────
 /** Compresses and stores an image file. Returns the src to save (e.g. in the gallery). */
-export async function uploadImage(file, options) {
-  const img = await compressImage(file, options);
-  const { src, id } = await (await backend()).saveImage({ ...img, name: file.name });
-  if (id) rememberMedia(id, img.data);
-  return src;
+export function uploadImage(file, options) {
+  return trackSave(
+    (async () => {
+      const img = await compressImage(file, options);
+      const { src, id } = await (await backend()).saveImage({ ...img, name: file.name });
+      if (id) rememberMedia(id, img.data);
+      return src;
+    })(),
+    () => true,
+  );
 }
 
 /**

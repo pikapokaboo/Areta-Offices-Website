@@ -378,19 +378,27 @@ export const removeEnquiry = (id) => run(() => deleteDoc(doc(db, 'enquiries', id
 
 /**
  * First run (`full`): copies the site content, website images, suites, rooms and
- * booking rules into an empty Firestore.
+ * booking rules into Firestore. Only fills in what's missing, so anything already
+ * edited (e.g. the gallery, before the rest was set up) is kept.
  * Afterwards: resets only the website text and images to the defaults in the code
  * (the developer can't overwrite business data like suites or rooms).
  */
 export const seedDatabase = ({ full = false } = {}) =>
   run(async () => {
     const batch = writeBatch(db);
-    batch.set(doc(db, 'settings', 'content'), defaultContent);
-    batch.set(doc(db, 'settings', 'site'), defaultSite());
-    if (full) {
-      batch.set(doc(db, 'settings', 'booking'), defaultSettings);
-      defaultSuites.forEach((s) => batch.set(doc(db, 'suites', s.id), { ...s, updatedAt: serverTimestamp() }));
-      defaultRooms.forEach((r, i) => batch.set(doc(db, 'rooms', r.id), { ...r, order: i }));
+    if (!full) {
+      batch.set(doc(db, 'settings', 'content'), defaultContent);
+      batch.set(doc(db, 'settings', 'site'), defaultSite());
+    } else {
+      const writes = [
+        [doc(db, 'settings', 'content'), defaultContent],
+        [doc(db, 'settings', 'site'), defaultSite()],
+        [doc(db, 'settings', 'booking'), defaultSettings],
+        ...defaultSuites.map((s) => [doc(db, 'suites', s.id), { ...s, updatedAt: serverTimestamp() }]),
+        ...defaultRooms.map((r, i) => [doc(db, 'rooms', r.id), { ...r, order: i }]),
+      ];
+      const existing = await Promise.all(writes.map(([ref]) => getDoc(ref).then((s) => s.exists())));
+      writes.forEach(([ref, data], i) => existing[i] || batch.set(ref, data));
     }
     await batch.commit();
   });

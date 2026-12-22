@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, ImagePlus, Info, RotateCcw, Trash2, Upload } from 'lucide-react';
+import { Link } from 'react-router';
+import { ExternalLink, ArrowDown, ArrowUp, ImagePlus, Info, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { updateSite, useStore } from '../../../services/store';
 import { releaseImage, uploadImage } from '../../../services/media';
 import { useToast } from '../../../context/ToastContext';
 import { IMAGE_SLOTS } from '../../../data/seed';
 import { IS_FIREBASE } from '../../../config';
 import Img from '../../../components/ui/Img';
+import SaveStatus from '../../../components/ui/SaveStatus';
 
 // Demo uploads live in localStorage (about 5 MB), so they're compressed harder.
 const PHOTO = IS_FIREBASE ? { maxSide: 1600, maxBytes: 700_000 } : { maxSide: 1200, maxBytes: 300_000 };
@@ -47,7 +49,16 @@ export default function SiteImages() {
       <header className="dash-page__head">
         <div>
           <h1>Website images</h1>
-          <p className="muted">Swap photos on the public site, manage the gallery and tenant logos. Changes go live straight away.</p>
+          <p className="muted">
+            Swap photos on the public site, manage the gallery and tenant logos. There’s no Save button: every change is
+            saved and goes live straight away.
+          </p>
+        </div>
+        <div className="dash-page__actions">
+          <SaveStatus />
+          <Link to={tab === 'gallery' ? '/gallery' : '/'} target="_blank" className="btn btn--ghost">
+            <ExternalLink size={16} /> View site
+          </Link>
         </div>
       </header>
 

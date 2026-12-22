@@ -1349,3 +1349,38 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Autosave status on the website editing pages */
+.dash-page__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface-2, #f1f3f5);
+  color: var(--muted, #6b7280);
+}
+.save-status--saved {
+  color: #1d7a46;
+  background: #e7f6ee;
+}
+.save-status--failed {
+  color: #b42318;
+  background: #fdecea;
+}
+.save-status .spin {
+  animation: save-spin 0.9s linear infinite;
+}
+@keyframes save-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

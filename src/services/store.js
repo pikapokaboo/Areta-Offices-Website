@@ -8,6 +8,7 @@
 // Writes return promises. Most failures are reported through onStoreError (a toast);
 // createBooking and addEnquiry throw instead, so their forms can show the message.
 
+import { useSyncExternalStore } from 'react';
 import { IS_FIREBASE } from '../config';
 import { createPublicState } from '../data/seed';
 import * as demo from './backends/demo';
@@ -55,6 +56,35 @@ const reported =
     }
   };
 
+// ── Save status ──────────────────────────────────────────────────────────
+// Website edits save the moment they're made (no Save button). The editing pages show
+// this status so it's obvious when a change has reached the live site.
+let saveStatus = { pending: 0, state: 'idle' }; // state: idle | saving | saved | failed
+const saveListeners = new Set();
+function setSaveStatus(next) {
+  saveStatus = { ...saveStatus, ...next };
+  saveListeners.forEach((l) => l());
+}
+/** Marks the site as saving until the promise settles. Resolves to the promise's value. */
+export async function trackSave(promise, ok = (v) => v !== false) {
+  setSaveStatus({ pending: saveStatus.pending + 1, state: 'saving' });
+  let succeeded = false;
+  try {
+    const value = await promise;
+    succeeded = ok(value);
+    return value;
+  } finally {
+    const pending = saveStatus.pending - 1;
+    setSaveStatus({ pending, state: !succeeded ? 'failed' : pending > 0 ? 'saving' : 'saved' });
+  }
+}
+export function useSaveStatus() {
+  return useSyncExternalStore(
+    (l) => (saveListeners.add(l), () => saveListeners.delete(l)),
+    () => saveStatus,
+  );
+}
+
 /** Wraps a backend function and lets errors through to the caller. */
 const thrown =
   (name) =>
@@ -62,7 +92,8 @@ const thrown =
     (await backendPromise)[name](...args);
 
 // ── Site content, suites, rooms ──────────────────────────────────────────
-export const updateSite = reported('updateSite');
+const updateSiteRaw = reported('updateSite');
+export const updateSite = (patch) => trackSave(updateSiteRaw(patch));
 export const updateContent = reported('updateContent');
 export const updateSuite = reported('updateSuite');
 export const updateRoom = reported('updateRoom');

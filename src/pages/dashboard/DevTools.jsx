@@ -124,11 +124,12 @@ function DatabaseCard() {
   const seed = async () => {
     const msg = seeded
       ? 'Reset the website text and images to the defaults from the code? Text edits, uploaded photos, gallery changes and logo changes will be lost. Suites, rooms, bookings and users are not touched.'
-      : 'Copy the website text, images, suites, rooms and booking rules into Firestore?';
+      : 'Copy the website text, images, suites, rooms and booking rules into Firestore? Anything already saved there is kept.';
     if (!confirm(msg)) return;
     const before = site;
     if (!(await seedDatabase({ full: !seeded }))) return;
     toast(seeded ? 'Website text and images reset.' : 'Firestore is set up with the site content.');
+    if (!seeded) return;
     // Delete uploads the reset left unused.
     const uploads = [...Object.values(before.images), ...before.gallery.map((g) => g.src), ...before.clients.map((c) => c.logo)];
     uploads.forEach((src) => releaseImage(src, defaultSite()));
