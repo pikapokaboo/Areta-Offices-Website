@@ -1,16 +1,16 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   Design tokens: navy, burnished gold and sage (chosen to match the logo),
+   Design tokens: navy, deep green and sage (chosen to match the logo),
    Playfair Display headings + Lato body
    ───────────────────────────────────────────────────────────────────────── */
 :root {
-  /* Brand: navy, burnished gold and sage, chosen to sit with the black-and-red logo
+  /* Brand: navy, deep green (#01604b) and sage, chosen to sit with the black-and-red logo
      (the logo's own red, #e60000, stays in the logo only). */
-  --gold: #b88e2e;
-  --gold-600: #9e7822;
-  --gold-700: #8a6a1f; /* gold for text on white (readable contrast) */
-  --gold-light: #e6c77f; /* gold for text on navy or photos */
-  --gold-50: #faf5ea;
-  --gold-100: #f1e6c8;
+  --accent: #01604b;
+  --accent-600: #014d3c;
+  --accent-700: #01604b; /* accent as text on white (already high contrast) */
+  --accent-light: #8fd3bd; /* accent as text on navy or photos */
+  --accent-50: #e8f3f0;
+  --accent-100: #cfe7df;
 
   --sage: #849b87;
   --sage-50: #f4f7f4;
@@ -93,7 +93,7 @@ button:disabled {
   cursor: not-allowed;
 }
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -184,11 +184,11 @@ p {
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-700);
+  color: var(--accent-700);
   margin-bottom: 0.75rem;
 }
 .eyebrow--light {
-  color: var(--gold-light);
+  color: var(--accent-light);
 }
 .container {
   width: 100%;
@@ -237,13 +237,13 @@ p {
   opacity: 0.55;
 }
 .btn--primary {
-  background: var(--gold);
-  color: var(--navy);
-  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--gold) 70%, transparent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .btn--primary:hover:not(:disabled) {
-  background: var(--gold-600);
-  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--gold) 80%, transparent);
+  background: var(--accent-600);
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--accent) 80%, transparent);
 }
 .btn--ghost {
   background: #fff;
@@ -251,22 +251,22 @@ p {
   color: var(--ink);
 }
 .btn--ghost:hover:not(:disabled) {
-  border-color: var(--gold);
-  color: var(--gold-700);
+  border-color: var(--accent);
+  color: var(--accent-700);
 }
 .btn--text {
   padding-inline: 0.6rem;
   color: var(--ink-2);
 }
 .btn--text:hover:not(:disabled) {
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .btn--white {
   background: #fff;
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .btn--white:hover {
-  background: var(--gold-50);
+  background: var(--accent-50);
 }
 .btn--outline-white {
   border-color: rgba(255, 255, 255, 0.7);
@@ -316,7 +316,7 @@ p {
   align-items: center;
   gap: 0.35rem;
   font-weight: 700;
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .link-arrow:hover svg:last-child {
   transform: translateX(3px);
@@ -359,8 +359,8 @@ p {
   color: #1d5b70;
 }
 .role-pill--admin {
-  background: var(--gold-100);
-  color: var(--gold-700);
+  background: var(--accent-100);
+  color: var(--accent-700);
 }
 .role-pill--dev {
   background: #ede4ff;
@@ -371,7 +371,7 @@ p {
   place-items: center;
   flex-shrink: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), #d4b05a);
+  background: linear-gradient(135deg, var(--accent), #2f8a72);
   color: #fff;
   font-weight: 900;
   letter-spacing: 0.02em;
@@ -440,8 +440,8 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 15%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 select {
   appearance: none;
@@ -460,7 +460,7 @@ select {
   cursor: pointer;
 }
 input[type='checkbox'] {
-  accent-color: var(--gold);
+  accent-color: var(--accent);
   width: 18px;
   height: 18px;
 }
@@ -532,11 +532,11 @@ input[type='checkbox'] {
 }
 .segmented button.active {
   background: #fff;
-  color: var(--gold-700);
+  color: var(--accent-700);
   box-shadow: var(--shadow-sm);
 }
 .segmented .count {
-  background: var(--gold);
+  background: var(--accent);
   color: #fff;
   font-size: 0.72rem;
   border-radius: 99px;
@@ -724,11 +724,11 @@ input[type='checkbox'] {
   line-height: 1.5;
 }
 .cookie-notice a {
-  color: var(--gold-700);
+  color: var(--accent-700);
   font-weight: 600;
 }
 .cookie-notice__icon {
-  color: var(--gold);
+  color: var(--accent);
   flex-shrink: 0;
 }
 @media (max-width: 560px) {
@@ -749,5 +749,5 @@ input[type='checkbox'] {
   color: var(--muted, #6b7280);
 }
 .form-consent a {
-  color: var(--gold-700);
+  color: var(--accent-700);
 }

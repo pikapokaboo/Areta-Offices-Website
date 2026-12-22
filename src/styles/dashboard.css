@@ -58,12 +58,12 @@
   color: var(--ink);
 }
 .dash-nav__link.active {
-  background: var(--gold-50);
-  color: var(--gold-700);
+  background: var(--accent-50);
+  color: var(--accent-700);
 }
 .dash-nav__badge {
   margin-left: auto;
-  background: var(--gold);
+  background: var(--accent);
   color: #fff;
   font-size: 0.72rem;
   padding: 0 0.45rem;
@@ -159,7 +159,7 @@
   margin: 0 0 0.35rem;
 }
 .next-booking p svg {
-  color: var(--gold);
+  color: var(--accent);
 }
 .next-booking .link-arrow {
   margin-top: 0.5rem;
@@ -227,7 +227,7 @@
   box-shadow: var(--shadow);
 }
 .stat svg {
-  color: var(--gold);
+  color: var(--accent);
   margin-bottom: 0.4rem;
 }
 .stat strong {
@@ -267,7 +267,7 @@
   min-width: 72px;
   font-weight: 900;
   font-size: 0.85rem;
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .schedule__btn {
   display: flex;
@@ -278,7 +278,7 @@
   border-radius: 8px;
 }
 .schedule__btn:hover strong {
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .schedule__btn .schedule__time {
   min-width: 128px;
@@ -293,8 +293,8 @@
   border-radius: 6px;
 }
 .tag--tour {
-  background: var(--gold-50);
-  color: var(--gold-700);
+  background: var(--accent-50);
+  color: var(--accent-700);
 }
 .tag--reminder {
   background: var(--sage-100);
@@ -305,7 +305,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
   vertical-align: middle;
   margin-left: 0.25rem;
 }
@@ -316,7 +316,7 @@
   padding: 0.55rem 0;
 }
 .details-list svg {
-  color: var(--gold);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -417,13 +417,13 @@
   font-family: var(--font-head);
 }
 .date-chip:hover {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 .date-chip--active {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--gold) 80%, transparent);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--accent) 80%, transparent);
 }
 .date-chip--active span {
   color: rgba(255, 255, 255, 0.85);
@@ -513,9 +513,9 @@
   border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--gold-700);
-  background: var(--gold-50);
-  border: 1.5px dashed var(--gold);
+  color: var(--accent-700);
+  background: var(--accent-50);
+  border: 1.5px dashed var(--accent);
 }
 .bgrid__slot:not(:disabled):hover span,
 .bgrid__slot:not(:disabled):focus-visible span {
@@ -569,9 +569,9 @@
   cursor: default;
 }
 .bgrid__booking--mine {
-  background: var(--gold-100);
-  border-left-color: var(--gold);
-  color: var(--gold-700);
+  background: var(--accent-100);
+  border-left-color: var(--accent);
+  color: var(--accent-700);
 }
 .bgrid__booking--past {
   opacity: 0.55;
@@ -581,7 +581,7 @@
   left: var(--time-w);
   right: 0;
   height: 2px;
-  background: var(--gold);
+  background: var(--accent);
   z-index: 3;
   pointer-events: none;
 }
@@ -593,7 +593,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
 }
 .bgrid__now span {
   position: absolute;
@@ -603,7 +603,7 @@
   text-align: right;
   font-size: 0.7rem;
   font-weight: 900;
-  color: var(--gold-700);
+  color: var(--accent-700);
   background: #fff;
 }
 .legend {
@@ -624,12 +624,12 @@
   border-radius: 4px;
 }
 .legend__free {
-  border: 1.5px dashed var(--gold);
+  border: 1.5px dashed var(--accent);
   background: #fff;
 }
 .legend__mine {
-  background: var(--gold-100);
-  border-left: 3px solid var(--gold);
+  background: var(--accent-100);
+  border-left: 3px solid var(--accent);
 }
 .legend__taken {
   background: #e9edf3;
@@ -660,7 +660,7 @@
   font-size: 0.93rem;
 }
 .booking-summary svg {
-  color: var(--gold);
+  color: var(--accent);
   flex-shrink: 0;
 }
 .duration-picker,
@@ -681,12 +681,12 @@
 }
 .duration-picker button:hover,
 .day-toggles button:hover {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
 .duration-picker button.active,
 .day-toggles button.active {
-  background: var(--gold);
-  border-color: var(--gold);
+  background: var(--accent);
+  border-color: var(--accent);
   color: #fff;
 }
 
@@ -718,8 +718,8 @@
   align-items: center;
   padding: 0.4rem 0;
   border-radius: 12px;
-  background: var(--gold-50);
-  color: var(--gold-700);
+  background: var(--accent-50);
+  color: var(--accent-700);
   line-height: 1.15;
 }
 .booking-item__date span {
@@ -862,9 +862,9 @@
   color: #1d5b70;
 }
 .role-select--admin {
-  background-color: var(--gold-50);
-  border-color: var(--gold-100);
-  color: var(--gold-700);
+  background-color: var(--accent-50);
+  border-color: var(--accent-100);
+  color: var(--accent-700);
 }
 .status-select {
   font-weight: 700;
@@ -946,7 +946,7 @@
   gap: 0.6rem;
 }
 .enquiry--new {
-  border-left: 4px solid var(--gold);
+  border-left: 4px solid var(--accent);
 }
 .enquiry header {
   display: flex;
@@ -976,7 +976,7 @@
   gap: 0.3rem;
 }
 .enquiry__meta a:hover {
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .enquiry footer {
   display: flex;
@@ -995,8 +995,8 @@
   border-radius: 6px;
 }
 .status--new {
-  background: var(--gold-50);
-  color: var(--gold-700);
+  background: var(--accent-50);
+  color: var(--accent-700);
 }
 .status--handled {
   background: #eef0f2;
@@ -1416,8 +1416,8 @@
   cursor: pointer;
 }
 .cal-menu__list .cal-option:hover {
-  background: rgba(184, 142, 46, 0.1);
-  color: var(--gold-700);
+  background: rgba(1, 96, 75, 0.08);
+  color: var(--accent-700);
 }
 .cal-buttons {
   display: grid;
@@ -1451,8 +1451,8 @@
   cursor: pointer;
 }
 .cal-buttons__row .cal-option:hover {
-  border-color: var(--gold);
-  color: var(--gold-700);
+  border-color: var(--accent);
+  color: var(--accent-700);
 }
 @media (max-width: 480px) {
   .cal-buttons__row {
@@ -1506,7 +1506,7 @@
   margin-bottom: 0.6rem;
 }
 .guidelines li::marker {
-  color: var(--gold);
+  color: var(--accent);
 }
 .guidelines__notice {
   margin-bottom: 1rem;

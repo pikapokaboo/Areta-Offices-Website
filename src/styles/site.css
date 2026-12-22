@@ -61,7 +61,7 @@
   font-weight: 700;
 }
 .announcement__icon {
-  color: var(--gold);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -107,11 +107,11 @@
   transition: color 0.15s, background 0.15s;
 }
 .nav__link:hover {
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .nav__link.active {
-  color: var(--gold-700);
-  background: var(--gold-50);
+  color: var(--accent-700);
+  background: var(--accent-50);
 }
 .nav__chevron {
   transition: transform 0.2s;
@@ -159,8 +159,8 @@
   color: var(--ink-2);
 }
 .nav__menu a:hover {
-  background: var(--gold-50);
-  color: var(--gold-700);
+  background: var(--accent-50);
+  color: var(--accent-700);
 }
 .nav__mobile-extra,
 .nav__drawer-head {
@@ -181,7 +181,7 @@
   padding: 0.5rem 0.6rem;
 }
 .header__login:hover {
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .header__burger {
   display: none;
@@ -197,7 +197,7 @@
 .user-menu__trigger {
   display: grid;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold-100);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent-100);
 }
 .user-menu__panel {
   position: absolute;
@@ -242,8 +242,8 @@
 }
 .user-menu__panel a:hover,
 .user-menu__panel button:hover {
-  background: var(--gold-50);
-  color: var(--gold-700);
+  background: var(--accent-50);
+  color: var(--accent-700);
 }
 .mobile-user {
   display: flex;
@@ -331,7 +331,7 @@
 .hero h1 span {
   font-weight: 600;
   font-style: italic;
-  color: var(--gold-light);
+  color: var(--accent-light);
 }
 .hero__tagline {
   font-size: clamp(1.05rem, 2vw, 1.3rem);
@@ -371,7 +371,7 @@
   border-left: 1px solid var(--line);
 }
 .hero__stats svg {
-  color: var(--gold);
+  color: var(--accent);
   margin-bottom: 0.35rem;
 }
 .hero__stats strong {
@@ -491,8 +491,8 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: var(--gold-50);
-  color: var(--gold);
+  background: var(--accent-50);
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 .amenity h4 {
@@ -561,7 +561,7 @@
 .ws-card__sub {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--gold-700);
+  color: var(--accent-700);
   margin-bottom: 0.6rem;
 }
 .ws-card__body > p:not(.ws-card__sub) {
@@ -582,7 +582,7 @@
   align-items: center;
   gap: 0.25rem;
   font-weight: 700;
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 
 /* ── Meeting rooms teaser ── */
@@ -621,7 +621,7 @@
   box-shadow: var(--shadow);
 }
 .testimonial__mark {
-  color: var(--gold-100);
+  color: var(--accent-100);
   margin: 0 auto 0.5rem;
 }
 .testimonial blockquote {
@@ -668,7 +668,7 @@
 }
 .dot--active {
   width: 26px;
-  background: var(--gold);
+  background: var(--accent);
 }
 
 /* ── Client logo marquee ── */
@@ -803,7 +803,7 @@
 .footer__contact svg {
   flex-shrink: 0;
   margin-top: 4px;
-  color: var(--gold-light);
+  color: var(--accent-light);
 }
 .footer__social {
   display: flex;
@@ -819,7 +819,7 @@
   transition: background 0.2s;
 }
 .footer__social a:hover {
-  background: var(--gold);
+  background: var(--accent);
   text-decoration: none;
 }
 .footer__bottom {
@@ -873,7 +873,7 @@
   color: #fff;
 }
 .crumbs [aria-current] {
-  color: var(--gold-light);
+  color: var(--accent-light);
   font-weight: 700;
 }
 
@@ -938,9 +938,9 @@
   color: var(--ink-2);
 }
 .info-chip--accent {
-  background: var(--gold-50);
-  border-color: var(--gold-100);
-  color: var(--gold-700);
+  background: var(--accent-50);
+  border-color: var(--accent-100);
+  color: var(--accent-700);
 }
 .filters {
   display: flex;
@@ -1133,11 +1133,11 @@
 }
 .contact-list svg {
   flex-shrink: 0;
-  color: var(--gold);
+  color: var(--accent);
   margin-top: 3px;
 }
 .contact-list a:hover {
-  color: var(--gold-700);
+  color: var(--accent-700);
 }
 .transport {
   list-style: none;
@@ -1153,7 +1153,7 @@
 }
 .transport svg {
   flex-shrink: 0;
-  color: var(--gold);
+  color: var(--accent);
 }
 .transport--small {
   font-size: 0.93rem;
@@ -1254,7 +1254,7 @@
   width: 28px;
   height: 28px;
   border: 3px solid var(--line);
-  border-top-color: var(--gold);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -1264,7 +1264,7 @@
   }
 }
 .auth__switch a {
-  color: var(--gold-700);
+  color: var(--accent-700);
   font-weight: 700;
 }
 .demo-box {
@@ -1304,7 +1304,7 @@
   transition: border-color 0.15s, transform 0.15s;
 }
 .demo-login:hover {
-  border-color: var(--gold);
+  border-color: var(--accent);
   transform: translateY(-1px);
 }
 .demo-login strong {
@@ -1322,7 +1322,7 @@
   max-width: 760px;
 }
 .prose a {
-  color: var(--gold-700);
+  color: var(--accent-700);
   font-weight: 700;
 }
 .legal h2 {

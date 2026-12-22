@@ -2,7 +2,7 @@
 
 A redesign of [aretaoffices.com](https://aretaoffices.com), a fitted office business in Singapore's CBD, rebuilt from an
 ageing WordPress theme into a modern **React** web app. It keeps the logo, photos and copy, refreshes the colours to a
-navy, gold and sage palette chosen with the owner, and adds a **meeting room booking system** and
+navy, deep green and sage palette chosen with the owner, and adds a **meeting room booking system** and
 an **admin dashboard** so the owners can run the site themselves.
 
 **[Live demo →](https://pikapokaboo.github.io/Areta-Offices-Website/)** Sign in with the demo *Licensee* or *Admin*
@@ -44,7 +44,7 @@ buttons. All accounts and bookings are fictional and stored only in your browser
 
 ## Before → after
 
-The original WordPress site (left) next to the redesign (right). Same logo, photos and copy, with a new navy and gold
+The original WordPress site (left) next to the redesign (right). Same logo, photos and copy, with a new navy and green
 palette.
 
 | Before | After |
