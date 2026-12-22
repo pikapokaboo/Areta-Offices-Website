@@ -35,6 +35,17 @@ buttons. All accounts and bookings are fictional and stored only in your browser
   <img src="docs/screenshots/site-images.jpg" width="49%" alt="Website images editor" />
 </p>
 
+## Before → after
+
+The original WordPress site (left) next to the redesign (right). Same brand, logo, photos and copy.
+
+| Before | After |
+| --- | --- |
+| <img src="docs/screenshots/before/home.jpg" alt="Old homepage" /> | <img src="docs/screenshots/home.jpg" alt="New homepage" /> |
+| <img src="docs/screenshots/before/pricing.jpg" alt="Old pricing page" /> | <img src="docs/screenshots/pricing.jpg" alt="New pricing page" /> |
+| <img src="docs/screenshots/before/gallery.jpg" alt="Old gallery" /> | <img src="docs/screenshots/gallery.jpg" alt="New gallery" /> |
+| <img src="docs/screenshots/before/mobile-home.jpg" width="60%" alt="Old mobile homepage" /> | <img src="docs/screenshots/mobile-home.jpg" width="60%" alt="New mobile homepage" /> |
+
 ## Built with
 
 React 19 · React Router · Vite · plain modern CSS · Firebase Auth (email + Google) · Firestore · EmailJS ·
