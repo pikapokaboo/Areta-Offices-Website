@@ -19,6 +19,8 @@ export default function ReminderModal({ suite, onClose }) {
     e.preventDefault();
     setBusy(true);
     try {
+      // Save first: the request lands in the admin Enquiries inbox even if the email fails.
+      await addEnquiry({ kind: 'reminder', name: form.name, email: form.email, phone: '', suite: suite.number, message: form.message });
       await sendEmail('reminder', {
         to_email: officeEmail,
         from_name: form.name,
@@ -26,8 +28,7 @@ export default function ReminderModal({ suite, onClose }) {
         suite: suite.number,
         capacity: `${suite.capacity} workstations`,
         message: form.message || '(no message)',
-      });
-      await addEnquiry({ kind: 'reminder', name: form.name, email: form.email, phone: '', suite: suite.number, message: form.message });
+      }).catch((err) => console.warn('[email] reminder notification failed; the request is saved in Enquiries.', err));
       toast(`You're on the list. We'll email you when suite ${suite.number} becomes available.`);
       onClose();
     } catch (err) {

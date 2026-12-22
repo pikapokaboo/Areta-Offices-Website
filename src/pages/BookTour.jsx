@@ -30,6 +30,8 @@ export default function BookTour() {
     e.preventDefault();
     setBusy(true);
     try {
+      // Save first: the request lands in the admin Enquiries inbox even if the email fails.
+      await addEnquiry({ kind: 'tour', ...form });
       await sendEmail('tour', {
         to_email: contact.email,
         from_name: form.name,
@@ -38,8 +40,7 @@ export default function BookTour() {
         suite: form.suite || 'Not specified',
         preferred_date: form.preferredDate || 'Flexible',
         message: form.message,
-      });
-      await addEnquiry({ kind: 'tour', ...form });
+      }).catch((err) => console.warn('[email] tour notification failed; the request is saved in Enquiries.', err));
       setDone(true);
     } catch (err) {
       toast(err.message, 'error');
