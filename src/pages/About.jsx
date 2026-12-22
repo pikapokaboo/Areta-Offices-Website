@@ -58,7 +58,7 @@ export default function About() {
                 </li>
               ))}
             </ul>
-            <p className="muted small">Tenants arrange their own telephone and internet subscriptions.</p>
+            <p className="muted small">Licensees arrange their own telephone and internet subscriptions.</p>
           </div>
         </div>
       </section>

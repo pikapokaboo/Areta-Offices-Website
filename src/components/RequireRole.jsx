@@ -24,7 +24,7 @@ export default function RequireRole({ perm, real = false, children }) {
         <h2>{PERMISSION_LABELS[perm]} access only</h2>
         <p>
           {perm === 'book'
-            ? 'Meeting room booking is available to Areta tenants. If you rent a suite with us, ask the management office to upgrade your account.'
+            ? 'Meeting room booking is available to Areta licensees. If you rent a suite with us, ask the management office to upgrade your account.'
             : "You don't have permission to view this page."}
         </p>
         <Link to="/dashboard" className="btn btn--ghost">

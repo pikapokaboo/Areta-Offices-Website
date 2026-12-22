@@ -4,7 +4,7 @@ A redesign of [aretaoffices.com](https://aretaoffices.com), a fitted office busi
 ageing WordPress theme into a modern **React** web app. It keeps the brand and adds a **meeting room booking system** and
 an **admin dashboard** so the owners can run the site themselves.
 
-**[Live demo →](https://pikapokaboo.github.io/Areta-Offices-Website/)** Sign in with the demo *Tenant* or *Admin*
+**[Live demo →](https://pikapokaboo.github.io/Areta-Offices-Website/)** Sign in with the demo *Licensee* or *Admin*
 buttons. All accounts and bookings are fictional and stored only in your browser.
 
 ![Homepage](docs/screenshots/home.jpg)
@@ -14,12 +14,12 @@ buttons. All accounts and bookings are fictional and stored only in your browser
 - **Redesigned public site:** responsive pages, live pricing & availability, gallery, and *Book a Tour* / *remind me
   when a suite is free* forms that send branded emails to the office (EmailJS). Requests are saved to the admin inbox
   first, so none are lost if an email fails. Old WordPress URLs still work.
-- **Meeting room booking:** tenants pick a free slot on a day timeline and it's confirmed instantly. Rules (max 2 hrs,
-  24/7, slot length, booking window) are configurable, and other tenants' bookings show only as "Booked".
+- **Meeting room booking:** licensees (tenants) pick a free slot on a day timeline and it's confirmed instantly. Rules (max 2 hrs,
+  24/7, slot length, booking window) are configurable, and other licensees' bookings show only as "Booked".
 - **Admin dashboard:** manage bookings, users and roles, suites (add, remove, prices, availability), meeting rooms and
-  their photos, and all website text and images (gallery, page photos, tenant logos) without touching code. Edits save
+  their photos, and all website text and images (gallery, page photos, licensee logos) without touching code. Edits save
   instantly, and photo uploads are compressed in the browser. Marking a suite available prompts an email to its waitlist.
-- **Accounts & roles:** sign in with email or Google (with password reset). Visitor → Tenant → Admin, plus a hidden developer
+- **Accounts & roles:** sign in with email or Google (with password reset). Visitor → Licensee → Admin, plus a hidden developer
   role for website maintenance and testing that can preview the site as any role. New sign-ups start as standard accounts until an admin upgrades them.
 
 <p>

@@ -27,7 +27,7 @@ export default function AdminBookings() {
       <header className="dash-page__head">
         <div>
           <h1>All bookings</h1>
-          <p className="muted">See who has booked each room. Tap a booking to see details or cancel it, or tap a free slot to book on a tenant's behalf.</p>
+          <p className="muted">See who has booked each room. Tap a booking to see details or cancel it, or tap a free slot to book on a licensee's behalf.</p>
         </div>
       </header>
 

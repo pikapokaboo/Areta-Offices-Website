@@ -44,7 +44,7 @@ export default function Users() {
         <div>
           <h1>Users &amp; roles</h1>
           <p className="muted">
-            Make someone a <strong>Tenant</strong> to let them book meeting rooms, or an <strong>Admin</strong> to let them manage
+            Make someone a <strong>Licensee</strong> to let them book meeting rooms, or an <strong>Admin</strong> to let them manage
             the site.
           </p>
         </div>

@@ -32,7 +32,7 @@ export default function BookRoom() {
       <div className="rules-bar">
         <Info size={16} />
         <span>
-          Free for tenants · up to <strong>{minutesToLabel(settings.maxDurationMinutes)}</strong> per booking ·{' '}
+          Free for licensees · up to <strong>{minutesToLabel(settings.maxDurationMinutes)}</strong> per booking ·{' '}
           {allDay ? 'open 24/7' : `${settings.openTime}–${settings.closeTime}`} · book up to {settings.advanceDays} days ahead
           {settings.maxUpcomingPerTenant > 0 && ` · max ${settings.maxUpcomingPerTenant} upcoming bookings`}
         </span>

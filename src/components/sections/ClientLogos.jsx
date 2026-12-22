@@ -9,7 +9,7 @@ export default function ClientLogos() {
   return (
     <section className="section section--sky">
       <div className="container">
-        <SectionHeading eyebrow="Our tenants" title="Some companies which have placed their trust in us">
+        <SectionHeading eyebrow="Our licensees" title="Some companies which have placed their trust in us">
           Our fitted offices suit many types of businesses, and the community creates a platform for networking and
           collaboration.
         </SectionHeading>

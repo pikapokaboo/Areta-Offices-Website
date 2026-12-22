@@ -7,7 +7,7 @@
 
 import { IMG } from '../lib/assets';
 
-export const SEED_VERSION = 6;
+export const SEED_VERSION = 7;
 
 // sha256("demo1234"). Demo accounts only, never used for real users.
 const DEMO_PASSWORD_HASH = '0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d';
@@ -162,7 +162,7 @@ export const IMAGE_SLOTS = [
   { key: 'ws-7-11', label: '7–11 workstation suites', where: 'Suite card and its page', src: IMG + 'suite-large-window.jpg' },
 ];
 
-/** Editable website media: page photos, gallery and tenant logos. */
+/** Editable website media: page photos, gallery and licensee logos. */
 export function defaultSite() {
   return {
     images: {},
@@ -329,18 +329,18 @@ export const bookingSettings = {
 // Uses the reserved example.com domain so no real inbox is ever contacted.
 export const DEMO_USERS = [
   { id: 'u-admin', name: 'Alex Admin', email: 'admin@example.com', role: 'admin', company: 'Areta (demo)', suite: '' },
-  { id: 'u-jane', name: 'Jane Tan', email: 'tenant@example.com', role: 'tenant', company: 'Brightpath Consulting', suite: '1104' },
+  { id: 'u-jane', name: 'Jane Tan', email: 'licensee@example.com', role: 'tenant', company: 'Brightpath Consulting', suite: '1104' },
   { id: 'u-marcus', name: 'Marcus Lim', email: 'marcus@example.com', role: 'tenant', company: 'Northwind Analytics', suite: '1112' },
   { id: 'u-priya', name: 'Priya Nair', email: 'priya@example.com', role: 'tenant', company: 'Lumen Legal', suite: '1119' },
   { id: 'u-daniel', name: 'Daniel Ong', email: 'daniel@example.com', role: 'tenant', company: 'Harbour & Co', suite: '1110' },
   { id: 'u-sam', name: 'Sam Lee', email: 'user@example.com', role: 'user', company: '', suite: '' },
-  { id: 'u-wei', name: 'Wei Ling Goh', email: 'weiling@example.com', role: 'user', company: 'Prospective tenant', suite: '' },
+  { id: 'u-wei', name: 'Wei Ling Goh', email: 'weiling@example.com', role: 'user', company: 'Prospective licensee', suite: '' },
 ].map((u) => ({ ...u, passwordHash: DEMO_PASSWORD_HASH, createdAt: '2026-01-05T09:00:00.000Z' }));
 
 export const DEMO_QUICK_LOGINS = [
-  { label: 'Tenant', email: 'tenant@example.com', hint: 'Jane Tan · Suite 1104' },
+  { label: 'Licensee', email: 'licensee@example.com', hint: 'Jane Tan · Suite 1104' },
   { label: 'Admin', email: 'admin@example.com', hint: 'Manage the whole site' },
-  { label: 'Standard account', email: 'user@example.com', hint: 'Not a tenant yet' },
+  { label: 'Standard account', email: 'user@example.com', hint: 'Not a licensee yet' },
 ];
 
 const TITLES = ['Client meeting', 'Team stand-up', 'Interview', 'Project review', 'Call with supplier', 'Planning session', 'Board prep', ''];

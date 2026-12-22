@@ -20,7 +20,7 @@ export default function Rooms() {
       <header className="dash-page__head">
         <div>
           <h1>Rooms &amp; booking rules</h1>
-          <p className="muted">Add or edit bookable spaces and decide how tenants can book them.</p>
+          <p className="muted">Add or edit bookable spaces and decide how licensees can book them.</p>
         </div>
         <button className="btn btn--primary" onClick={() => addRoom({ name: `New room ${rooms.length + 1}` })}>
           <Plus size={18} /> Add room
@@ -93,7 +93,7 @@ function RulesForm() {
           <input type="number" min="1" max="365" value={form.advanceDays} onChange={set('advanceDays', Number)} />
         </label>
         <label className="field">
-          <span>Max upcoming bookings per tenant</span>
+          <span>Max upcoming bookings per licensee</span>
           <input type="number" min="0" max="50" value={form.maxUpcomingPerTenant} onChange={set('maxUpcomingPerTenant', Number)} />
           <small className="muted">0 = unlimited</small>
         </label>
@@ -203,7 +203,7 @@ function RoomEditor({ room, bookingCount }) {
         <div className="row-between">
           <label className="switch">
             <input type="checkbox" checked={room.active} onChange={(e) => updateRoom(room.id, { active: e.target.checked })} />
-            <span>{room.active ? 'Bookable' : 'Hidden from tenants'}</span>
+            <span>{room.active ? 'Bookable' : 'Hidden from licensees'}</span>
           </label>
           <button type="button" className="icon-btn text-danger" onClick={remove} aria-label={`Delete ${room.name}`}>
             <Trash2 size={18} />

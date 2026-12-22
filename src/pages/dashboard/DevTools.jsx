@@ -10,7 +10,7 @@ import { defaultSite } from '../../data/seed';
 
 const PREVIEWS = [
   { role: 'visitor', to: '/', text: 'Signed-out public site' },
-  { role: 'user', to: '/dashboard', text: 'Signed up, not a tenant' },
+  { role: 'user', to: '/dashboard', text: 'Signed up, not a licensee' },
   { role: 'tenant', to: '/dashboard/book', text: 'Can book meeting rooms' },
   { role: 'admin', to: '/dashboard', text: 'Full management access' },
 ];
@@ -36,7 +36,7 @@ export default function DevTools() {
         <div>
           <h1>Dev tools</h1>
           <p className="muted">
-            {IS_FIREBASE ? 'Connected to the live Firebase project.' : 'Test every view with fictional data. Nothing here touches real tenants.'}
+            {IS_FIREBASE ? 'Connected to the live Firebase project.' : 'Test every view with fictional data. Nothing here touches real licensees.'}
           </p>
         </div>
       </header>
@@ -142,7 +142,7 @@ function DatabaseCard() {
       </h3>
       <ul className="details-list">
         <li>{seeded === null ? 'Checking…' : seeded ? 'Site content is in Firestore' : 'Firestore is empty: the site is showing built-in defaults'}</li>
-        <li>{site.gallery.length} gallery photos, {site.clients.length} tenant logos</li>
+        <li>{site.gallery.length} gallery photos, {site.clients.length} licensee logos</li>
         <li>{Object.keys(site.images).length} page photos changed</li>
       </ul>
       <div className="row-start">

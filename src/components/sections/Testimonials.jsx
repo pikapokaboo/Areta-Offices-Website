@@ -23,7 +23,7 @@ export default function Testimonials() {
   return (
     <section className="section section--tinted">
       <div className="container">
-        <SectionHeading eyebrow="Testimonials" title="What our tenants say" />
+        <SectionHeading eyebrow="Testimonials" title="What our licensees say" />
         <div className="testimonial" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <Quote className="testimonial__mark" size={48} />
           <blockquote key={current.id}>{current.quote}</blockquote>

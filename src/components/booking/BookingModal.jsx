@@ -7,7 +7,7 @@ import { createBooking, useStore } from '../../services/store';
 import { useToast } from '../../context/ToastContext';
 import Img from '../ui/Img';
 
-/** Confirm a new booking. Admins can also pick which tenant it's for. */
+/** Confirm a new booking. Admins can also pick which licensee it's for. */
 export default function BookingModal({ room, start, userId, isAdmin = false, onClose }) {
   const bookings = useStore((s) => s.bookings);
   const settings = useStore((s) => s.bookingSettings);
@@ -63,7 +63,7 @@ export default function BookingModal({ room, start, userId, isAdmin = false, onC
             <label className="field">
               <span>Book for *</span>
               <select required value={forUser} onChange={(e) => setForUser(e.target.value)}>
-                <option value="">Choose a tenant…</option>
+                <option value="">Choose a licensee…</option>
                 {tenants.map((u) => (
                   <option key={u.id} value={u.id}>
                     {u.name}
@@ -98,7 +98,7 @@ export default function BookingModal({ room, start, userId, isAdmin = false, onC
           <button className="btn btn--primary btn--block btn--lg" disabled={busy}>
             {busy ? 'Booking…' : 'Confirm booking'}
           </button>
-          <p className="small muted center">Free for tenants · booked instantly</p>
+          <p className="small muted center">Free for licensees · booked instantly</p>
         </form>
       )}
     </Modal>

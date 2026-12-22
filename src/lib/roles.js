@@ -1,6 +1,6 @@
 // Roles and what each one is allowed to do.
 //   user:   a signed-up account. Sees the same site as a visitor.
-//   tenant: can book meeting rooms.
+//   licensee: can book meeting rooms.
 //   admin:  runs everything: bookings, users, suites, rooms, enquiries, and the website
 //           (text, photos, gallery, logos).
 //   dev:    website maintenance and testing, below admin: website text and images,
@@ -12,7 +12,7 @@ export const ROLES = ['user', 'tenant', 'admin', 'dev'];
 export const ROLE_LABELS = {
   visitor: 'Visitor',
   user: 'Standard',
-  tenant: 'Tenant',
+  tenant: 'Licensee', // shown as "Licensee"; the stored role stays 'tenant'
   admin: 'Admin',
   dev: 'Developer',
 };
@@ -21,12 +21,12 @@ const PERMISSIONS = {
   book: ['tenant', 'admin', 'dev'], // book meeting rooms
   manage: ['admin'], // bookings, users, suites, rooms, enquiries
   editContent: ['admin', 'dev'], // website text
-  editMedia: ['admin', 'dev'], // website images, gallery, tenant logos
+  editMedia: ['admin', 'dev'], // website images, gallery, licensee logos
   devTools: ['dev'], // dev tools, preview as role
 };
 
 export const PERMISSION_LABELS = {
-  book: 'Tenant',
+  book: 'Licensee',
   manage: 'Admin',
   editContent: 'Admin',
   editMedia: 'Admin',

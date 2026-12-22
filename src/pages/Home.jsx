@@ -73,7 +73,7 @@ export default function Home() {
           <div>
             <CalendarCheck size={22} />
             <strong>Free</strong>
-            <span>meeting rooms for tenants</span>
+            <span>meeting rooms for licensees</span>
           </div>
         </div>
       </div>
@@ -133,10 +133,10 @@ export default function Home() {
       <section className="section section--dark">
         <div className="container split split--reverse">
           <div className="split__text">
-            <span className="eyebrow eyebrow--light">For tenants</span>
+            <span className="eyebrow eyebrow--light">For licensees</span>
             <h2>Meeting rooms, booked in seconds.</h2>
             <p className="lead">
-              Tenants get free use of our {activeRooms.length} meeting spaces, around the clock. Check live availability and book
+              Licensees get free use of our {activeRooms.length} meeting spaces, around the clock. Check live availability and book
               online, with no phone calls and no double bookings.
             </p>
             <ul className="room-chips">
@@ -152,7 +152,7 @@ export default function Home() {
               </Link>
             ) : (
               <Link to={user ? '/dashboard' : '/login'} className="btn btn--primary">
-                Tenant sign in <ArrowRight size={18} />
+                Licensee sign in <ArrowRight size={18} />
               </Link>
             )}
           </div>

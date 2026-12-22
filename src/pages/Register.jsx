@@ -70,7 +70,7 @@ export default function Register() {
         </form>
         <div className="notice mt">
           <Info size={18} />
-          <span>New accounts start as standard accounts. Tenant features like meeting room booking are switched on by our team.</span>
+          <span>New accounts start as standard accounts. Licensee features like meeting room booking are switched on by our team.</span>
         </div>
         <p className="auth__switch">
           Already have an account? <Link to="/login">Sign in</Link>

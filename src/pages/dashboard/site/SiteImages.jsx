@@ -50,7 +50,7 @@ export default function SiteImages() {
         <div>
           <h1>Website images</h1>
           <p className="muted">
-            Swap photos on the public site, manage the gallery and tenant logos. There’s no Save button: every change is
+            Swap photos on the public site, manage the gallery and licensee logos. There’s no Save button: every change is
             saved and goes live straight away.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function SiteImages() {
           Gallery ({site.gallery.length})
         </button>
         <button className={tab === 'logos' ? 'active' : ''} onClick={() => setTab('logos')}>
-          Tenant logos ({site.clients.length})
+          Licensee logos ({site.clients.length})
         </button>
       </div>
 
@@ -239,7 +239,7 @@ function GalleryEditor({ site }) {
   );
 }
 
-// ── Tenant logos ─────────────────────────────────────────────────────────
+// ── Licensee logos ─────────────────────────────────────────────────────────
 function LogoEditor({ site }) {
   const toast = useToast();
   const [busy, setBusy] = useState(null);
@@ -298,7 +298,7 @@ function LogoEditor({ site }) {
       <div className="media-toolbar">
         <p className="notice">
           <Info size={18} />
-          <span>Shown in the scrolling “Our tenants” strip on the homepage. Each logo links to the company’s website.</span>
+          <span>Shown in the scrolling “Our licensees” strip on the homepage. Each logo links to the company’s website.</span>
         </p>
         <button className="btn btn--primary" onClick={add} disabled={busy === 'new'}>
           <ImagePlus size={18} /> {busy === 'new' ? 'Uploading…' : 'Add logo'}
@@ -306,7 +306,7 @@ function LogoEditor({ site }) {
       </div>
 
       <div className="card logo-list">
-        {clients.length === 0 && <p className="muted center pad">No tenant logos yet.</p>}
+        {clients.length === 0 && <p className="muted center pad">No licensee logos yet.</p>}
         {clients.map((c, i) => (
           <div key={c.id ?? c.name} className="logo-row">
             <button className="logo-row__img" onClick={() => replace(c)} title="Replace logo" disabled={busy === c.id}>

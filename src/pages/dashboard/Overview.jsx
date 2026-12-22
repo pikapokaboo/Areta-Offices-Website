@@ -41,9 +41,9 @@ function StandardAccount() {
   const contact = useStore((s) => s.content.contact);
   return (
     <div className="card callout">
-      <h3>Are you an Areta tenant?</h3>
+      <h3>Are you an Areta licensee?</h3>
       <p>
-        Your account is set up, but it isn't linked to a suite yet. Once the management office confirms you're a tenant, you'll
+        Your account is set up, but it isn't linked to a suite yet. Once the management office confirms you're a licensee, you'll
         be able to book meeting rooms here.
       </p>
       <div className="callout__actions">
@@ -145,7 +145,7 @@ function AdminOverview() {
     { label: 'Bookings today', value: today.length, icon: CalendarCheck, to: '/dashboard/admin/bookings' },
     { label: 'New enquiries', value: newEnquiries.length, icon: Inbox, to: '/dashboard/admin/enquiries' },
     { label: 'Suites available', value: `${suites.filter((s) => s.status === 'Available').length}/${suites.length}`, icon: Building2, to: '/dashboard/admin/suites' },
-    { label: 'Tenants', value: users.filter((u) => u.role === 'tenant').length, icon: Users, to: '/dashboard/admin/users' },
+    { label: 'Licensees', value: users.filter((u) => u.role === 'tenant').length, icon: Users, to: '/dashboard/admin/users' },
   ];
 
   return (
