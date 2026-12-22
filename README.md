@@ -67,8 +67,7 @@ GitHub Actions → GitHub Pages (demo) · plain static hosting with an Apache `.
 - [x] Firebase Auth + Firestore, with security rules enforcing roles and booking conflicts
 - [x] Enquiry and waitlist emails (tour requests, reminder requests, "your suite is available")
 - [x] Add-to-calendar for bookings (Google Calendar, Outlook, .ics with a reminder), instead of confirmation emails
-- [ ] Launch on the business's own hosting
-- [ ] Installable app (PWA, then possibly Capacitor)
+- [x] Launch on the business's own hosting
 
 ---
 
