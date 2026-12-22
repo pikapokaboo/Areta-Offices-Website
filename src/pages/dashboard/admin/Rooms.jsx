@@ -1,9 +1,13 @@
-import { useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ImagePlus, Plus, Trash2 } from 'lucide-react';
 import { addRoom, removeRoom, updateBookingSettings, updateRoom, useStore } from '../../../services/store';
 import { useToast } from '../../../context/ToastContext';
 import { minutesToLabel } from '../../../lib/booking';
+import { releaseImage, uploadImage } from '../../../services/media';
+import { IS_FIREBASE } from '../../../config';
 import Img from '../../../components/ui/Img';
+
+const ROOM_PHOTO = IS_FIREBASE ? { maxSide: 1600, maxBytes: 700_000 } : { maxSide: 1200, maxBytes: 300_000 };
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -142,6 +146,8 @@ function RoomEditor({ room, bookingCount }) {
   const toast = useToast();
   const gallery = useStore((s) => s.site.gallery);
   const [form, setForm] = useState({ ...room, features: room.features.join(', ') });
+  const [uploading, setUploading] = useState(false);
+  const fileInput = useRef(null);
   const set = (k, parse = (v) => v) => (e) => setForm((f) => ({ ...f, [k]: parse(e.target.value) }));
   const dirty = form.name !== room.name || form.kind !== room.kind || form.capacity !== room.capacity || form.image !== room.image || form.features !== room.features.join(', ');
 
@@ -157,12 +163,36 @@ function RoomEditor({ room, bookingCount }) {
     if (ok) toast(`${form.name} saved.`);
   };
 
+  // A new photo is saved straight away (no need to press Save room).
+  const upload = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setUploading(true);
+    try {
+      const old = room.image;
+      const image = await uploadImage(file, ROOM_PHOTO);
+      if (await updateRoom(room.id, { image })) {
+        setForm((f) => ({ ...f, image }));
+        toast(`New photo saved for ${room.name}.`);
+        releaseImage(old);
+      }
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const remove = async () => {
     const msg = bookingCount
       ? `Delete ${room.name}? Its ${bookingCount} upcoming booking(s) will be cancelled.`
       : `Delete ${room.name}?`;
     if (confirm(msg)) {
-      if (await removeRoom(room.id)) toast(`${room.name} deleted.`);
+      if (await removeRoom(room.id)) {
+        toast(`${room.name} deleted.`);
+        releaseImage(room.image);
+      }
     }
   };
 
@@ -201,17 +231,23 @@ function RoomEditor({ room, bookingCount }) {
           <span>Features (comma separated)</span>
           <input value={form.features} onChange={set('features')} placeholder="TV screen, Whiteboard" />
         </label>
-        <label className="field">
+        <div className="field">
           <span>Photo</span>
-          <select value={form.image} onChange={set('image')}>
-            {!gallery.some((g) => g.src === form.image) && <option value={form.image}>Current photo</option>}
-            {gallery.map((g) => (
-              <option key={g.id ?? g.src} value={g.src}>
-                {g.caption}
-              </option>
-            ))}
-          </select>
-        </label>
+          <div className="form__row">
+            <select value={form.image} onChange={set('image')} aria-label="Pick a photo from the gallery">
+              {!gallery.some((g) => g.src === form.image) && <option value={form.image}>Current photo</option>}
+              {gallery.map((g) => (
+                <option key={g.id ?? g.src} value={g.src}>
+                  From gallery: {g.caption}
+                </option>
+              ))}
+            </select>
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => fileInput.current?.click()} disabled={uploading}>
+              <ImagePlus size={16} /> {uploading ? 'Uploading…' : 'Upload photo'}
+            </button>
+          </div>
+          <input ref={fileInput} type="file" accept="image/*" hidden onChange={upload} />
+        </div>
         <button className="btn btn--primary btn--sm" disabled={!dirty}>
           Save room
         </button>

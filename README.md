@@ -15,8 +15,9 @@ buttons. All accounts and bookings are fictional and stored only in your browser
   when a suite is free* forms that email the office. Old WordPress URLs still work.
 - **Meeting room booking:** tenants pick a free slot on a day timeline and it's confirmed instantly. Rules (max 2 hrs,
   24/7, slot length, booking window) are configurable, and other tenants' bookings show only as "Booked".
-- **Admin dashboard:** manage bookings, users and roles, suite prices and availability, rooms, and all website text
-  and photos (gallery, page photos, tenant logos) without touching code. Marking a suite available prompts an email to its waitlist.
+- **Admin dashboard:** manage bookings, users and roles, suites (add, remove, prices, availability), meeting rooms and
+  their photos, and all website text and images (gallery, page photos, tenant logos) without touching code. Edits save
+  instantly, and photo uploads are compressed in the browser. Marking a suite available prompts an email to its waitlist.
 - **Accounts & roles:** sign in with email or Google (with password reset). Visitor → Tenant → Admin, plus a hidden developer
   role for website maintenance and testing that can preview the site as any role. New sign-ups start as standard accounts until an admin upgrades them.
 
@@ -31,12 +32,13 @@ buttons. All accounts and bookings are fictional and stored only in your browser
 <p>
   <img src="docs/screenshots/mobile-home.jpg" width="24%" alt="Mobile homepage" />
   <img src="docs/screenshots/mobile-booking.jpg" width="24%" alt="Mobile booking" />
+  <img src="docs/screenshots/site-images.jpg" width="49%" alt="Website images editor" />
 </p>
 
 ## Built with
 
 React 19 · React Router · Vite · plain modern CSS · Firebase Auth (email + Google) · Firestore · EmailJS ·
-GitHub Actions → GitHub Pages
+GitHub Actions → GitHub Pages (demo) · plain static hosting with an Apache `.htaccess` (live site)
 
 - **Two swappable backends** behind one store module: Firebase for the real site, and a `localStorage` demo backend with
   fictional data for this public showcase. The UI doesn't know which one it's talking to. The demo's public pages

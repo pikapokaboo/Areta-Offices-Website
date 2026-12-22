@@ -2,7 +2,7 @@
 // Used by the public portfolio demo. Changes sync live across browser tabs via
 // the `storage` event, much like Firestore's realtime updates.
 
-import { createSeedState, generateDemoBookings, SEED_VERSION } from '../../data/seed';
+import { bySuiteNumber, createSeedState, generateDemoBookings, SEED_VERSION, suiteId } from '../../data/seed';
 import { validateBooking } from '../../lib/booking';
 import { IMG } from '../../lib/assets';
 import { devAccount, LIVE_CONTENT } from '../../config';
@@ -104,6 +104,19 @@ export function updateSuite(id, patch) {
     suites: s.suites.map((x) => (x.id === id ? { ...x, ...patch } : x)),
     suitesUpdatedAt: new Date().toISOString(),
   }));
+}
+
+export function addSuite(suite) {
+  const id = suiteId(suite.number);
+  if (getState().suites.some((x) => x.id === id)) throw new Error(`Suite ${suite.number} already exists.`);
+  setState((s) => ({
+    suites: [...s.suites, { ...suite, id }].sort(bySuiteNumber),
+    suitesUpdatedAt: new Date().toISOString(),
+  }));
+}
+
+export function removeSuite(id) {
+  setState((s) => ({ suites: s.suites.filter((x) => x.id !== id), suitesUpdatedAt: new Date().toISOString() }));
 }
 
 // ── Rooms & booking rules ────────────────────────────────────────────────

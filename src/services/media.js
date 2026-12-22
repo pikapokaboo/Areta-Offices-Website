@@ -17,6 +17,17 @@ export const isStoredMedia = (src) => typeof src === 'string' && src.startsWith(
 export const mediaId = (src) => src.slice(MEDIA_PREFIX.length);
 export const mediaSrc = (id) => MEDIA_PREFIX + id;
 
+/**
+ * Built-in photos are saved with the path they had where they were saved, e.g.
+ * "/images/lobby.jpg" from the real site. The GitHub Pages demo lives in a sub-folder
+ * (/Areta-Offices-Website/), so re-point any "…/images/…" path at this build's folder.
+ */
+export function publicPath(src) {
+  if (typeof src !== 'string') return src;
+  const m = src.match(/^\/(?:[^/]+\/)*?images\/(.+)$/);
+  return m ? `${import.meta.env.BASE_URL}images/${m[1]}` : src;
+}
+
 // ── Loading stored images ────────────────────────────────────────────────
 const cache = new Map(); // id -> data URL, or null while loading / if missing
 const listeners = new Set();
@@ -53,7 +64,7 @@ export function useImageSrc(src) {
     if (id) load(id);
   }, [id]);
   const data = useSyncExternalStore(subscribe, () => (id ? cache.get(id) ?? null : null));
-  return stored ? data : src;
+  return stored ? data : publicPath(src);
 }
 
 /** The current photo for one of the IMAGE_SLOTS (e.g. 'homeHero'), resolved. */

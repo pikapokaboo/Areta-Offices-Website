@@ -268,6 +268,12 @@ const suiteRows = [
   ['1129', 'Window', '5-6', '5-6', 'Occupied'],
 ];
 
+/** Sort order for suites: by number, so "2-01" comes before "10-01". */
+export const bySuiteNumber = (a, b) => String(a.number).localeCompare(String(b.number), undefined, { numeric: true });
+
+/** A suite's id is its number, made safe for use as a document id. */
+export const suiteId = (number) => String(number).trim().replace(/[\/\s]+/g, '-');
+
 export const suites = suiteRows.map(([number, type, capacity, category, status, price]) => ({
   id: number,
   number,

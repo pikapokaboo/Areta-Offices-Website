@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "build:pages": "vite build --base=/Areta-Offices-Website/ && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "package:site": "node scripts/package-site.mjs"
   },
   "dependencies": {
     "date-fns": "^4.4.0",

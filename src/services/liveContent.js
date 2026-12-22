@@ -3,7 +3,7 @@
 // loaded when LIVE_CONTENT is on, so the plain demo never downloads Firebase.
 // Only publicly readable data is fetched: firestore.rules allow anyone to read it.
 import { firebaseConfig } from '../config';
-import { content as defaultContent, defaultSite, bookingSettings as defaultSettings } from '../data/seed';
+import { bySuiteNumber, content as defaultContent, defaultSite, bookingSettings as defaultSettings } from '../data/seed';
 
 let dbPromise = null;
 function lite() {
@@ -37,7 +37,7 @@ export async function fetchLiveContent() {
   if (site.exists()) patch.site = { ...defaultSite(), ...site.data() };
   if (booking.exists()) patch.bookingSettings = { ...defaultSettings, ...booking.data() };
   if (!suites.empty) {
-    patch.suites = suites.docs.map(plain).sort((a, b) => a.number.localeCompare(b.number));
+    patch.suites = suites.docs.map(plain).sort(bySuiteNumber);
     patch.suitesUpdatedAt = patch.suites.map((s) => s.updatedAt).filter(Boolean).sort().pop() ?? null;
   }
   if (!rooms.empty) patch.rooms = rooms.docs.map(plain).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));

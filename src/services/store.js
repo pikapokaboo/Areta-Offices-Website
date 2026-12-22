@@ -96,6 +96,8 @@ const updateSiteRaw = reported('updateSite');
 export const updateSite = (patch) => trackSave(updateSiteRaw(patch));
 export const updateContent = reported('updateContent');
 export const updateSuite = reported('updateSuite');
+export const addSuite = reported('addSuite');
+export const removeSuite = reported('removeSuite');
 export const updateRoom = reported('updateRoom');
 export const addRoom = reported('addRoom');
 export const removeRoom = reported('removeRoom');

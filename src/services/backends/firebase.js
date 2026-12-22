@@ -38,6 +38,7 @@ import {
   onSnapshot,
   orderBy,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   Timestamp,
@@ -52,6 +53,8 @@ import {
   defaultSite,
   rooms as defaultRooms,
   suites as defaultSuites,
+  bySuiteNumber,
+  suiteId,
 } from '../../data/seed';
 import { can } from '../../lib/roles';
 import { validateBooking } from '../../lib/booking';
@@ -115,7 +118,7 @@ let pendingProfile = null; // name/company typed on the register form
 
 function applySuites() {
   if (!lastSuites || (!seeded && lastSuites.length === 0)) return;
-  const suites = [...lastSuites].sort((a, b) => a.number.localeCompare(b.number));
+  const suites = [...lastSuites].sort(bySuiteNumber);
   const updated = suites.map((s) => s.updatedAt).filter(Boolean).sort().pop();
   setState({ suites, suitesUpdatedAt: updated ?? getState().suitesUpdatedAt });
 }
@@ -287,6 +290,17 @@ export const updateContent = (section, value) =>
   run(() => setDoc(doc(db, 'settings', 'content'), { [section]: value }, { mergeFields: [section] }));
 
 export const updateSuite = (id, patch) => run(() => updateDoc(doc(db, 'suites', id), { ...patch, updatedAt: serverTimestamp() }));
+
+export const addSuite = (suite) =>
+  run(() =>
+    runTransaction(db, async (tx) => {
+      const ref = doc(db, 'suites', suiteId(suite.number));
+      if ((await tx.get(ref)).exists()) throw new Error(`Suite ${suite.number} already exists.`);
+      tx.set(ref, { ...suite, updatedAt: serverTimestamp() });
+    }),
+  );
+
+export const removeSuite = (id) => run(() => deleteDoc(doc(db, 'suites', id)));
 
 export const updateRoom = (id, patch) => run(() => updateDoc(doc(db, 'rooms', id), patch));
 
