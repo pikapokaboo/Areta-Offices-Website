@@ -21,3 +21,6 @@ firestore-debug.log*
 .DS_Store
 Thumbs.db
 *.log
+
+# Website backups (contain old WordPress passwords) - never commit
+*.zip
