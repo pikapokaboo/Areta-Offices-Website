@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { BellRing, Plus, Trash2 } from 'lucide-react';
 import { addSuite, removeSuite, updateEnquiry, updateSuite, useStore } from '../../../services/store';
 import { sendEmail } from '../../../services/email';
@@ -6,6 +6,7 @@ import { useToast } from '../../../context/ToastContext';
 import { formatDate, formatPrice } from '../../../lib/format';
 import { workstationTypes } from '../../../data/seed';
 import Modal from '../../../components/ui/Modal';
+import Captcha, { captchaEnabled } from '../../../components/ui/Captcha';
 
 const CAPACITIES = ['1-3', '3-4', '3-5', '4-5', '5-6', '7-11'];
 
@@ -240,27 +241,34 @@ function NotifyWaitlist({ suite, waiting, onClose }) {
   const toast = useToast();
   const contact = useStore((s) => s.content.contact);
   const [busy, setBusy] = useState(false);
+  const [captcha, setCaptcha] = useState(null);
+  const captchaRef = useRef(null);
 
+  // One email, everyone on the waitlist in Bcc (they can't see each other), with a copy
+  // to the office. One email means one "I'm not a robot" tick, however long the list.
   const send = async () => {
+    if (captchaEnabled && !captcha) {
+      toast('Please tick "I\'m not a robot" first.', 'error');
+      return;
+    }
     setBusy(true);
     try {
-      for (const e of waiting) {
-        await sendEmail('available', {
-          to_email: e.email,
-          to_name: e.name,
-          suite: suite.number,
-          capacity: `${suite.capacity} workstations`,
-          price: suite.price ? `From ${formatPrice(suite.price)}/month, subject to quotation` : 'Subject to quotation',
-          reply_to: contact.email,
-          phone: contact.phone,
-        });
-        updateEnquiry(e.id, { status: 'notified' });
-      }
+      await sendEmail('available', {
+        bcc: waiting.map((e) => e.email).join(','),
+        suite: suite.number,
+        capacity: `${suite.capacity} workstations`,
+        price: suite.price ? `From ${formatPrice(suite.price)}/month, subject to quotation` : 'Subject to quotation',
+        reply_to: contact.email,
+        phone: contact.phone,
+        'g-recaptcha-response': captcha ?? '',
+      });
+      await Promise.all(waiting.map((e) => updateEnquiry(e.id, { status: 'notified' })));
       toast(`Emailed ${waiting.length} ${waiting.length === 1 ? 'person' : 'people'} about suite ${suite.number}.`);
       onClose();
     } catch (err) {
       toast(err.message, 'error');
     } finally {
+      captchaRef.current?.reset();
       setBusy(false);
     }
   };
@@ -288,6 +296,7 @@ function NotifyWaitlist({ suite, waiting, onClose }) {
           </li>
         ))}
       </ul>
+      <Captcha ref={captchaRef} onChange={setCaptcha} />
     </Modal>
   );
 }

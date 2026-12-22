@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Bus, CircleCheck, Clock, Mail, MapPin, Phone, Printer, TrainFront } from 'lucide-react';
 import { addEnquiry, useStore } from '../services/store';
@@ -6,6 +6,8 @@ import { sendEmail } from '../services/email';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import PageHero from '../components/ui/PageHero';
+import Captcha, { captchaEnabled } from '../components/ui/Captcha';
+import { useBotGuard } from '../lib/botGuard';
 
 export default function BookTour() {
   const contact = useStore((s) => s.content.contact);
@@ -23,11 +25,22 @@ export default function BookTour() {
   });
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const [captcha, setCaptcha] = useState(null);
+  const captchaRef = useRef(null);
+  const guard = useBotGuard();
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const available = suites.filter((s) => s.status === 'Available');
 
   const submit = async (e) => {
     e.preventDefault();
+    if (guard.looksLikeBot()) {
+      setDone(true); // pretend it worked; send nothing
+      return;
+    }
+    if (captchaEnabled && !captcha) {
+      toast('Please tick "I\'m not a robot" first.', 'error');
+      return;
+    }
     setBusy(true);
     try {
       // Save first: the request lands in the admin Enquiries inbox even if the email fails.
@@ -47,11 +60,13 @@ export default function BookTour() {
         suite: form.suite || 'Not specified',
         preferred_date: form.preferredDate || 'Flexible',
         message: form.message,
+        'g-recaptcha-response': captcha ?? '',
       }).catch((err) => console.warn('[email] tour notification failed; the request is saved in Enquiries.', err));
       setDone(true);
     } catch (err) {
       toast(err.message, 'error');
     } finally {
+      captchaRef.current?.reset();
       setBusy(false);
     }
   };
@@ -129,6 +144,7 @@ export default function BookTour() {
               </div>
             ) : (
               <form onSubmit={submit} className="form">
+                <input {...guard.trapField} />
                 <h2 className="h3">Request a tour</h2>
                 <p className="muted">Fill in your details and we'll arrange a time that suits you.</p>
                 <div className="form__row">
@@ -167,6 +183,7 @@ export default function BookTour() {
                   <span>Comments *</span>
                   <textarea required rows={5} value={form.message} onChange={set('message')} placeholder="Tell us about your team size, move-in date, or any questions." />
                 </label>
+                <Captcha ref={captchaRef} onChange={setCaptcha} />
                 <button className="btn btn--primary btn--lg btn--block" disabled={busy}>
                   {busy ? 'Sending…' : 'Send request'}
                 </button>

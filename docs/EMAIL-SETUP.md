@@ -130,6 +130,33 @@ send emails after this re-upload.
 
 ---
 
+## Step 8: Bot protection ("I'm not a robot")
+
+The forms already have invisible bot traps. This adds Google's free "I'm not a robot" checkbox, which EmailJS
+checks on its own servers, so bots can't send emails through your account even if they skip the website.
+
+1. Go to **https://www.google.com/recaptcha/admin/create** and sign in with a Google account.
+2. Fill in:
+   - **Label:** `Areta website`
+   - **reCAPTCHA type:** **Challenge (v2)** → **"I'm not a robot" Checkbox**
+   - **Domains:** add `aretaoffices.com`, `www.aretaoffices.com` and `localhost` (for testing on your computer)
+3. Click **Submit**. You get two keys:
+   - **Site key**: put it in `.env.local` as `VITE_RECAPTCHA_SITE_KEY=...`
+   - **Secret key**: goes into EmailJS (next step). Never put it in the website.
+4. In EmailJS, open **each** template → **Settings** tab → tick **Enable reCAPTCHA V2 verification** → paste the
+   **Secret key** → **Save**.
+5. Lock where the emails can go, so nobody can use your account to email strangers:
+   - **Office template:** set **To Email** to `sales@aretaofficespace.com` (instead of `{{to_email}}`).
+   - **Suite available template:** set **To Email** to `sales@aretaofficespace.com` and **Bcc** to `{{bcc}}`,
+     paste the updated [`email-templates/2-suite-available.html`](email-templates/2-suite-available.html)
+     into **Edit Content**, and save. The website now sends this as **one** email to the whole waitlist in Bcc
+     (people can't see each other's addresses), with a copy to the office.
+6. Restart `npm run dev` and send a test tour request. You should see the checkbox above the Send button.
+
+The GitHub demo never gets these keys, so it shows no checkbox and keeps pretending to send.
+
+---
+
 ### If something goes wrong
 
 | Problem | Fix |

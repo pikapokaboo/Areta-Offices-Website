@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { BellRing } from 'lucide-react';
 import Modal from '../ui/Modal';
 import { addEnquiry, useStore } from '../../services/store';
 import { sendEmail } from '../../services/email';
 import { useToast } from '../../context/ToastContext';
 import { useAuth } from '../../context/AuthContext';
+import Captcha, { captchaEnabled } from '../ui/Captcha';
+import { useBotGuard } from '../../lib/botGuard';
 
 /** "Request a reminder" for an occupied suite: joins the waitlist and emails the office. */
 export default function ReminderModal({ suite, onClose }) {
@@ -13,10 +15,21 @@ export default function ReminderModal({ suite, onClose }) {
   const toast = useToast();
   const [form, setForm] = useState({ name: user?.name ?? '', email: user?.email ?? '', message: '' });
   const [busy, setBusy] = useState(false);
+  const [captcha, setCaptcha] = useState(null);
+  const captchaRef = useRef(null);
+  const guard = useBotGuard();
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submit = async (e) => {
     e.preventDefault();
+    if (guard.looksLikeBot()) {
+      onClose(); // pretend it worked; send nothing
+      return;
+    }
+    if (captchaEnabled && !captcha) {
+      toast('Please tick "I\'m not a robot" first.', 'error');
+      return;
+    }
     setBusy(true);
     try {
       // Save first: the request lands in the admin Enquiries inbox even if the email fails.
@@ -36,12 +49,14 @@ export default function ReminderModal({ suite, onClose }) {
         suite: suite.number,
         capacity: `${suite.capacity} workstations`,
         message: form.message || '(no message)',
+        'g-recaptcha-response': captcha ?? '',
       }).catch((err) => console.warn('[email] reminder notification failed; the request is saved in Enquiries.', err));
       toast(`You're on the list. We'll email you when suite ${suite.number} becomes available.`);
       onClose();
     } catch (err) {
       toast(err.message, 'error');
     } finally {
+      captchaRef.current?.reset();
       setBusy(false);
     }
   };
@@ -49,6 +64,7 @@ export default function ReminderModal({ suite, onClose }) {
   return (
     <Modal title={`Remind me about suite ${suite.number}`} onClose={onClose}>
       <form onSubmit={submit} className="form">
+        <input {...guard.trapField} />
         <div className="notice">
           <BellRing size={18} />
           <span>
@@ -68,6 +84,7 @@ export default function ReminderModal({ suite, onClose }) {
           <span>Anything we should know?</span>
           <textarea rows={3} value={form.message} onChange={set('message')} placeholder="e.g. team size, move-in date" />
         </label>
+        <Captcha ref={captchaRef} onChange={setCaptcha} />
         <button className="btn btn--primary btn--block" disabled={busy}>
           {busy ? 'Sending…' : 'Notify me'}
         </button>

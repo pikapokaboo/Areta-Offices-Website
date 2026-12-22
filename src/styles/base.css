@@ -682,3 +682,15 @@ input[type='checkbox'] {
   color: #fff;
   font-weight: 700;
 }
+
+/* Honeypot field for bots (see lib/botGuard.js): off-screen, not display:none, so bots still fill it */
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.captcha {
+  min-height: 78px;
+}

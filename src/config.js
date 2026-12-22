@@ -12,6 +12,9 @@ export const devAccount = {
   },
 };
 
+/** Google reCAPTCHA v2 site key ("I'm not a robot" on public forms). Public by design. */
+export const recaptchaSiteKey = env.VITE_RECAPTCHA_SITE_KEY || '';
+
 export const emailjs = {
   publicKey: env.VITE_EMAILJS_PUBLIC_KEY || '',
   serviceId: env.VITE_EMAILJS_SERVICE_ID || '',
