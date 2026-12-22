@@ -200,7 +200,7 @@ function AddSuite({ onClose }) {
         <div className="form__row">
           <label className="field">
             <span>Price / month (S$)</span>
-            <input type="number" min="0" step="50" value={form.price} onChange={set('price')} placeholder="Optional" />
+            <input type="number" min="0" step="1" value={form.price} onChange={set('price')} placeholder="Optional" />
           </label>
           <label className="field">
             <span>Status</span>
@@ -227,7 +227,7 @@ function PriceInput({ value, onCommit }) {
       className="price-input"
       type="number"
       min="0"
-      step="50"
+      step="1"
       placeholder="-"
       value={draft}
       onChange={(e) => setDraft(e.target.value)}
