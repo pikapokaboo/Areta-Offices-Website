@@ -38,7 +38,7 @@ export default function Pricing() {
       <section className="section">
         <div className="container">
           <div className="pricing-meta">
-            <span className="info-chip info-chip--pink">
+            <span className="info-chip info-chip--accent">
               <BadgePercent size={16} /> {note}
             </span>
             <span className="info-chip">

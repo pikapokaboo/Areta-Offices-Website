@@ -1,7 +1,8 @@
 # Areta Fitted Offices: Website Redesign & Meeting Room Booking
 
 A redesign of [aretaoffices.com](https://aretaoffices.com), a fitted office business in Singapore's CBD, rebuilt from an
-ageing WordPress theme into a modern **React** web app. It keeps the brand and adds a **meeting room booking system** and
+ageing WordPress theme into a modern **React** web app. It keeps the logo, photos and copy, refreshes the colours to a
+navy, gold and sage palette chosen with the owner, and adds a **meeting room booking system** and
 an **admin dashboard** so the owners can run the site themselves.
 
 **[Live demo →](https://pikapokaboo.github.io/Areta-Offices-Website/)** Sign in with the demo *Licensee* or *Admin*
@@ -16,9 +17,10 @@ buttons. All accounts and bookings are fictional and stored only in your browser
   first, so none are lost if an email fails. Old WordPress URLs still work.
 - **Meeting room booking:** licensees (tenants) pick a free slot on a day timeline and it's confirmed instantly. Rules (max 2 hrs,
   24/7, slot length, booking window) are configurable, other licensees' bookings show only as "Booked", and any booking
-  can be added to Google Calendar, Outlook or Apple Calendar in one click.
+  can be added to Google Calendar, Outlook or Apple Calendar in one click. Licensees must read and agree to the meeting
+  room guidelines before their first booking (and again whenever the admin updates them).
 - **Admin dashboard:** manage bookings, users and roles, suites (add, remove, prices, availability), meeting rooms and
-  their photos, and all website text and images (gallery, page photos, licensee logos) without touching code. Edits save
+  their photos, the meeting room guidelines, and all website text and images (gallery, page photos, licensee logos) without touching code. Edits save
   instantly, and photo uploads are compressed in the browser. Marking a suite available prompts an email to its waitlist.
 - **Accounts & roles:** sign in with email or Google (with password reset). Visitor → Licensee → Admin, plus a hidden developer
   role for website maintenance and testing that can preview the site as any role. New sign-ups start as standard accounts until an admin upgrades them.
@@ -32,6 +34,9 @@ buttons. All accounts and bookings are fictional and stored only in your browser
   <img src="docs/screenshots/booking-modal.jpg" width="49%" alt="Booking confirmation" />
 </p>
 <p>
+  <img src="docs/screenshots/guidelines.jpg" width="49%" alt="Meeting room guidelines to agree to before booking" />
+</p>
+<p>
   <img src="docs/screenshots/mobile-home.jpg" width="24%" alt="Mobile homepage" />
   <img src="docs/screenshots/mobile-booking.jpg" width="24%" alt="Mobile booking" />
   <img src="docs/screenshots/site-images.jpg" width="49%" alt="Website images editor" />
@@ -39,7 +44,8 @@ buttons. All accounts and bookings are fictional and stored only in your browser
 
 ## Before → after
 
-The original WordPress site (left) next to the redesign (right). Same brand, logo, photos and copy.
+The original WordPress site (left) next to the redesign (right). Same logo, photos and copy, with a new navy and gold
+palette.
 
 | Before | After |
 | --- | --- |

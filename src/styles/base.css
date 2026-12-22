@@ -1,29 +1,33 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   Design tokens: taken from the original Areta site
-   (pink #f73859, sky #dbedf3, ink #212322, slate-navy footer,
-   Playfair Display headings + Lato body)
+   Design tokens: navy, burnished gold and sage (chosen to match the logo),
+   Playfair Display headings + Lato body
    ───────────────────────────────────────────────────────────────────────── */
 :root {
-  --pink: #f73859;
-  --pink-600: #e02448;
-  --pink-700: #c41a3b;
-  --pink-50: #fff1f4;
-  --pink-100: #ffe0e7;
+  /* Brand: navy, burnished gold and sage, chosen to sit with the black-and-red logo
+     (the logo's own red, #e60000, stays in the logo only). */
+  --gold: #b88e2e;
+  --gold-600: #9e7822;
+  --gold-700: #8a6a1f; /* gold for text on white (readable contrast) */
+  --gold-light: #e6c77f; /* gold for text on navy or photos */
+  --gold-50: #faf5ea;
+  --gold-100: #f1e6c8;
 
-  --sky: #dbedf3;
-  --sky-50: #f0f8fb;
-  --sky-200: #c4e1eb;
+  --sage: #849b87;
+  --sage-50: #f4f7f4;
+  --sage-100: #edf2ee;
+  --sage-200: #d3ded5;
 
-  --navy: #3d4866;
-  --navy-800: #2c354d;
-  --navy-900: #1f2638;
+  --navy: #14263c;
+  --navy-700: #1e3756;
+  --navy-800: #0f1e30;
+  --navy-900: #0b1626;
 
-  --ink: #212322;
-  --ink-2: #444948;
-  --muted: #6c7472;
-  --line: #e6e9ec;
+  --ink: #14263c; /* headings */
+  --ink-2: #334155; /* body text */
+  --muted: #64748b;
+  --line: #e2e8f0;
   --bg: #ffffff;
-  --bg-soft: #f7f9fa;
+  --bg-soft: #f7f8f6;
 
   --green: #15995a;
   --green-50: #e7f7ef;
@@ -60,7 +64,7 @@ body {
   font-family: var(--font-body);
   font-size: 16.5px;
   line-height: 1.65;
-  color: var(--ink);
+  color: var(--ink-2);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
@@ -89,7 +93,7 @@ button:disabled {
   cursor: not-allowed;
 }
 :focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--pink) 55%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--gold) 55%, transparent);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -180,11 +184,11 @@ p {
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--pink);
+  color: var(--gold-700);
   margin-bottom: 0.75rem;
 }
 .eyebrow--light {
-  color: #ff8ba1;
+  color: var(--gold-light);
 }
 .container {
   width: 100%;
@@ -233,13 +237,13 @@ p {
   opacity: 0.55;
 }
 .btn--primary {
-  background: var(--pink);
-  color: #fff;
-  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--pink) 70%, transparent);
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--gold) 70%, transparent);
 }
 .btn--primary:hover:not(:disabled) {
-  background: var(--pink-600);
-  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--pink) 80%, transparent);
+  background: var(--gold-600);
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--gold) 80%, transparent);
 }
 .btn--ghost {
   background: #fff;
@@ -247,22 +251,22 @@ p {
   color: var(--ink);
 }
 .btn--ghost:hover:not(:disabled) {
-  border-color: var(--pink);
-  color: var(--pink);
+  border-color: var(--gold);
+  color: var(--gold-700);
 }
 .btn--text {
   padding-inline: 0.6rem;
   color: var(--ink-2);
 }
 .btn--text:hover:not(:disabled) {
-  color: var(--pink);
+  color: var(--gold-700);
 }
 .btn--white {
   background: #fff;
-  color: var(--pink);
+  color: var(--gold-700);
 }
 .btn--white:hover {
-  background: var(--pink-50);
+  background: var(--gold-50);
 }
 .btn--outline-white {
   border-color: rgba(255, 255, 255, 0.7);
@@ -312,7 +316,7 @@ p {
   align-items: center;
   gap: 0.35rem;
   font-weight: 700;
-  color: var(--pink);
+  color: var(--gold-700);
 }
 .link-arrow:hover svg:last-child {
   transform: translateX(3px);
@@ -351,12 +355,12 @@ p {
   color: var(--ink-2);
 }
 .role-pill--tenant {
-  background: var(--sky);
+  background: var(--sage-100);
   color: #1d5b70;
 }
 .role-pill--admin {
-  background: var(--pink-100);
-  color: var(--pink-700);
+  background: var(--gold-100);
+  color: var(--gold-700);
 }
 .role-pill--dev {
   background: #ede4ff;
@@ -367,7 +371,7 @@ p {
   place-items: center;
   flex-shrink: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink), #ff7d93);
+  background: linear-gradient(135deg, var(--gold), #d4b05a);
   color: #fff;
   font-weight: 900;
   letter-spacing: 0.02em;
@@ -436,8 +440,8 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--pink);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--pink) 15%, transparent);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 15%, transparent);
 }
 select {
   appearance: none;
@@ -456,7 +460,7 @@ select {
   cursor: pointer;
 }
 input[type='checkbox'] {
-  accent-color: var(--pink);
+  accent-color: var(--gold);
   width: 18px;
   height: 18px;
 }
@@ -493,8 +497,8 @@ input[type='checkbox'] {
   display: flex;
   gap: 0.6rem;
   align-items: flex-start;
-  background: var(--sky-50);
-  border: 1px solid var(--sky-200);
+  background: var(--sage-50);
+  border: 1px solid var(--sage-200);
   color: #1d5b70;
   padding: 0.8rem 1rem;
   border-radius: var(--radius-sm);
@@ -528,11 +532,11 @@ input[type='checkbox'] {
 }
 .segmented button.active {
   background: #fff;
-  color: var(--pink);
+  color: var(--gold-700);
   box-shadow: var(--shadow-sm);
 }
 .segmented .count {
-  background: var(--pink);
+  background: var(--gold);
   color: #fff;
   font-size: 0.72rem;
   border-radius: 99px;
@@ -720,11 +724,11 @@ input[type='checkbox'] {
   line-height: 1.5;
 }
 .cookie-notice a {
-  color: var(--pink);
+  color: var(--gold-700);
   font-weight: 600;
 }
 .cookie-notice__icon {
-  color: var(--pink);
+  color: var(--gold);
   flex-shrink: 0;
 }
 @media (max-width: 560px) {
@@ -745,5 +749,5 @@ input[type='checkbox'] {
   color: var(--muted, #6b7280);
 }
 .form-consent a {
-  color: var(--pink);
+  color: var(--gold-700);
 }

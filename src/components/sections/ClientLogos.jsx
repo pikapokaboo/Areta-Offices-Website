@@ -7,7 +7,7 @@ export default function ClientLogos() {
   const clients = useStore((s) => s.site.clients);
   if (!clients.length) return null;
   return (
-    <section className="section section--sky">
+    <section className="section section--tint">
       <div className="container">
         <SectionHeading eyebrow="Our licensees" title="Some companies which have placed their trust in us">
           Our fitted offices suit many types of businesses, and the community creates a platform for networking and
