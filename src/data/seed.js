@@ -25,6 +25,22 @@ export const content = {
   },
   intro:
     "Affordable fitted office spaces for your business right in the prime location of Singapore's Central Business District, with easy access to financial institutions, hotels, gyms, eateries, public transport and a wide range of other facilities nearby.",
+  // Meeting room rules licensees must agree to before their first booking (from Areta's
+  // "Guidelines for meeting rooms usage"). Editable under Website text; "version" changes
+  // when the admin asks everyone to agree again.
+  roomGuidelines: {
+    version: '2026-12-22',
+    title: 'Guidelines for meeting rooms usage in Areta Fitted Offices',
+    intro:
+      'Meeting Rooms in Areta Fitted Offices are provided for free use, for Licensees of Areta Fitted Offices, on a first-come-first-served basis. To facilitate users who need to use meeting rooms at specific fixed dates & times, you can reserve a room online: choose the date, then select your Start-Time and how long you need. As a general guide, please:',
+    rules: [
+      'Restrict your bookings to not more than 2 hours per reservation.',
+      'If you do not utilize the Meeting Room 15 minutes after your reserved Start-Time, your reservation will be deemed as lapsed and other Licensees can take over usage of the Meeting Room thereafter.',
+      'No Areta Fitted Offices staff is present to enforce adherence to Meeting Room reservations, and cooperation from all Licensees is required. However, should any Licensee(s) is/are found abusing the use of the Meeting Rooms, they will be banned from using the premises.',
+      'Strictly no consumption of food is allowed in the meeting room.',
+    ],
+    closing: 'We appreciate all Licensees cooperation and understanding to ensure a peaceful and productive work environment.',
+  },
   contact: {
     company: 'Areta Business Centre Pte Ltd',
     addressLine1: '105 Cecil Street Level 11,',

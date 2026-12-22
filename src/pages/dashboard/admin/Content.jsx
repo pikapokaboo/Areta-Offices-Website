@@ -95,6 +95,44 @@ export default function Content() {
         )}
       </Section>
 
+      <Section
+        title="Meeting room guidelines"
+        hint="Licensees must read and agree to these before they can book a meeting room."
+        value={content.roomGuidelines}
+        onSave={({ reask, ...v }) =>
+          updateContent('roomGuidelines', {
+            ...v,
+            rules: v.rules.map((r) => r.trim()).filter(Boolean),
+            version: reask ? new Date().toISOString() : v.version,
+          })
+        }
+      >
+        {(v, set) => (
+          <>
+            <label className="field">
+              <span>Title</span>
+              <input value={v.title} onChange={(e) => set({ ...v, title: e.target.value })} />
+            </label>
+            <label className="field">
+              <span>Introduction</span>
+              <textarea rows={4} value={v.intro} onChange={(e) => set({ ...v, intro: e.target.value })} />
+            </label>
+            <label className="field">
+              <span>Rules (one per line)</span>
+              <textarea rows={7} value={v.rules.join('\n')} onChange={(e) => set({ ...v, rules: e.target.value.split('\n') })} />
+            </label>
+            <label className="field">
+              <span>Closing line</span>
+              <textarea rows={2} value={v.closing} onChange={(e) => set({ ...v, closing: e.target.value })} />
+            </label>
+            <label className="switch">
+              <input type="checkbox" checked={!!v.reask} onChange={(e) => set({ ...v, reask: e.target.checked })} />
+              <span>Ask all licensees to read and agree again after saving</span>
+            </label>
+          </>
+        )}
+      </Section>
+
       <Section title="Testimonials" value={content.testimonials} onSave={(v) => updateContent('testimonials', v)}>
         {(list, set) => (
           <>

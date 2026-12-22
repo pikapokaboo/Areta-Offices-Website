@@ -1334,6 +1334,23 @@
   margin: 0 0 1rem;
 }
 
+/* Justified body text (as in Areta's printed documents) */
+.split__text p,
+.detail__main > p,
+.legal p,
+.prose p {
+  text-align: justify;
+  hyphens: auto;
+}
+@media (max-width: 480px) {
+  .split__text p,
+  .detail__main > p,
+  .legal p,
+  .prose p {
+    text-align: left;
+  }
+}
+
 /* ─────────────────────────── Responsive ─────────────────────────── */
 @media (max-width: 1080px) {
   .amenities,

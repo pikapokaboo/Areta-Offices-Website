@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Info } from 'lucide-react';
-import { useStore } from '../../services/store';
+import { useNavigate } from 'react-router';
+import { Info, ScrollText } from 'lucide-react';
+import { updateUser, useStore } from '../../services/store';
 import { useAuth } from '../../context/AuthContext';
 import { minutesToLabel, startOfDay } from '../../lib/booking';
 import DateStrip from '../../components/booking/DateStrip';
@@ -8,6 +9,7 @@ import BookingGrid from '../../components/booking/BookingGrid';
 import BookingModal from '../../components/booking/BookingModal';
 import BookingDetailsModal from '../../components/booking/BookingDetailsModal';
 import Img from '../../components/ui/Img';
+import GuidelinesModal from '../../components/booking/RoomGuidelines';
 
 export default function BookRoom() {
   const { user } = useAuth();
@@ -17,6 +19,17 @@ export default function BookRoom() {
   const [date, setDate] = useState(() => startOfDay(new Date()));
   const [pending, setPending] = useState(null);
   const [viewing, setViewing] = useState(null);
+  const guidelines = useStore((s) => s.content.roomGuidelines);
+  const navigate = useNavigate();
+  const [showGuidelines, setShowGuidelines] = useState(false);
+  const [acceptedNow, setAcceptedNow] = useState(false);
+  // Licensees must agree to the room guidelines before their first booking, and again
+  // whenever the admin asks everyone to (a new guidelines version).
+  const mustAgree = user.role === 'tenant' && user.guidelinesAccepted !== guidelines.version && !acceptedNow;
+  const agree = async (version) => {
+    setAcceptedNow(true);
+    await updateUser(user.id, { guidelinesAccepted: version });
+  };
   const activeRooms = rooms.filter((r) => r.active);
   const allDay = settings.openTime === '00:00' && settings.closeTime === '24:00';
 
@@ -27,7 +40,13 @@ export default function BookRoom() {
           <h1>Book a meeting room</h1>
           <p className="muted">Pick a day, then tap a free time slot. Bookings are confirmed instantly.</p>
         </div>
+        <button className="btn btn--ghost" onClick={() => setShowGuidelines(true)}>
+          <ScrollText size={18} /> Room guidelines
+        </button>
       </header>
+
+      {mustAgree && <GuidelinesModal onAccept={agree} onClose={() => navigate('/dashboard')} />}
+      {showGuidelines && <GuidelinesModal onClose={() => setShowGuidelines(false)} />}
 
       <div className="rules-bar">
         <Info size={16} />

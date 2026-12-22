@@ -94,11 +94,12 @@ service cloud.firestore {
         && request.resource.data.suite == ''
         && request.resource.data.email == request.auth.token.email.lower();
 
-      // Updates: anyone can change their own name and company. Admins can change other
+      // Updates: anyone can change their own name and company, and record that they agreed
+      // to the meeting room guidelines (guidelinesAccepted). Admins can change other
       // people's details and role (user/tenant/admin), but not their own role and never a
       // dev account.
       allow update: if signedIn() && (
-        (request.auth.uid == uid && changedOnly(['name', 'company']))
+        (request.auth.uid == uid && changedOnly(['name', 'company', 'guidelinesAccepted']))
         || (isAdmin()
             && resource.data.role != 'dev'
             && request.resource.data.role in ['user', 'tenant', 'admin']

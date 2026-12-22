@@ -1481,3 +1481,42 @@
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+
+/* ── Meeting room guidelines ── */
+.guidelines h3 {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0.25rem 0 1rem;
+}
+.guidelines p,
+.guidelines li {
+  text-align: justify;
+  hyphens: auto;
+  line-height: 1.7;
+}
+.guidelines p {
+  margin: 0 0 1rem;
+}
+.guidelines ul {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+.guidelines li {
+  margin-bottom: 0.6rem;
+}
+.guidelines li::marker {
+  color: var(--pink);
+}
+.guidelines__notice {
+  margin-bottom: 1rem;
+}
+.modal__foot .guidelines__agree {
+  margin-right: auto;
+  align-self: center;
+}
+@media (max-width: 560px) {
+  .modal__foot:has(.guidelines__agree) {
+    flex-wrap: wrap;
+  }
+}
