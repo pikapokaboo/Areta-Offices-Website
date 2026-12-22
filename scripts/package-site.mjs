@@ -49,7 +49,7 @@ function makeZip(root) {
 
     const entry = Buffer.alloc(46);
     entry.writeUInt32LE(0x02014b50, 0);
-    entry.writeUInt16LE(20, 4);
+    entry.writeUInt16LE(0x0314, 4); // made by Unix, so the permissions below are used
     entry.writeUInt16LE(20, 6);
     entry.writeUInt16LE(0x0800, 8);
     entry.writeUInt16LE(8, 10);
@@ -57,6 +57,7 @@ function makeZip(root) {
     entry.writeUInt32LE(packed.length, 20);
     entry.writeUInt32LE(data.length, 24);
     entry.writeUInt16LE(name.length, 28);
+    entry.writeUInt32LE((0o100644 << 16) >>> 0, 38); // rw-r--r--, readable by the web server
     entry.writeUInt32LE(offset, 42);
     central.push(entry, name);
     offset += head.length + name.length + packed.length;

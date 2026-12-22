@@ -44,3 +44,11 @@ Open the site and try the home page, the gallery, signing in, and refreshing on 
 
 Website text, photos, suites and rooms are edited from the dashboard and don't need a re-upload. Only code changes
 do: run `npm run package:site` again and repeat step 3 (no need to delete `.htaccess` or redo step 4).
+
+## If something goes wrong
+
+- **"Internal Server Error" (500) on every page:** usually the `.htaccess` file. Open it in File Manager (**Edit**) and
+  remove any line the host doesn't allow (older versions of this site had `Options -MultiViews`, which some hosts reject).
+- **Wrong folder:** if the domain is an *addon domain*, its files may not live in `public_html`. In cPanel, open
+  **Domains** and check the **Document Root** next to the domain; upload there instead.
+- **To undo everything:** delete the new files and extract the backup from step 2 back into the same folder.
