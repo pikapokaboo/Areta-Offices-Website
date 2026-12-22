@@ -184,6 +184,10 @@ export default function BookTour() {
                   <textarea required rows={5} value={form.message} onChange={set('message')} placeholder="Tell us about your team size, move-in date, or any questions." />
                 </label>
                 <Captcha ref={captchaRef} onChange={setCaptcha} />
+                <p className="form-consent">
+                  By sending this, you agree to us using your details to reply to you, as described in our{" "}
+                  <Link to="/privacy-policy" target="_blank">Privacy Policy</Link>.
+                </p>
                 <button className="btn btn--primary btn--lg btn--block" disabled={busy}>
                   {busy ? 'Sending…' : 'Send request'}
                 </button>

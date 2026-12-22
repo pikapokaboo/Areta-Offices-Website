@@ -694,3 +694,56 @@ input[type='checkbox'] {
 .captcha {
   min-height: 78px;
 }
+
+/* Cookie notice (components/layout/CookieNotice.jsx) */
+.cookie-notice {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 150;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid rgba(61, 72, 102, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(33, 35, 34, 0.16);
+  animation: fade 0.3s ease;
+}
+.cookie-notice p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.cookie-notice a {
+  color: var(--pink);
+  font-weight: 600;
+}
+.cookie-notice__icon {
+  color: var(--pink);
+  flex-shrink: 0;
+}
+@media (max-width: 560px) {
+  .cookie-notice {
+    flex-wrap: wrap;
+  }
+  .cookie-notice__icon {
+    display: none;
+  }
+  .cookie-notice .btn {
+    width: 100%;
+  }
+}
+
+.form-consent {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted, #6b7280);
+}
+.form-consent a {
+  color: var(--pink);
+}

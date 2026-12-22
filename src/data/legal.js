@@ -12,7 +12,8 @@ export const privacyPolicy = {
       heading: 'The Information We Collect and Use',
       body: [
         'In this policy, "personal information" or "personal data" means information about an identifiable individual that is subject to protection under the law in the jurisdiction in which you reside.',
-        'The only personal information we collect on our Site is the personal information that you choose to provide to us on the enquiry form. Although it is not compulsory for you to give your personal information to us, if you do not then we may not be able to provide you with the full range of services and products that our Site offers.',
+        'The only personal information we collect on our Site is the personal information that you choose to provide to us: through our enquiry forms (such as Book A Tour or a request for a reminder when a suite becomes available), and, if you create an account, your name, email address and company, and any meeting room bookings you make. Although it is not compulsory for you to give your personal information to us, if you do not then we may not be able to provide you with the full range of services and products that our Site offers.',
+        'We use this information to respond to your enquiries, to let you know when a suite you asked about becomes available, to manage your account and meeting room bookings, and to run our business.',
         'When you visit our Site, our Site will also automatically record your IP address and other information which is not considered personal information.',
       ],
     },
@@ -25,8 +26,12 @@ export const privacyPolicy = {
     {
       heading: 'Cookies',
       body: [
-        'When you visit our Site, we may store certain information on your computer in a file known as a cookie. A cookie file is a text-only file and is used so that we can remember who you are each time you visit our Site. This will enable us to provide you with, amongst other things, a more enjoyable and customised service when you visit our Site, and a better understanding of your preferences in respect of our Site.',
-        'Most internet browsers will allow you to block and erase cookies. However, certain parts of our Site may not operate correctly if you set your internet browser not to accept cookies.',
+        'A cookie is a small text file that a website stores in your browser. Browsers also offer similar "local storage". Our Site only uses cookies and local storage that it needs in order to work:',
+        'Signing in: if you sign in, your browser stores a secure sign-in token so that you stay signed in. This is provided by Google Firebase, which we use for accounts.',
+        'Spam protection: our enquiry forms use Google reCAPTCHA to check that they are being filled in by a person and not an automated program. reCAPTCHA may set cookies and collects information about your device and how you use the form, which Google uses under its Privacy Policy (https://policies.google.com/privacy) and Terms of Service (https://policies.google.com/terms).',
+        'Preferences: we remember small choices you make on our Site, such as closing an announcement or this cookie notice.',
+        'We do not use advertising or tracking cookies, and we do not use cookies to build a profile of you.',
+        'Most internet browsers will allow you to block and erase cookies. However, certain parts of our Site (such as signing in and sending an enquiry) may not work if you set your internet browser not to accept cookies.',
       ],
     },
     {
@@ -40,6 +45,7 @@ export const privacyPolicy = {
       heading: 'Disclosing your Personal Information',
       body: [
         'We will not pass your personal information on to a third party unless required by law or regulation, for example in respect of the prevention of fraud or a crime.',
+        'To run our Site, we use a small number of service providers who handle information only on our behalf and for that purpose: Google Firebase (accounts and the website database), EmailJS (delivering enquiry emails to us), Google reCAPTCHA (spam protection) and our web hosting provider. Some of these providers may store data outside Singapore. We do not sell your personal information.',
       ],
     },
     {

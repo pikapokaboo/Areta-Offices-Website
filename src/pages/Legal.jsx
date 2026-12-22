@@ -2,17 +2,22 @@ import PageHero from '../components/ui/PageHero';
 import { useStore } from '../services/store';
 import { privacyPolicy, termsAndConditions } from '../data/legal';
 
-// Splits a paragraph on "{email}" and swaps in a mailto link.
+// Turns "{email}" into a mailto link and web addresses into links.
 function Paragraph({ text, email }) {
-  const parts = text.split('{email}');
+  const parts = text.split(/(\{email\}|https?:\/\/[^\s)]+)/);
   return (
     <p>
-      {parts.map((part, i) => (
-        <span key={i}>
-          {part}
-          {i < parts.length - 1 && <a href={`mailto:${email}`}>{email}</a>}
-        </span>
-      ))}
+      {parts.map((part, i) => {
+        if (part === '{email}') return <a key={i} href={`mailto:${email}`}>{email}</a>;
+        if (/^https?:\/\//.test(part)) {
+          return (
+            <a key={i} href={part} target="_blank" rel="noreferrer">
+              {part}
+            </a>
+          );
+        }
+        return <span key={i}>{part}</span>;
+      })}
     </p>
   );
 }

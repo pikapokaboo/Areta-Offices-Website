@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { BellRing } from 'lucide-react';
 import Modal from '../ui/Modal';
 import { addEnquiry, useStore } from '../../services/store';
@@ -85,6 +86,10 @@ export default function ReminderModal({ suite, onClose }) {
           <textarea rows={3} value={form.message} onChange={set('message')} placeholder="e.g. team size, move-in date" />
         </label>
         <Captcha ref={captchaRef} onChange={setCaptcha} />
+        <p className="form-consent">
+          By sending this, you agree to us using your details to reply to you, as described in our{" "}
+          <Link to="/privacy-policy" target="_blank">Privacy Policy</Link>.
+        </p>
         <button className="btn btn--primary btn--block" disabled={busy}>
           {busy ? 'Sending…' : 'Notify me'}
         </button>
