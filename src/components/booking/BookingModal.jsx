@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { CalendarDays, Clock, DoorOpen } from 'lucide-react';
+import { CalendarDays, CircleCheck, Clock, DoorOpen } from 'lucide-react';
 import Modal from '../ui/Modal';
 import { addMinutes, durationOptions, maxDurationFrom, minutesToLabel } from '../../lib/booking';
 import { formatDate, formatTime } from '../../lib/format';
 import { createBooking, useStore } from '../../services/store';
 import { useToast } from '../../context/ToastContext';
 import Img from '../ui/Img';
+import AddToCalendar from './AddToCalendar';
 
 /** Confirm a new booking. Admins can also pick which licensee it's for. */
 export default function BookingModal({ room, start, userId, isAdmin = false, onClose }) {
@@ -21,6 +22,7 @@ export default function BookingModal({ room, start, userId, isAdmin = false, onC
   const [forUser, setForUser] = useState(isAdmin ? '' : userId);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [booked, setBooked] = useState(null); // the new booking, for "Add to calendar"
   const tenants = useMemo(() => users.filter((u) => u.role !== 'user' && u.role !== 'dev').sort((a, b) => a.name.localeCompare(b.name)), [users]);
 
   const end = addMinutes(start, duration);
@@ -29,14 +31,36 @@ export default function BookingModal({ room, start, userId, isAdmin = false, onC
     e.preventDefault();
     setBusy(true);
     try {
-      await createBooking({ roomId: room.id, userId: forUser, start, end, title }, { asAdmin: isAdmin });
+      const created = await createBooking({ roomId: room.id, userId: forUser, start, end, title }, { asAdmin: isAdmin });
       toast(`${room.name} booked for ${formatTime(start)} – ${formatTime(end)}.`);
-      onClose();
+      // Booking for yourself: offer "Add to calendar". Admins booking for someone else: just close.
+      if (forUser !== userId) return onClose();
+      setBooked({ id: created?.id ?? `b-${start.getTime()}`, roomId: room.id, start: start.toISOString(), end: end.toISOString(), title });
     } catch (err) {
       setError(err.message);
       setBusy(false);
     }
   };
+
+  if (booked) {
+    return (
+      <Modal title="Booking confirmed" onClose={onClose}>
+        <div className="booking-success">
+          <CircleCheck size={48} className="booking-success__icon" />
+          <div>
+            <h3>{room.name} is booked</h3>
+            <p className="muted">
+              {formatDate(start)} · {formatTime(start)} – {formatTime(end)}
+            </p>
+          </div>
+          <AddToCalendar booking={booked} variant="buttons" />
+          <button className="btn btn--primary btn--block" onClick={onClose}>
+            Done
+          </button>
+        </div>
+      </Modal>
+    );
+  }
 
   return (
     <Modal title="Book meeting room" onClose={onClose}>

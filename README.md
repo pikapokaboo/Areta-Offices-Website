@@ -15,7 +15,8 @@ buttons. All accounts and bookings are fictional and stored only in your browser
   when a suite is free* forms that send branded emails to the office (EmailJS). Requests are saved to the admin inbox
   first, so none are lost if an email fails. Old WordPress URLs still work.
 - **Meeting room booking:** licensees (tenants) pick a free slot on a day timeline and it's confirmed instantly. Rules (max 2 hrs,
-  24/7, slot length, booking window) are configurable, and other licensees' bookings show only as "Booked".
+  24/7, slot length, booking window) are configurable, other licensees' bookings show only as "Booked", and any booking
+  can be added to Google Calendar, Outlook or Apple Calendar in one click.
 - **Admin dashboard:** manage bookings, users and roles, suites (add, remove, prices, availability), meeting rooms and
   their photos, and all website text and images (gallery, page photos, licensee logos) without touching code. Edits save
   instantly, and photo uploads are compressed in the browser. Marking a suite available prompts an email to its waitlist.
@@ -65,7 +66,7 @@ GitHub Actions → GitHub Pages (demo) · plain static hosting with an Apache `.
 
 - [x] Firebase Auth + Firestore, with security rules enforcing roles and booking conflicts
 - [x] Enquiry and waitlist emails (tour requests, reminder requests, "your suite is available")
-- [ ] Booking confirmation emails for meeting rooms
+- [x] Add-to-calendar for bookings (Google Calendar, Outlook, .ics with a reminder), instead of confirmation emails
 - [ ] Launch on the business's own hosting
 - [ ] Installable app (PWA, then possibly Capacitor)
 

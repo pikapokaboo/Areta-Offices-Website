@@ -6,6 +6,7 @@ import { cancelBooking, useStore } from '../../services/store';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { formatTimeRange } from '../../lib/format';
+import AddToCalendar from '../../components/booking/AddToCalendar';
 
 export default function MyBookings() {
   const { user } = useAuth();
@@ -77,9 +78,12 @@ export default function MyBookings() {
                 {b.title && <small>{b.title}</small>}
               </div>
               {tab === 'upcoming' && (
-                <button className="btn btn--text btn--sm text-danger" onClick={() => cancel(b)}>
-                  <X size={16} /> Cancel
-                </button>
+                <div className="booking-item__actions">
+                  <AddToCalendar booking={b} />
+                  <button className="btn btn--text btn--sm text-danger" onClick={() => cancel(b)}>
+                    <X size={16} /> Cancel
+                  </button>
+                </div>
               )}
             </li>
           ))}
