@@ -27,6 +27,7 @@ import Rooms from './pages/dashboard/admin/Rooms';
 import Content from './pages/dashboard/admin/Content';
 import Enquiries from './pages/dashboard/admin/Enquiries';
 import DevTools from './pages/dashboard/DevTools';
+import SiteImages from './pages/dashboard/site/SiteImages';
 
 export default function App() {
   return (
@@ -53,21 +54,22 @@ export default function App() {
         <Route
           path="dashboard"
           element={
-            <RequireRole role="user">
+            <RequireRole>
               <DashboardLayout />
             </RequireRole>
           }
         >
           <Route index element={<Overview />} />
-          <Route path="book" element={<RequireRole role="tenant"><BookRoom /></RequireRole>} />
-          <Route path="bookings" element={<RequireRole role="tenant"><MyBookings /></RequireRole>} />
-          <Route path="admin/bookings" element={<RequireRole role="admin"><AdminBookings /></RequireRole>} />
-          <Route path="admin/users" element={<RequireRole role="admin"><Users /></RequireRole>} />
-          <Route path="admin/suites" element={<RequireRole role="admin"><Suites /></RequireRole>} />
-          <Route path="admin/rooms" element={<RequireRole role="admin"><Rooms /></RequireRole>} />
-          <Route path="admin/content" element={<RequireRole role="admin"><Content /></RequireRole>} />
-          <Route path="admin/enquiries" element={<RequireRole role="admin"><Enquiries /></RequireRole>} />
-          <Route path="dev" element={<RequireRole role="dev" real><DevTools /></RequireRole>} />
+          <Route path="book" element={<RequireRole perm="book"><BookRoom /></RequireRole>} />
+          <Route path="bookings" element={<RequireRole perm="book"><MyBookings /></RequireRole>} />
+          <Route path="admin/bookings" element={<RequireRole perm="manage"><AdminBookings /></RequireRole>} />
+          <Route path="admin/users" element={<RequireRole perm="manage"><Users /></RequireRole>} />
+          <Route path="admin/suites" element={<RequireRole perm="manage"><Suites /></RequireRole>} />
+          <Route path="admin/rooms" element={<RequireRole perm="manage"><Rooms /></RequireRole>} />
+          <Route path="admin/content" element={<RequireRole perm="editContent"><Content /></RequireRole>} />
+          <Route path="site/images" element={<RequireRole perm="editMedia"><SiteImages /></RequireRole>} />
+          <Route path="admin/enquiries" element={<RequireRole perm="manage"><Enquiries /></RequireRole>} />
+          <Route path="dev" element={<RequireRole perm="devTools" real><DevTools /></RequireRole>} />
         </Route>
       </Routes>
     </>

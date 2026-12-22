@@ -3,7 +3,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { addRoom, removeRoom, updateBookingSettings, updateRoom, useStore } from '../../../services/store';
 import { useToast } from '../../../context/ToastContext';
 import { minutesToLabel } from '../../../lib/booking';
-import { gallery } from '../../../data/seed';
+import Img from '../../../components/ui/Img';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -140,6 +140,7 @@ function RulesForm() {
 
 function RoomEditor({ room, bookingCount }) {
   const toast = useToast();
+  const gallery = useStore((s) => s.site.gallery);
   const [form, setForm] = useState({ ...room, features: room.features.join(', ') });
   const set = (k, parse = (v) => v) => (e) => setForm((f) => ({ ...f, [k]: parse(e.target.value) }));
   const dirty = form.name !== room.name || form.kind !== room.kind || form.capacity !== room.capacity || form.image !== room.image || form.features !== room.features.join(', ');
@@ -167,7 +168,7 @@ function RoomEditor({ room, bookingCount }) {
 
   return (
     <form className={`card room-editor ${room.active ? '' : 'room-editor--off'}`} onSubmit={save}>
-      <img src={form.image} alt="" />
+      <Img src={form.image} alt="" />
       <div className="form">
         <div className="row-between">
           <label className="switch">
@@ -203,8 +204,9 @@ function RoomEditor({ room, bookingCount }) {
         <label className="field">
           <span>Photo</span>
           <select value={form.image} onChange={set('image')}>
+            {!gallery.some((g) => g.src === form.image) && <option value={form.image}>Current photo</option>}
             {gallery.map((g) => (
-              <option key={g.src} value={g.src}>
+              <option key={g.id ?? g.src} value={g.src}>
                 {g.caption}
               </option>
             ))}

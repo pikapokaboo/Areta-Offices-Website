@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { isToday } from 'date-fns';
-import { ArrowRight, Building2, CalendarCheck, CalendarDays, Inbox, Mail, Phone, Users } from 'lucide-react';
+import { ArrowRight, Building2, CalendarCheck, CalendarDays, Images, Inbox, Mail, PenLine, Phone, Users, Wrench } from 'lucide-react';
 import { useStore } from '../../services/store';
 import { useAuth } from '../../context/AuthContext';
-import { hasRole, ROLE_LABELS } from '../../lib/roles';
+import { can, ROLE_LABELS } from '../../lib/roles';
 import { formatDate, formatTime, formatTimeRange, timeAgo } from '../../lib/format';
 
 export default function Overview() {
@@ -29,9 +29,10 @@ export default function Overview() {
         </div>
       </header>
 
-      {!hasRole(user, 'tenant') && <StandardAccount />}
-      {hasRole(user, 'tenant') && <TenantOverview />}
-      {hasRole(user, 'admin') && <AdminOverview />}
+      {!can(user, 'book') && <StandardAccount />}
+      {can(user, 'book') && <TenantOverview />}
+      {can(user, 'manage') && <AdminOverview />}
+      {can(user, 'devTools') && <DevOverview />}
     </div>
   );
 }
@@ -215,6 +216,30 @@ function AdminOverview() {
             </ul>
           )}
         </div>
+      </div>
+    </>
+  );
+}
+
+function DevOverview() {
+  const site = useStore((s) => s.site);
+  const links = [
+    { to: '/dashboard/site/images', icon: Images, value: site.gallery.length, label: 'Gallery photos' },
+    { to: '/dashboard/site/images', icon: Images, value: Object.keys(site.images).length, label: 'Page photos changed' },
+    { to: '/dashboard/admin/content', icon: PenLine, value: 'Edit', label: 'Website text' },
+    { to: '/dashboard/dev', icon: Wrench, value: 'Open', label: 'Dev tools' },
+  ];
+  return (
+    <>
+      <h2 className="dash-section-title">Website maintenance</h2>
+      <div className="stat-grid">
+        {links.map((s) => (
+          <Link key={s.label} to={s.to} className="stat">
+            <s.icon size={20} />
+            <strong>{s.value}</strong>
+            <span>{s.label}</span>
+          </Link>
+        ))}
       </div>
     </>
   );

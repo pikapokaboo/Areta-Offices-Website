@@ -4,8 +4,14 @@ rules_version = '2';
 // Paste into Firebase console > Firestore Database > Rules, then Publish
 // (or deploy with: firebase deploy --only firestore:rules).
 //
-// Roles live in users/{uid}.role: user < tenant < admin < dev.
-// Nobody can give themselves a role; "dev" can only be set in the Firebase console.
+// Roles live in users/{uid}.role:
+//   user   - signed up, same as a visitor
+//   tenant - books meeting rooms
+//   admin  - runs everything: bookings, users, suites, rooms, enquiries, and the website
+//   dev    - website maintenance and testing, below admin: website text and images; can
+//            book rooms to test booking, but can't see or manage other people's data.
+//            Dev accounts are hidden from admins' user list.
+// Nobody can give themselves a role. "dev" (and the first admin) are set in the Firebase console.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -24,7 +30,7 @@ service cloud.firestore {
       return roleIn(['tenant', 'admin', 'dev']);
     }
     function isAdmin() {
-      return roleIn(['admin', 'dev']);
+      return roleIn(['admin']);
     }
     function isDev() {
       return roleIn(['dev']);
@@ -39,23 +45,47 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/settings/booking).data.maxDurationMinutes;
     }
 
-    // -- Public site content: anyone reads, admins edit
+    // -- Public site data: anyone can read it
+    // settings/content = website text, settings/site = website images, gallery and
+    // logos (both admin or dev), settings/booking = booking rules (admin).
+    // The dev may create the business docs once, when setting up an empty database.
     match /settings/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create: if isAdmin() || isDev();
+      allow update, delete: if (id == 'content' && (isAdmin() || isDev()))
+        || (id == 'site' && (isAdmin() || isDev()))
+        || (id == 'booking' && isAdmin());
     }
     match /suites/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create: if isAdmin() || isDev();
+      allow update, delete: if isAdmin();
     }
     match /rooms/{id} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create: if isAdmin() || isDev();
+      allow update, delete: if isAdmin();
+    }
+
+    // -- Uploaded website images (Firebase Storage needs the paid plan, so they are
+    // stored here as compressed data URLs, each well under the 1 MB document limit).
+    match /media/{id} {
+      allow read: if true;
+      allow create: if (isAdmin() || isDev())
+        && request.resource.data.keys().hasOnly(['data', 'width', 'height', 'name', 'createdBy', 'createdAt'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 1000000
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if false;
+      allow delete: if isAdmin() || isDev();
     }
 
     // -- User profiles
     match /users/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // Your own profile, or (admins) anyone's except a dev account. Listing must
+      // filter on role, so dev accounts never reach an admin's user list.
+      allow get: if signedIn() && (request.auth.uid == uid || (isAdmin() && resource.data.role != 'dev'));
+      allow list: if isAdmin() && resource.data.role in ['user', 'tenant', 'admin'];
 
       // Your own profile, created on first sign-in. Always starts as a standard account.
       allow create: if signedIn() && request.auth.uid == uid
@@ -66,7 +96,7 @@ service cloud.firestore {
 
       // Updates: anyone can change their own name and company. Admins can change other
       // people's details and role (user/tenant/admin), but not their own role and never a
-      // dev account. The developer can edit any profile.
+      // dev account.
       allow update: if signedIn() && (
         (request.auth.uid == uid && changedOnly(['name', 'company']))
         || (isAdmin()
@@ -74,10 +104,10 @@ service cloud.firestore {
             && request.resource.data.role in ['user', 'tenant', 'admin']
             && (request.auth.uid != uid || request.resource.data.role == resource.data.role)
             && changedOnly(['name', 'company', 'suite', 'role']))
-        || isDev()
       );
 
-      allow delete: if isDev();
+      // Deleting accounts is done in the Firebase console.
+      allow delete: if false;
     }
 
     // -- Meeting room bookings

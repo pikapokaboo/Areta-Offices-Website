@@ -8,11 +8,14 @@ import { formatDate } from '../../../lib/format';
 import Avatar from '../../../components/ui/Avatar';
 import Modal from '../../../components/ui/Modal';
 
-// 'dev' is never assignable from the UI. It only exists through local env config.
+// 'dev' is never assignable from the UI: it is set in the Firebase console. Developer
+// accounts (website maintenance/testing) are hidden from this list entirely; with
+// Firebase, firestore.rules doesn't even let admins read them.
 const ASSIGNABLE = ['user', 'tenant', 'admin'];
 
 export default function Users() {
-  const users = useStore((s) => s.users);
+  const allUsers = useStore((s) => s.users);
+  const users = useMemo(() => allUsers.filter((u) => u.role !== 'dev'), [allUsers]);
   const suites = useStore((s) => s.suites);
   const { user: me } = useAuth();
   const toast = useToast();

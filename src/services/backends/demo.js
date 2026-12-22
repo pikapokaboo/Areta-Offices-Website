@@ -5,7 +5,7 @@
 import { createSeedState, generateDemoBookings, SEED_VERSION } from '../../data/seed';
 import { validateBooking } from '../../lib/booking';
 import { IMG } from '../../lib/assets';
-import { devAccount } from '../../config';
+import { devAccount, LIVE_CONTENT } from '../../config';
 import { getState, initState, replaceState, setState as setMemoryState } from '../state';
 
 const KEY = 'areta-demo-state';
@@ -26,19 +26,21 @@ function load() {
   }
 }
 
+/** Saves state to localStorage. Returns false if the browser refused (usually: storage full). */
 function persist() {
   try {
     const data = { ...getState() };
     SESSION_FIELDS.forEach((k) => delete data[k]);
     localStorage.setItem(KEY, JSON.stringify(data));
+    return true;
   } catch {
-    /* storage full or blocked: keep working in memory */
+    return false; // storage full or blocked: keep working in memory
   }
 }
 
 function setState(updater) {
   setMemoryState(updater);
-  persist();
+  return persist();
 }
 
 const session = () => ({ sessionId: localStorage.getItem(SESSION_KEY), authReady: true });
@@ -56,6 +58,19 @@ export function start() {
     }
     if (e.key === SESSION_KEY) setMemoryState(session());
   });
+  if (LIVE_CONTENT) loadLiveContent();
+}
+
+// Portfolio demo: the public pages mirror the real site. The live content replaces the
+// demo copy on every visit, so edits made in the demo are local and temporary.
+async function loadLiveContent() {
+  try {
+    const { fetchLiveContent } = await import('../liveContent');
+    const patch = await fetchLiveContent();
+    if (patch) setState(() => patch);
+  } catch (err) {
+    console.warn('[demo] Could not load the live site content; showing demo content.', err);
+  }
 }
 
 const uid = (prefix) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
@@ -64,6 +79,24 @@ const uid = (prefix) => `${prefix}-${Date.now().toString(36)}-${Math.random().to
 export function updateContent(section, value) {
   setState((s) => ({ content: { ...s.content, [section]: value } }));
 }
+
+// Website images (gallery, logos, page photos)
+export function updateSite(patch) {
+  const saved = setState((s) => ({ site: { ...s.site, ...patch } }));
+  if (!saved) throw new Error('This browser’s demo storage is full. Remove a few photos, or reset the demo data in Dev tools.');
+}
+
+// Demo uploads stay inline as data: URLs, so there is nothing separate to delete.
+// "media:" images come from the live site's content (see loadLiveContent).
+export async function saveImage({ data }) {
+  return { src: data };
+}
+export async function loadMedia(id) {
+  if (!LIVE_CONTENT) return null;
+  const { fetchLiveMedia } = await import('../liveContent');
+  return fetchLiveMedia(id);
+}
+export async function deleteMedia() {}
 
 // ── Suites ───────────────────────────────────────────────────────────────
 export function updateSuite(id, patch) {
@@ -149,6 +182,7 @@ export function removeEnquiry(id) {
 export function resetDemoData() {
   replaceState({ ...createSeedState(), ...session() });
   persist();
+  if (LIVE_CONTENT) loadLiveContent();
 }
 
 export function regenerateDemoBookings() {

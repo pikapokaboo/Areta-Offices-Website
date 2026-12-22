@@ -25,13 +25,26 @@ export const emailjs = {
   },
 };
 
+// Either the individual VITE_FIREBASE_* values, or the whole config object as JSON in
+// VITE_FIREBASE_CONFIG (handy for a single GitHub Actions variable).
+function parseJsonConfig(raw) {
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw);
+  } catch {
+    console.warn('VITE_FIREBASE_CONFIG is not valid JSON; ignoring it.');
+    return {};
+  }
+}
+const jsonConfig = parseJsonConfig(env.VITE_FIREBASE_CONFIG);
+
 export const firebaseConfig = {
-  apiKey: env.VITE_FIREBASE_API_KEY,
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: env.VITE_FIREBASE_APP_ID,
+  apiKey: env.VITE_FIREBASE_API_KEY || jsonConfig.apiKey,
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || jsonConfig.authDomain,
+  projectId: env.VITE_FIREBASE_PROJECT_ID || jsonConfig.projectId,
+  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET || jsonConfig.storageBucket,
+  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID || jsonConfig.messagingSenderId,
+  appId: env.VITE_FIREBASE_APP_ID || jsonConfig.appId,
 };
 
 export const firebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
@@ -42,3 +55,10 @@ export const firebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfi
  */
 export const DATA_MODE = env.VITE_DATA_MODE === 'firebase' && firebaseConfigured ? 'firebase' : 'demo';
 export const IS_FIREBASE = DATA_MODE === 'firebase';
+
+/**
+ * Demo mode only: load the real site's public content (text, photos, gallery, logos,
+ * suites, rooms) read-only from Firestore, so the portfolio demo mirrors the live site.
+ * Accounts, bookings and enquiries stay fake. Set VITE_LIVE_CONTENT=true.
+ */
+export const LIVE_CONTENT = DATA_MODE === 'demo' && env.VITE_LIVE_CONTENT === 'true' && firebaseConfigured;

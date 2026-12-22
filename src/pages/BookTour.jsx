@@ -6,7 +6,6 @@ import { sendEmail } from '../services/email';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import PageHero from '../components/ui/PageHero';
-import { IMG } from '../lib/assets';
 
 export default function BookTour() {
   const contact = useStore((s) => s.content.contact);
@@ -54,7 +53,7 @@ export default function BookTour() {
       <PageHero
         title="Book A Tour"
         subtitle="Ask everything about our premium spaces. We'd love to show you around."
-        image={IMG + 'main-entrance.jpg'}
+        slot="tourBanner"
         crumbs={[{ label: 'Book A Tour' }]}
       />
       <section className="section">

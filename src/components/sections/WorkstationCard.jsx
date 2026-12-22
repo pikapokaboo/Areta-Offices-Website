@@ -1,13 +1,15 @@
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { formatPrice } from '../../lib/format';
+import { useSiteImage } from '../../services/media';
 
 export default function WorkstationCard({ type, stats }) {
   const available = stats?.available ?? 0;
+  const image = useSiteImage(`ws-${type.id}`);
   return (
     <Link to={`/workstations/${type.slug}`} className="ws-card">
       <div className="ws-card__img">
-        <img src={type.image} alt={type.title} loading="lazy" />
+        {image && <img src={image} alt={type.title} loading="lazy" />}
         <span className={`badge ${available ? 'badge--green' : 'badge--muted'}`}>
           {available ? `${available} available` : 'Fully occupied'}
         </span>

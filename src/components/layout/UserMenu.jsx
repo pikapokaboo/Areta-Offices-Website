@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { CalendarDays, LayoutDashboard, LogIn, LogOut } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { hasRole, ROLE_LABELS } from '../../lib/roles';
+import { can, ROLE_LABELS } from '../../lib/roles';
 import Avatar from '../ui/Avatar';
 
 export default function UserMenu({ mobile = false }) {
@@ -46,7 +46,7 @@ export default function UserMenu({ mobile = false }) {
         <Link to="/dashboard" className="btn btn--ghost btn--block">
           <LayoutDashboard size={18} /> Dashboard
         </Link>
-        {hasRole(user, 'tenant') && (
+        {can(user, 'book') && (
           <Link to="/dashboard/book" className="btn btn--ghost btn--block">
             <CalendarDays size={18} /> Book a meeting room
           </Link>
@@ -73,7 +73,7 @@ export default function UserMenu({ mobile = false }) {
           <Link to="/dashboard">
             <LayoutDashboard size={16} /> Dashboard
           </Link>
-          {hasRole(user, 'tenant') && (
+          {can(user, 'book') && (
             <Link to="/dashboard/book">
               <CalendarDays size={16} /> Book a meeting room
             </Link>

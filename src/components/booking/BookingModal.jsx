@@ -5,6 +5,7 @@ import { addMinutes, durationOptions, maxDurationFrom, minutesToLabel } from '..
 import { formatDate, formatTime } from '../../lib/format';
 import { createBooking, useStore } from '../../services/store';
 import { useToast } from '../../context/ToastContext';
+import Img from '../ui/Img';
 
 /** Confirm a new booking. Admins can also pick which tenant it's for. */
 export default function BookingModal({ room, start, userId, isAdmin = false, onClose }) {
@@ -20,7 +21,7 @@ export default function BookingModal({ room, start, userId, isAdmin = false, onC
   const [forUser, setForUser] = useState(isAdmin ? '' : userId);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const tenants = useMemo(() => users.filter((u) => u.role !== 'user').sort((a, b) => a.name.localeCompare(b.name)), [users]);
+  const tenants = useMemo(() => users.filter((u) => u.role !== 'user' && u.role !== 'dev').sort((a, b) => a.name.localeCompare(b.name)), [users]);
 
   const end = addMinutes(start, duration);
 
@@ -44,7 +45,7 @@ export default function BookingModal({ room, start, userId, isAdmin = false, onC
       ) : (
         <form className="form" onSubmit={confirm}>
           <div className="booking-summary">
-            <img src={room.image} alt="" />
+            <Img src={room.image} alt="" />
             <div>
               <p>
                 <DoorOpen size={16} /> <strong>{room.name}</strong> · up to {room.capacity} people

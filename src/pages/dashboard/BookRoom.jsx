@@ -7,6 +7,7 @@ import DateStrip from '../../components/booking/DateStrip';
 import BookingGrid from '../../components/booking/BookingGrid';
 import BookingModal from '../../components/booking/BookingModal';
 import BookingDetailsModal from '../../components/booking/BookingDetailsModal';
+import Img from '../../components/ui/Img';
 
 export default function BookRoom() {
   const { user } = useAuth();
@@ -40,7 +41,7 @@ export default function BookRoom() {
       <div className="room-cards">
         {activeRooms.map((r) => (
           <div key={r.id} className="room-card">
-            <img src={r.image} alt="" />
+            <Img src={r.image} alt="" />
             <div>
               <strong>{r.name}</strong>
               <span>

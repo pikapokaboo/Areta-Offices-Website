@@ -1,8 +1,12 @@
-// Role hierarchy: each role can do everything the roles before it can.
+// Roles and what each one is allowed to do.
 //   user:   a signed-up account. Sees the same site as a visitor.
 //   tenant: can book meeting rooms.
-//   admin:  manages users, bookings, suites, rooms and site content.
-//   dev:    admin + Dev Tools. Only exists via local env config, never stored in data.
+//   admin:  runs everything: bookings, users, suites, rooms, enquiries, and the website
+//           (text, photos, gallery, logos).
+//   dev:    website maintenance and testing, below admin: website text and images,
+//           plus Dev Tools and "preview as role". Can book rooms (to test booking) but
+//           can't see or manage other people's data. Hidden from admins' user list.
+// The same split is enforced server-side in firestore.rules.
 export const ROLES = ['user', 'tenant', 'admin', 'dev'];
 
 export const ROLE_LABELS = {
@@ -13,7 +17,22 @@ export const ROLE_LABELS = {
   dev: 'Developer',
 };
 
-export function hasRole(user, minRole) {
-  if (!user) return false;
-  return ROLES.indexOf(user.role) >= ROLES.indexOf(minRole);
+const PERMISSIONS = {
+  book: ['tenant', 'admin', 'dev'], // book meeting rooms
+  manage: ['admin'], // bookings, users, suites, rooms, enquiries
+  editContent: ['admin', 'dev'], // website text
+  editMedia: ['admin', 'dev'], // website images, gallery, tenant logos
+  devTools: ['dev'], // dev tools, preview as role
+};
+
+export const PERMISSION_LABELS = {
+  book: 'Tenant',
+  manage: 'Admin',
+  editContent: 'Admin',
+  editMedia: 'Admin',
+  devTools: 'Developer',
+};
+
+export function can(user, permission) {
+  return Boolean(user && PERMISSIONS[permission]?.includes(user.role));
 }

@@ -7,7 +7,7 @@
 
 import { IMG } from '../lib/assets';
 
-export const SEED_VERSION = 5;
+export const SEED_VERSION = 6;
 
 // sha256("demo1234"). Demo accounts only, never used for real users.
 const DEMO_PASSWORD_HASH = '0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d';
@@ -142,6 +142,34 @@ export const gallery = [
   { src: IMG + 'octagon-street.jpg', caption: 'The Octagon, street view' },
   { src: IMG + 'restroom.jpg', caption: 'Restroom' },
 ];
+
+// Every photo the developer can replace from "Website images" (dashboard).
+// `site.images` in the data only stores the ones that were changed.
+export const IMAGE_SLOTS = [
+  { key: 'homeHero', label: 'Homepage banner', where: 'Home page, behind the headline', src: IMG + 'hero-octagon.jpg' },
+  { key: 'homeIntro', label: 'Homepage intro photo', where: 'Home page, "About Areta"', src: IMG + 'suite-large-window.jpg' },
+  { key: 'homeIntroInset', label: 'Homepage intro, small photo', where: 'Home page, overlapping the intro photo', src: IMG + 'workstation-window.jpg' },
+  { key: 'homeMeeting', label: 'Homepage meeting rooms photo', where: 'Home page, "Meeting rooms"', src: IMG + 'meeting-room-large.jpg' },
+  { key: 'aboutBanner', label: 'About us banner', where: 'About us page', src: IMG + 'octagon-palms.jpg' },
+  { key: 'workstationsBanner', label: 'Workstations banner', where: 'Workstations page', src: IMG + 'corridor.jpg' },
+  { key: 'galleryBanner', label: 'Gallery banner', where: 'Gallery page', src: IMG + 'lobby.jpg' },
+  { key: 'pricingBanner', label: 'Pricing banner', where: 'Pricing & Availability page', src: IMG + 'suite-1116.jpg' },
+  { key: 'tourBanner', label: 'Book a Tour banner', where: 'Book A Tour page', src: IMG + 'main-entrance.jpg' },
+  { key: 'defaultBanner', label: 'Other pages banner', where: 'Privacy policy, terms and other pages', src: IMG + 'main-building.jpg' },
+  { key: 'ws-1-3', label: '1–3 workstation suites', where: 'Suite card and its page', src: IMG + 'suite-small-window.jpg' },
+  { key: 'ws-3-5', label: '3–5 workstation suites', where: 'Suite card and its page', src: IMG + 'suite-1116.jpg' },
+  { key: 'ws-5-6', label: '5–6 workstation suites', where: 'Suite card and its page', src: IMG + 'suite-medium.jpg' },
+  { key: 'ws-7-11', label: '7–11 workstation suites', where: 'Suite card and its page', src: IMG + 'suite-large-window.jpg' },
+];
+
+/** Editable website media: page photos, gallery and tenant logos. */
+export function defaultSite() {
+  return {
+    images: {},
+    gallery: gallery.map((g, i) => ({ id: `g${i + 1}`, ...g })),
+    clients: clients.map((c, i) => ({ id: `c${i + 1}`, ...c })),
+  };
+}
 
 // Slugs match the old WordPress URLs so existing Google links keep working.
 export const workstationTypes = [
@@ -393,6 +421,7 @@ export function generateDemoEnquiries(now = new Date()) {
 export function createPublicState() {
   return {
     content: structuredClone(content),
+    site: defaultSite(),
     suites: structuredClone(suites),
     suitesUpdatedAt: null,
     rooms: structuredClone(rooms),
@@ -410,6 +439,7 @@ export function createSeedState(now = new Date()) {
   return {
     version: SEED_VERSION,
     content: structuredClone(content),
+    site: defaultSite(),
     suites: structuredClone(suites),
     suitesUpdatedAt: '2026-02-02T09:00:00.000Z',
     rooms: structuredClone(rooms),

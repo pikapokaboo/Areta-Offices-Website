@@ -1,8 +1,11 @@
-import { clients } from '../../data/seed';
+import { useStore } from '../../services/store';
+import Img from '../ui/Img';
 import SectionHeading from '../ui/SectionHeading';
 
 /** Infinite, pausable logo marquee (pure CSS). The list is doubled for a seamless loop. */
 export default function ClientLogos() {
+  const clients = useStore((s) => s.site.clients);
+  if (!clients.length) return null;
   return (
     <section className="section section--sky">
       <div className="container">
@@ -17,14 +20,14 @@ export default function ClientLogos() {
             <a
               className="marquee__item"
               key={i}
-              href={c.url}
+              href={c.url || undefined}
               target="_blank"
               rel="noopener noreferrer"
               aria-hidden={i >= clients.length}
               tabIndex={i >= clients.length ? -1 : undefined}
               title={c.name}
             >
-              <img src={c.logo} alt={i < clients.length ? c.name : ''} loading="lazy" />
+              <Img src={c.logo} alt={i < clients.length ? c.name : ''} loading="lazy" />
             </a>
           ))}
         </div>

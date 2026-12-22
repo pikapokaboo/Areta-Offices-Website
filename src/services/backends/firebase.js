@@ -33,6 +33,7 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getFirestore,
   onSnapshot,
   orderBy,
@@ -45,8 +46,14 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { firebaseConfig } from '../../config';
-import { bookingSettings as defaultSettings, content as defaultContent, rooms as defaultRooms, suites as defaultSuites } from '../../data/seed';
-import { hasRole } from '../../lib/roles';
+import {
+  bookingSettings as defaultSettings,
+  content as defaultContent,
+  defaultSite,
+  rooms as defaultRooms,
+  suites as defaultSuites,
+} from '../../data/seed';
+import { can } from '../../lib/roles';
 import { validateBooking } from '../../lib/booking';
 import { IMG } from '../../lib/assets';
 import { getState, setState } from '../state';
@@ -127,6 +134,9 @@ function startPublicListeners() {
     applySuites();
     applyRooms();
   }, logErr);
+  onSnapshot(doc(db, 'settings', 'site'), (snap) => {
+    if (snap.exists()) setState({ site: { ...defaultSite(), ...snap.data() } });
+  }, logErr);
   onSnapshot(doc(db, 'settings', 'booking'), (snap) => {
     if (snap.exists()) setState({ bookingSettings: { ...defaultSettings, ...snap.data() } });
   }, logErr);
@@ -149,7 +159,7 @@ function startRoleListeners(me) {
   stopRoleListeners();
   const onError = logErr;
 
-  if (hasRole(me, 'tenant')) {
+  if (can(me, 'book')) {
     const since = Timestamp.fromDate(new Date(Date.now() - BOOKING_HISTORY_DAYS * 864e5));
     roleUnsubs.push(
       onSnapshot(query(collection(db, 'bookings'), where('end', '>=', since)), (snap) => setState({ bookings: snap.docs.map(fromDoc) }), onError),
@@ -158,8 +168,8 @@ function startRoleListeners(me) {
     setState({ bookings: [] });
   }
 
-  if (hasRole(me, 'admin')) {
-    roleUnsubs.push(onSnapshot(collection(db, 'users'), (snap) => setState({ users: snap.docs.map(fromDoc) }), onError));
+  if (can(me, 'manage')) {
+    roleUnsubs.push(onSnapshot(query(collection(db, 'users'), where('role', 'in', ['user', 'tenant', 'admin'])), (snap) => setState({ users: snap.docs.map(fromDoc) }), onError));
     roleUnsubs.push(
       onSnapshot(query(collection(db, 'enquiries'), orderBy('createdAt', 'desc')), (snap) => setState({ enquiries: snap.docs.map(fromDoc) }), onError),
     );
@@ -207,7 +217,7 @@ export function start() {
         }
         const me = fromDoc(snap);
         // Keep the full users list for admins; otherwise just me.
-        const others = hasRole(me, 'admin') ? getState().users.filter((u) => u.id !== me.id) : [];
+        const others = can(me, 'manage') ? getState().users.filter((u) => u.id !== me.id) : [];
         setState({ sessionId: me.id, authReady: true, users: [...others, me] });
         if (me.role !== currentRole) {
           currentRole = me.role;
@@ -366,16 +376,48 @@ export const updateEnquiry = (id, patch) => run(() => updateDoc(doc(db, 'enquiri
 
 export const removeEnquiry = (id) => run(() => deleteDoc(doc(db, 'enquiries', id)));
 
-/** One-off: copy the site content, suites, rooms and booking rules into Firestore. */
-export const seedDatabase = () =>
+/**
+ * First run (`full`): copies the site content, website images, suites, rooms and
+ * booking rules into an empty Firestore.
+ * Afterwards: resets only the website text and images to the defaults in the code
+ * (the developer can't overwrite business data like suites or rooms).
+ */
+export const seedDatabase = ({ full = false } = {}) =>
   run(async () => {
     const batch = writeBatch(db);
     batch.set(doc(db, 'settings', 'content'), defaultContent);
-    batch.set(doc(db, 'settings', 'booking'), defaultSettings);
-    defaultSuites.forEach((s) => batch.set(doc(db, 'suites', s.id), { ...s, updatedAt: serverTimestamp() }));
-    defaultRooms.forEach((r, i) => batch.set(doc(db, 'rooms', r.id), { ...r, order: i }));
+    batch.set(doc(db, 'settings', 'site'), defaultSite());
+    if (full) {
+      batch.set(doc(db, 'settings', 'booking'), defaultSettings);
+      defaultSuites.forEach((s) => batch.set(doc(db, 'suites', s.id), { ...s, updatedAt: serverTimestamp() }));
+      defaultRooms.forEach((r, i) => batch.set(doc(db, 'rooms', r.id), { ...r, order: i }));
+    }
     await batch.commit();
   });
+
+// ── Website images ───────────────────────────────────────────────────────
+export const updateSite = (patch) => run(() => setDoc(doc(db, 'settings', 'site'), patch, { mergeFields: Object.keys(patch) }));
+
+/** Stores an uploaded (already compressed) image. Returns its src, "media:<id>". */
+export const saveImage = ({ data, width, height, name }) =>
+  run(async () => {
+    const ref = await addDoc(collection(db, 'media'), {
+      data,
+      width,
+      height,
+      name: (name ?? '').slice(0, 200),
+      createdBy: auth.currentUser?.uid ?? null,
+      createdAt: serverTimestamp(),
+    });
+    return { src: `media:${ref.id}`, id: ref.id };
+  });
+
+export async function loadMedia(id) {
+  const snap = await getDoc(doc(db, 'media', id));
+  return snap.exists() ? snap.data().data : null;
+}
+
+export const deleteMedia = (id) => run(() => deleteDoc(doc(db, 'media', id)));
 
 // Demo-only tools don't exist here.
 export async function resetDemoData() {

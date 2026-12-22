@@ -3,8 +3,10 @@ import { CircleCheck, CircleDashed, DatabaseZap, Eye, RefreshCw, RotateCcw } fro
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { regenerateDemoBookings, resetDemoData, seedDatabase, useStore } from '../../services/store';
-import { DATA_MODE, emailjs, firebaseConfigured, firebaseConfig, IS_FIREBASE } from '../../config';
+import { DATA_MODE, emailjs, firebaseConfigured, firebaseConfig, IS_FIREBASE, LIVE_CONTENT } from '../../config';
 import { ROLE_LABELS } from '../../lib/roles';
+import { releaseImage } from '../../services/media';
+import { defaultSite } from '../../data/seed';
 
 const PREVIEWS = [
   { role: 'visitor', to: '/', text: 'Signed-out public site' },
@@ -92,6 +94,7 @@ export default function DevTools() {
           <h3>Environment</h3>
           <ul className="env-list">
             <Env ok label="Data mode" value={DATA_MODE === 'demo' ? 'Demo (localStorage)' : `Firebase (${firebaseConfig.projectId})`} />
+            {!IS_FIREBASE && <Env ok={LIVE_CONTENT} label="Public content" value={LIVE_CONTENT ? 'Live site (read-only)' : 'Built-in demo content'} />}
             <Env ok={firebaseConfigured} label="Firebase config" value={firebaseConfigured ? 'Found' : 'Not set'} />
             <Env ok={emailjs.enabled} label="EmailJS" value={emailjs.enabled ? 'Sending real emails' : 'Simulated (console)'} />
             <Env ok label="Build" value={import.meta.env.MODE} />
@@ -116,16 +119,19 @@ function Env({ ok, label, value }) {
 function DatabaseCard() {
   const toast = useToast();
   const seeded = useStore((s) => s.seeded);
-  const users = useStore((s) => s.users);
-  const bookings = useStore((s) => s.bookings);
-  const enquiries = useStore((s) => s.enquiries);
+  const site = useStore((s) => s.site);
 
   const seed = async () => {
     const msg = seeded
-      ? 'Overwrite the site text, suites, rooms and booking rules in Firestore with the defaults from the code? Edits made in the dashboard will be lost. Users, bookings and enquiries are not touched.'
-      : 'Copy the site text, suites, rooms and booking rules into Firestore?';
+      ? 'Reset the website text and images to the defaults from the code? Text edits, uploaded photos, gallery changes and logo changes will be lost. Suites, rooms, bookings and users are not touched.'
+      : 'Copy the website text, images, suites, rooms and booking rules into Firestore?';
     if (!confirm(msg)) return;
-    if (await seedDatabase()) toast('Firestore is set up with the site content.');
+    const before = site;
+    if (!(await seedDatabase({ full: !seeded }))) return;
+    toast(seeded ? 'Website text and images reset.' : 'Firestore is set up with the site content.');
+    // Delete uploads the reset left unused.
+    const uploads = [...Object.values(before.images), ...before.gallery.map((g) => g.src), ...before.clients.map((c) => c.logo)];
+    uploads.forEach((src) => releaseImage(src, defaultSite()));
   };
 
   return (
@@ -135,13 +141,12 @@ function DatabaseCard() {
       </h3>
       <ul className="details-list">
         <li>{seeded === null ? 'Checking…' : seeded ? 'Site content is in Firestore' : 'Firestore is empty: the site is showing built-in defaults'}</li>
-        <li>{users.length} users</li>
-        <li>{bookings.length} recent bookings</li>
-        <li>{enquiries.length} enquiries</li>
+        <li>{site.gallery.length} gallery photos, {site.clients.length} tenant logos</li>
+        <li>{Object.keys(site.images).length} page photos changed</li>
       </ul>
       <div className="row-start">
         <button className={`btn btn--sm ${seeded ? 'btn--ghost' : 'btn--primary'}`} onClick={seed} disabled={seeded === null}>
-          <DatabaseZap size={16} /> {seeded ? 'Reset site content to defaults' : 'Set up database'}
+          <DatabaseZap size={16} /> {seeded ? 'Reset website text & images' : 'Set up database'}
         </button>
       </div>
     </div>

@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight, CalendarCheck, Clock, DoorOpen, TrainFront } from 'lucide-react';
 import { useStore } from '../services/store';
 import { useAuth } from '../context/AuthContext';
-import { hasRole } from '../lib/roles';
+import { can } from '../lib/roles';
 import { summariseSuites } from '../lib/format';
 import { workstationTypes } from '../data/seed';
 import SectionHeading from '../components/ui/SectionHeading';
@@ -12,7 +12,7 @@ import WorkstationCard from '../components/sections/WorkstationCard';
 import Testimonials from '../components/sections/Testimonials';
 import ClientLogos from '../components/sections/ClientLogos';
 import CtaBand from '../components/sections/CtaBand';
-import { IMG } from '../lib/assets';
+import { useSiteImage } from '../services/media';
 
 export default function Home() {
   const content = useStore((s) => s.content);
@@ -22,12 +22,16 @@ export default function Home() {
   const stats = useMemo(() => summariseSuites(suites), [suites]);
   const availableTotal = suites.filter((s) => s.status === 'Available').length;
   const activeRooms = rooms.filter((r) => r.active);
+  const heroImg = useSiteImage('homeHero');
+  const introImg = useSiteImage('homeIntro');
+  const insetImg = useSiteImage('homeIntroInset');
+  const meetingImg = useSiteImage('homeMeeting');
 
   return (
     <>
       {/* ── Hero ── */}
       <section className="hero">
-        <div className="hero__bg" aria-hidden />
+        <div className="hero__bg" aria-hidden style={heroImg ? { '--hero-img': `url("${heroImg}")` } : undefined} />
         <div className="container hero__inner">
           <span className="hero__eyebrow">
             <span className="pulse" /> {availableTotal} suite{availableTotal === 1 ? '' : 's'} available now
@@ -91,8 +95,8 @@ export default function Home() {
             </Link>
           </div>
           <div className="split__media split__media--inset">
-            <img src={IMG + 'suite-large-window.jpg'} alt="A fitted window office suite" loading="lazy" />
-            <img className="split__media-inset" src={IMG + 'workstation-window.jpg'} alt="A workstation by the window" loading="lazy" />
+            {introImg && <img src={introImg} alt="A fitted window office suite" loading="lazy" />}
+            {insetImg && <img className="split__media-inset" src={insetImg} alt="A workstation by the window" loading="lazy" />}
           </div>
         </div>
       </section>
@@ -142,7 +146,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            {hasRole(user, 'tenant') ? (
+            {can(user, 'book') ? (
               <Link to="/dashboard/book" className="btn btn--primary">
                 Book a meeting room <ArrowRight size={18} />
               </Link>
@@ -153,7 +157,7 @@ export default function Home() {
             )}
           </div>
           <div className="split__media">
-            <img src={IMG + 'meeting-room-large.jpg'} alt="Meeting room at Areta" loading="lazy" />
+            {meetingImg && <img src={meetingImg} alt="Meeting room at Areta" loading="lazy" />}
           </div>
         </div>
       </section>

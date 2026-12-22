@@ -6,7 +6,6 @@ import { workstationTypes } from '../data/seed';
 import PageHero from '../components/ui/PageHero';
 import SuiteTable from '../components/sections/SuiteTable';
 import CtaBand from '../components/sections/CtaBand';
-import { IMG } from '../lib/assets';
 
 export default function Pricing() {
   const suites = useStore((s) => s.suites);
@@ -33,7 +32,7 @@ export default function Pricing() {
       <PageHero
         title="Pricing & Availability"
         subtitle="Join the community of professionals at The Octagon."
-        image={IMG + 'suite-1116.jpg'}
+        slot="pricingBanner"
         crumbs={[{ label: 'Pricing & Availability' }]}
       />
       <section className="section">

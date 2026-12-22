@@ -16,9 +16,9 @@ buttons. All accounts and bookings are fictional and stored only in your browser
 - **Meeting room booking:** tenants pick a free slot on a day timeline and it's confirmed instantly. Rules (max 2 hrs,
   24/7, slot length, booking window) are configurable, and other tenants' bookings show only as "Booked".
 - **Admin dashboard:** manage bookings, users and roles, suite prices and availability, rooms, and all website text
-  without touching code. Marking a suite available prompts an email to its waitlist.
-- **Accounts & roles:** sign in with email or Google (with password reset). Visitor → Tenant → Admin, plus a developer
-  role that can preview the site as any role. New sign-ups start as standard accounts until an admin upgrades them.
+  and photos (gallery, page photos, tenant logos) without touching code. Marking a suite available prompts an email to its waitlist.
+- **Accounts & roles:** sign in with email or Google (with password reset). Visitor → Tenant → Admin, plus a hidden developer
+  role for website maintenance and testing that can preview the site as any role. New sign-ups start as standard accounts until an admin upgrades them.
 
 <p>
   <img src="docs/screenshots/booking.jpg" width="49%" alt="Booking timeline" />
@@ -39,12 +39,13 @@ React 19 · React Router · Vite · plain modern CSS · Firebase Auth (email + G
 GitHub Actions → GitHub Pages
 
 - **Two swappable backends** behind one store module: Firebase for the real site, and a `localStorage` demo backend with
-  fictional data for this public showcase. The UI doesn't know which one it's talking to.
+  fictional data for this public showcase. The UI doesn't know which one it's talking to. The demo's public pages
+  mirror the real site's content (read-only, via Firestore Lite), while accounts and bookings stay fake.
 - **Double-booking is impossible, even with simultaneous clicks:** each booking claims create-only "lock" documents for
   its 15-minute blocks in the same atomic write, and [Firestore security rules](firestore.rules) reject any write that
   touches an existing lock.
-- **Roles are enforced server-side** in the security rules: nobody can promote themselves, and admins can't create
-  developer accounts.
+- **Roles are enforced server-side** in the security rules: nobody can promote themselves, and admins can't create, or
+  even list, developer accounts.
 
 ## Roadmap
 

@@ -1,13 +1,13 @@
 import { Link, Navigate, useLocation } from 'react-router';
 import { Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { hasRole, ROLE_LABELS } from '../lib/roles';
+import { can, PERMISSION_LABELS } from '../lib/roles';
 
 /**
- * Guards a route by minimum role.
+ * Guards a route by permission (see lib/roles.js). With no `perm`, any signed-in account passes.
  * `real` checks the actual signed-in account, ignoring the dev's "preview as" role.
  */
-export default function RequireRole({ role, real = false, children }) {
+export default function RequireRole({ perm, real = false, children }) {
   const { user, realUser, authReady } = useAuth();
   const location = useLocation();
   const subject = real ? realUser : user;
@@ -17,13 +17,13 @@ export default function RequireRole({ role, real = false, children }) {
   if (!realUser) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   if (!subject && !real) return <Navigate to="/" replace />; // dev previewing as visitor
 
-  if (!hasRole(subject, role)) {
+  if (perm && !can(subject, perm)) {
     return (
       <div className="empty-state">
         <Lock size={32} />
-        <h2>{ROLE_LABELS[role]} access only</h2>
+        <h2>{PERMISSION_LABELS[perm]} access only</h2>
         <p>
-          {role === 'tenant'
+          {perm === 'book'
             ? 'Meeting room booking is available to Areta tenants. If you rent a suite with us, ask the management office to upgrade your account.'
             : "You don't have permission to view this page."}
         </p>

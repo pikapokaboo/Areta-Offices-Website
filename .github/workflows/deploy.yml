@@ -26,7 +26,14 @@ jobs:
       - run: npm ci
       # Builds for /Areta-Offices-Website/ and copies index.html to 404.html
       # so deep links (e.g. /dashboard/book) work on refresh.
+      # The demo uses fake accounts and bookings but shows the real site's public
+      # content. FIREBASE_CONFIG is a repository variable (Settings > Secrets and
+      # variables > Actions > Variables) holding the Firebase web config as JSON.
+      # Without it the demo simply uses its built-in content.
       - run: npm run build:pages
+        env:
+          VITE_FIREBASE_CONFIG: ${{ vars.FIREBASE_CONFIG }}
+          VITE_LIVE_CONTENT: 'true'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

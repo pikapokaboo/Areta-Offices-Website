@@ -62,6 +62,7 @@ const thrown =
     (await backendPromise)[name](...args);
 
 // ── Site content, suites, rooms ──────────────────────────────────────────
+export const updateSite = reported('updateSite');
 export const updateContent = reported('updateContent');
 export const updateSuite = reported('updateSuite');
 export const updateRoom = reported('updateRoom');

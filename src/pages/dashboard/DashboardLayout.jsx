@@ -5,6 +5,7 @@ import {
   CalendarRange,
   DoorOpen,
   ExternalLink,
+  Images,
   Inbox,
   LayoutDashboard,
   ListChecks,
@@ -15,28 +16,34 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useStore } from '../../services/store';
-import { hasRole, ROLE_LABELS } from '../../lib/roles';
+import { can, ROLE_LABELS } from '../../lib/roles';
 import Avatar from '../../components/ui/Avatar';
 import { IMG } from '../../lib/assets';
 
 const NAV = [
-  { group: null, items: [{ to: '/dashboard', label: 'Overview', icon: LayoutDashboard, role: 'user', end: true }] },
+  { group: null, items: [{ to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true }] },
   {
     group: 'Meeting rooms',
     items: [
-      { to: '/dashboard/book', label: 'Book a room', icon: CalendarDays, role: 'tenant' },
-      { to: '/dashboard/bookings', label: 'My bookings', icon: ListChecks, role: 'tenant' },
+      { to: '/dashboard/book', label: 'Book a room', icon: CalendarDays, perm: 'book' },
+      { to: '/dashboard/bookings', label: 'My bookings', icon: ListChecks, perm: 'book' },
     ],
   },
   {
     group: 'Manage',
     items: [
-      { to: '/dashboard/admin/bookings', label: 'All bookings', icon: CalendarRange, role: 'admin' },
-      { to: '/dashboard/admin/enquiries', label: 'Enquiries', icon: Inbox, role: 'admin', badge: 'enquiries' },
-      { to: '/dashboard/admin/users', label: 'Users & roles', icon: Users, role: 'admin' },
-      { to: '/dashboard/admin/suites', label: 'Suites & pricing', icon: Building2, role: 'admin' },
-      { to: '/dashboard/admin/rooms', label: 'Rooms & rules', icon: DoorOpen, role: 'admin' },
-      { to: '/dashboard/admin/content', label: 'Website content', icon: PenLine, role: 'admin' },
+      { to: '/dashboard/admin/bookings', label: 'All bookings', icon: CalendarRange, perm: 'manage' },
+      { to: '/dashboard/admin/enquiries', label: 'Enquiries', icon: Inbox, perm: 'manage', badge: 'enquiries' },
+      { to: '/dashboard/admin/users', label: 'Users & roles', icon: Users, perm: 'manage' },
+      { to: '/dashboard/admin/suites', label: 'Suites & pricing', icon: Building2, perm: 'manage' },
+      { to: '/dashboard/admin/rooms', label: 'Rooms & rules', icon: DoorOpen, perm: 'manage' },
+    ],
+  },
+  {
+    group: 'Website',
+    items: [
+      { to: '/dashboard/admin/content', label: 'Website text', icon: PenLine, perm: 'editContent' },
+      { to: '/dashboard/site/images', label: 'Website images', icon: Images, perm: 'editMedia' },
     ],
   },
 ];
@@ -46,7 +53,7 @@ export default function DashboardLayout() {
   const navigate = useNavigate();
   const newEnquiries = useStore((s) => s.enquiries).filter((e) => e.status === 'new').length;
 
-  const groups = NAV.map((g) => ({ ...g, items: g.items.filter((i) => hasRole(user, i.role)) })).filter((g) => g.items.length);
+  const groups = NAV.map((g) => ({ ...g, items: g.items.filter((i) => !i.perm || can(user, i.perm)) })).filter((g) => g.items.length);
 
   const link = (i) => (
     <NavLink key={i.to} to={i.to} end={i.end} className="dash-nav__link">

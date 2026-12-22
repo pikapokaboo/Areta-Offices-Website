@@ -9,12 +9,14 @@ import WorkstationCard from '../components/sections/WorkstationCard';
 import CtaBand from '../components/sections/CtaBand';
 import NotFound from './NotFound';
 import { summariseSuites } from '../lib/format';
+import { useSiteImage } from '../services/media';
 
 export default function WorkstationDetail() {
   const { slug } = useParams();
   const suites = useStore((s) => s.suites);
   const phone = useStore((s) => s.content.contact.phone);
   const type = workstationTypes.find((t) => t.slug === slug);
+  const image = useSiteImage(`ws-${type?.id}`);
   if (!type) return <NotFound />;
 
   const ofType = suites.filter((s) => s.category === type.id);
@@ -23,12 +25,12 @@ export default function WorkstationDetail() {
 
   return (
     <>
-      <PageHero title={type.title} subtitle={type.tagline} image={type.image} crumbs={[{ label: 'Workstations', to: '/workstations' }, { label: type.shortTitle }]} />
+      <PageHero title={type.title} subtitle={type.tagline} slot={`ws-${type.id}`} crumbs={[{ label: 'Workstations', to: '/workstations' }, { label: type.shortTitle }]} />
 
       <section className="section">
         <div className="container detail">
           <div className="detail__main">
-            <img className="detail__img" src={type.image} alt={type.title} />
+            {image && <img className="detail__img" src={image} alt={type.title} />}
             {type.description.map((p, i) => (
               <p key={i} className={i === 0 ? 'lead' : ''}>
                 {p}

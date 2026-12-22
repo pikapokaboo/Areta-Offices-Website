@@ -1,0 +1,9 @@
+# Apache (cPanel hosts such as Vodien): send every route to the React app,
+# so links like /pricing or /dashboard/book work when opened or refreshed.
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]
