@@ -12,7 +12,8 @@ buttons. All accounts and bookings are fictional and stored only in your browser
 ## Features
 
 - **Redesigned public site:** responsive pages, live pricing & availability, gallery, and *Book a Tour* / *remind me
-  when a suite is free* forms that email the office. Old WordPress URLs still work.
+  when a suite is free* forms that send branded emails to the office (EmailJS). Requests are saved to the admin inbox
+  first, so none are lost if an email fails. Old WordPress URLs still work.
 - **Meeting room booking:** tenants pick a free slot on a day timeline and it's confirmed instantly. Rules (max 2 hrs,
   24/7, slot length, booking window) are configurable, and other tenants' bookings show only as "Booked".
 - **Admin dashboard:** manage bookings, users and roles, suites (add, remove, prices, availability), meeting rooms and
@@ -63,7 +64,9 @@ GitHub Actions → GitHub Pages (demo) · plain static hosting with an Apache `.
 ## Roadmap
 
 - [x] Firebase Auth + Firestore, with security rules enforcing roles and booking conflicts
-- [ ] Booking confirmation & reminder emails
+- [x] Enquiry and waitlist emails (tour requests, reminder requests, "your suite is available")
+- [ ] Booking confirmation emails for meeting rooms
+- [ ] Launch on the business's own hosting
 - [ ] Installable app (PWA, then possibly Capacitor)
 
 ---

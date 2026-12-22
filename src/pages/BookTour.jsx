@@ -34,6 +34,12 @@ export default function BookTour() {
       await addEnquiry({ kind: 'tour', ...form });
       await sendEmail('tour', {
         to_email: contact.email,
+        subject: `New tour request from ${form.name}`,
+        heading: 'New tour request',
+        intro: 'Someone has asked for a tour on the website.',
+        extra_label: 'Preferred date',
+        extra_value: form.preferredDate || 'Flexible',
+        note: 'Reply to this email to answer them directly.',
         from_name: form.name,
         reply_to: form.email,
         phone: form.phone,

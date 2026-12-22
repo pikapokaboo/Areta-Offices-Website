@@ -12,13 +12,12 @@ Until this is set up, the site only *pretends* to send them. The requests still 
 **Enquiries**, so nothing is lost.
 
 The site uses **EmailJS**, a free service (200 emails a month) that sends email from a normal mailbox, like
-the sales@ address. The setup takes about 15 minutes. You'll collect **5 codes** along the way. Write them down as you go:
+the sales@ address. The setup takes about 15 minutes. You'll collect **4 codes** along the way. Write them down as you go:
 
 ```
 Public key:            __________
 Service ID:            __________
-Tour template ID:      __________
-Reminder template ID:  __________
+Office template ID:    __________
 Available template ID: __________
 ```
 
@@ -46,92 +45,43 @@ This is the mailbox the emails are sent **from**.
 3. Click **Create Service**. Leave "Send test email" ticked so you can check it works.
 4. Copy the **Service ID** shown on the service (it looks like `service_ab12cd3`). That's **code 2**.
 
-## Step 3: Make the 3 email templates (gives you the 3 template IDs)
+## Step 3: Make the 2 email templates (gives you the 2 template IDs)
 
-For each template below:
+The free plan allows **2 templates**, so tour requests and reminder requests share one "office" template.
+The website fills in the subject and wording for each.
 
-1. In the left menu click **Email Templates**, then **Create New Template**.
-2. On the **Content** tab, paste in the **Subject** and the **Content** (body).
-3. On the right side, fill in **To Email**, **From Name** and **Reply To** exactly as shown.
-4. Click **Save**.
-5. Open the template's **Settings** tab and copy the **Template ID** (looks like `template_x1y2z3`).
+For each template:
 
-The words in `{{double curly brackets}}` get filled in by the website. Copy them exactly as written.
-You can change any of the other wording.
+1. In the left menu click **Email Templates**, then **Create New Template**. Pick any starting design
+   (e.g. *Contact Us*) and click **Create Template**.
+2. On the **Content** tab, fill in the **Subject**, and on the right side **To Email**, **From Name** and **Reply To**,
+   exactly as shown below. Leave **Use Default Email Address** ticked.
+3. Click **Edit Content**, select everything in the editor (**Ctrl + A**), and paste in the whole matching file from
+   [`email-templates/`](email-templates/). Click **Apply Changes**.
+4. Click **Save**. On the **Settings** tab, give the template a clear name, save again, and copy its **Template ID**
+   (looks like `template_x1y2z3`).
 
-### Template A: Tour request (code 3)
+Copy the `{{double curly brackets}}` exactly. The website fills them in.
 
+### Template 1: Office request (code 3)
+
+Used for both *Book A Tour* and *Request a reminder*. Goes to the office.
+
+- **Subject:** `{{subject}}`
 - **To Email:** `{{to_email}}`
 - **From Name:** `Areta website`
 - **Reply To:** `{{reply_to}}`
-- **Subject:**
-  ```
-  New tour request from {{from_name}}
-  ```
-- **Content:**
-  ```
-  Someone has asked for a tour on the website.
+- **Content:** [`email-templates/1-office-request.html`](email-templates/1-office-request.html)
 
-  Name: {{from_name}}
-  Email: {{reply_to}}
-  Phone: {{phone}}
-  Suite interested in: {{suite}}
-  Preferred date: {{preferred_date}}
+### Template 2: Suite available (code 4)
 
-  Message:
-  {{message}}
+Goes to the customer when an admin marks their suite available.
 
-  Reply to this email to answer them directly.
-  ```
-
-### Template B: Reminder request (code 4)
-
-- **To Email:** `{{to_email}}`
-- **From Name:** `Areta website`
-- **Reply To:** `{{reply_to}}`
-- **Subject:**
-  ```
-  Reminder request for suite {{suite}}
-  ```
-- **Content:**
-  ```
-  Someone wants to be told when suite {{suite}} ({{capacity}}) becomes available.
-
-  Name: {{from_name}}
-  Email: {{reply_to}}
-
-  Message:
-  {{message}}
-
-  They are on the waitlist in the dashboard (Enquiries). When the suite is free, mark it
-  Available in Suites & pricing and the site will offer to email them.
-  ```
-
-### Template C: Suite available (code 5)
-
-This one goes to the customer, so it's friendlier.
-
+- **Subject:** `Good news: suite {{suite}} is now available`
 - **To Email:** `{{to_email}}`
 - **From Name:** `Areta Fitted Offices`
 - **Reply To:** `{{reply_to}}`
-- **Subject:**
-  ```
-  Good news: suite {{suite}} is now available
-  ```
-- **Content:**
-  ```
-  Hi {{to_name}},
-
-  You asked us to let you know when suite {{suite}} became available, and it now is.
-
-  Suite: {{suite}}
-  Capacity: {{capacity}}
-  Price: {{price}}
-
-  Suites go quickly, so reply to this email or call us on {{phone}} to arrange a viewing.
-
-  Areta Fitted Offices
-  ```
+- **Content:** [`email-templates/2-suite-available.html`](email-templates/2-suite-available.html)
 
 ## Step 4: Get the Public key (code 1)
 
@@ -143,14 +93,19 @@ Click your name or **Account** (top right), then the **General** tab. Copy the *
 
 ## Step 5: Put the codes into the website
 
-Open the file **`.env.local`** in the project folder (in VS Code) and fill in these lines with your 5 codes:
+Open the file **`.env.local`** in the project folder (in VS Code) and fill in these lines with your 4 codes:
 
 ```
 VITE_EMAILJS_PUBLIC_KEY=code 1
 VITE_EMAILJS_SERVICE_ID=code 2
 VITE_EMAILJS_TOUR_TEMPLATE_ID=code 3
-VITE_EMAILJS_REMINDER_TEMPLATE_ID=code 4
-VITE_EMAILJS_AVAILABLE_TEMPLATE_ID=code 5
+VITE_EMAILJS_REMINDER_TEMPLATE_ID=
+VITE_EMAILJS_AVAILABLE_TEMPLATE_ID=code 4
+```
+
+Leave the REMINDER line empty: reminder requests use the office template too.
+
+```
 ```
 
 No spaces and no quotes. For example: `VITE_EMAILJS_SERVICE_ID=service_ab12cd3`. Save the file.

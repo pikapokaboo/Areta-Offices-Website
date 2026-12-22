@@ -17,7 +17,9 @@ export const emailjs = {
   serviceId: env.VITE_EMAILJS_SERVICE_ID || '',
   templates: {
     tour: env.VITE_EMAILJS_TOUR_TEMPLATE_ID || '',
-    reminder: env.VITE_EMAILJS_REMINDER_TEMPLATE_ID || '',
+    // Tour and reminder requests can share one "office" template (the free EmailJS plan
+    // allows two templates): the website fills in the subject and wording for each.
+    reminder: env.VITE_EMAILJS_REMINDER_TEMPLATE_ID || env.VITE_EMAILJS_TOUR_TEMPLATE_ID || '',
     available: env.VITE_EMAILJS_AVAILABLE_TEMPLATE_ID || '',
   },
   get enabled() {
