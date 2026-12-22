@@ -9,3 +9,11 @@
   RewriteRule ^ - [L]
   RewriteRule ^ index.html [L]
 </IfModule>
+
+# Always re-check the page itself, so visitors get new versions straight after an upload.
+# (Files in /assets get a new name on every build, so they never go stale.)
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
